@@ -186,7 +186,7 @@
         { text: "therefore, the bus waited", note: "The second sentence is a result." },
         { text: "however, the driver kept going", note: "The second sentence cuts against what the reader expects." }
       ],
-      counter: "A transition does not repair a paragraph that has no relation. If the next sentence is about popcorn, however will not make it about the bus. And and is a conjunction, not a substitute for a transition that names the logic. You may use both in a longer piece. They are not the same tool.",
+      counter: "A transition does not repair a paragraph that has no relation. If the next sentence is about popcorn, however will not make it about the bus. And is a conjunction, not a substitute for a transition that names the logic. You may use both in a longer piece. They are not the same tool.",
       before: [
         {
           id: "tr-choose",
@@ -773,9 +773,11 @@
       ],
       contrasts: [
         { text: "Write about gardens.", note: "Too wide. Any fact fits, so no fact has a job." },
-        { text: "How does mulch help a school garden keep water?", note: "Narrow enough that each source either helps or does not." }
+        { text: "How does mulch help a school garden keep water?", note: "Narrow enough that each source either helps or does not." },
+        { text: "Shaded soil loses water to the air more slowly than bare soil.", note: "Those are Cole’s words. In a paper they need quotation marks and her name. They are not a note." },
+        { text: "Soil kept in the shade dries more slowly than soil left bare.", note: "Same fact, your words. It is still Cole’s fact, so the draft names her beside that sentence." }
       ],
-      counter: "These three cards are practice. They are not your library search. Your own question, sources, bibliography cards, notes, outlines, and three drafts are saved on the library research page. Copying five words in a row from a source is not a note. A five-paragraph shape — introduction, three body points, closing — is a school form that keeps a short research piece organized. Longer essays in the world do not always have three body paragraphs. You are practicing this form, not learning that every essay must have five paragraphs forever.",
+      counter: "These three cards are practice. They are not your library search. Your own question, sources, bibliography cards, notes, outlines, and three drafts are saved on the library research page. Copying five words in a row from a source is not a note. A quotation is a different tool: you keep the source’s exact words, put them in quotation marks, and name the author. A paraphrase says the same fact in your words and still names the author. A note on this page is a paraphrase. Naming an author at the end of a draft, away from the fact, does not show which claim that person supports. A five-paragraph shape — introduction, three body points, closing — is a school form that keeps a short research piece organized. Longer essays in the world do not always have three body paragraphs. You are practicing this form, not learning that every essay must have five paragraphs forever.",
       before: [
         {
           id: "rs-question",
@@ -805,9 +807,19 @@
           ]
         },
         {
+          id: "rs-own",
+          type: "choose",
+          prompt: "Cole wrote: “Shaded soil loses water to the air more slowly than bare soil.” You are writing a note, which is a paraphrase. Which line is the note?",
+          options: [
+            opt("a", "Shaded soil loses water to the air more slowly.", false, "Those are still Cole’s words in a row. A shorter copy is not a paraphrase. Without quotation marks it also pretends the wording is yours."),
+            opt("b", "Soil that is shaded gives up its water more slowly than soil left open to the air.", true, "The fact is Cole’s. The wording is yours. When this fact reaches the draft, her name has to sit beside it."),
+            opt("c", "Mulch makes every garden beautiful.", false, "The words are yours, and the claim is not Cole’s. A paraphrase still has to carry the source’s fact.")
+          ]
+        },
+        {
           id: "rs-notes",
           type: "notes",
-          prompt: "Take one note from each source in your own words. A note is a finished sentence. Do not copy five words in a row from the source.",
+          prompt: "Take one note from each source in your own words. A note is a finished sentence, and it is a paraphrase: the fact, not the source’s wording. A quotation would keep the source’s words inside quotation marks. Do not copy five words in a row. The checker can see a five-word copy. It cannot judge whether your sentence is a graceful paraphrase.",
           sources: [
             { id: "cole", title: "Soil That Keeps a Drink", author: "Amina Cole", text: "A layer of mulch shades the soil. Shaded soil loses water to the air more slowly than bare soil. In a school garden, wood chips about two inches deep are enough to show the difference after one hot day." },
             { id: "ortega", title: "Mulch and Shade", author: "Luis Ortega", text: "Mulch does not water a garden by itself. It protects water that is already in the soil. Students who measure dampness under mulch and on bare ground usually find the covered soil wetter by evening." },
@@ -845,7 +857,7 @@
         {
           id: "rs-d1",
           type: "write",
-          prompt: "First draft. Five paragraphs, with a blank line between them: an introduction that states how mulch helps a school garden keep water, three body paragraphs, and a closing. At least five finished sentences in the whole piece. This draft may be rough. It still has to be sentences.",
+          prompt: "First draft. Five paragraphs, with a blank line between them: an introduction that states how mulch helps a school garden keep water, three body paragraphs, and a closing. At least five finished sentences in the whole piece. This draft may be rough. It still has to be sentences. If you keep a source’s exact words, put them in quotation marks and name the author. A paraphrase does not take quotation marks, and it still belongs to the person who reported the fact.",
           placeholder: "Mulch helps a school garden keep water.\n\n",
           saveAs: "research-draft-1",
           spec: { minSentences: 5, minParagraphs: 5, includeAny: ["mulch"] },
@@ -871,18 +883,18 @@
         {
           id: "rs-final",
           type: "write",
-          prompt: "Final draft. Five paragraphs. Name Cole, Ortega, and Shah so the reader can see where facts came from. Keep the focus on mulch and water.",
+          prompt: "Final draft. Five paragraphs. Put Cole beside the shade fact, Ortega beside the fact that mulch does not replace water, and Shah beside the next rain or the stems. The checker only sees that the three names appear, that there are five paragraphs, and that this draft is not a copy of the second. It cannot see whether each name sits beside the right fact. You check that. Keep the focus on mulch and water.",
           placeholder: "Final draft…",
           saveAs: "research-final",
           spec: { minSentences: 5, minParagraphs: 5, includeAny: ["mulch"], sourcesMention: ["Cole", "Ortega", "Shah"], differFromWriting: "research-draft-2" },
           rubric: [
-            rub("name", "Each source is named next to a fact that source could support.", "Cole on shade, Ortega on water that is already there, Shah on the next rain or the stems."),
+            rub("name", "Each source is named next to a fact that source could support. The checker did not verify this.", "Cole on shade, Ortega on water that is already there, Shah on the next rain or the stems."),
             rub("close", "The last paragraph closes the question and does not start a new topic.", "No sudden turn to a favorite plant unless it answers the question."),
             rub("infer", "Any inference is marked as one.", "“Mulch may…” is different from “Mulch always…”")
           ]
         }
       ],
-      rule: "The research path is a narrow question, a preliminary outline, notes in your own words, bibliography cards with the source’s facts, a final outline, a first draft, a second draft that changes something real, and a final draft that names its sources. The five-paragraph shape is the form you are practicing. The sources on this page stand in for a library search; they do not replace one.",
+      rule: "The research path is a narrow question a source can actually answer, a preliminary outline, notes in your own words, bibliography cards with the source’s facts, a final outline, a first draft, a second draft that changes something real, and a final draft that ties each source to the claim it supports. A quotation keeps the source’s words inside quotation marks. A paraphrase changes the wording and keeps the fact. Both name the author beside the claim. A list of names at the end does not do that job. The checker can see names, paragraph breaks, and a five-word copy. It cannot see whether a claim is warranted. The five-paragraph shape is the form you are practicing. The sources on this page stand in for a library search; they do not replace one.",
       terms: [
         { en: "bibliography card", zh: "书目卡" },
         { en: "preliminary outline", zh: "初步大纲" },

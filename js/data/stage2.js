@@ -172,7 +172,7 @@
         { text: "The dog is sleeping.", note: "Subject and verb, and the listener can stop." },
         { text: "because the dog is sleeping", note: "Subject and verb, and the listener cannot stop." }
       ],
-      counter: "Having a subject and a verb is not enough. A dependent clause borrows its finish from another clause. “Although the gate was open” has a subject and a verb and still cannot be left alone. The dog stayed is the part that can stand.",
+      counter: "Having a subject and a verb is not enough. A dependent clause borrows its finish from another clause. “Although the gate was open” has a subject and a verb and still cannot be left alone. The dog stayed is the part that can stand. A command such as “Close the gate” is still an independent clause: the subject is the omitted you, so the subject does not have to be written on the page.",
       before: [
         {
           id: "cl-sort",
@@ -252,7 +252,7 @@
         { text: "The dog is sleeping.", note: "One independent clause." },
         { text: "The dog is sleeping, and the cat is watching.", note: "Two independent clauses." }
       ],
-      counter: "“The dog is sleeping because the house is quiet” has two subjects and two verbs, so it can look compound. It is not. because the house is quiet cannot stand alone. One independent clause plus a dependent clause is a complex sentence.",
+      counter: "“The dog is sleeping because the house is quiet” has two subjects and two verbs, so it can look compound. It is not. because the house is quiet cannot stand alone. One independent clause plus a dependent clause is a complex sentence. A sentence such as “The dog slept because it was tired, and the cat watched” has two independent clauses and one dependent clause. It is not one of the three types this course asks you to sort. Do not call it simple, and do not ignore the because-clause just so the rest looks compound.",
       before: [
         {
           id: "type-sort",

@@ -78,7 +78,7 @@
       field("Second draft", "draft2", lib.draft2, true) +
       '<aside class="source"><h3>First draft, kept while you revise</h3><p>' + esc(lib.draft1 || "Nothing saved in the first draft yet.") + "</p></aside>" +
       field("Final draft", "draft3", lib.draft3, true) +
-      '<p class="fine">The final draft should name each author you entered. Five paragraphs, blank line between them, is the school form you are practicing.</p>' +
+      '<p class="fine">A note here is a paraphrase: the fact in your words, not five of the source’s words in a row. A quotation keeps the exact words inside quotation marks and still names the author. In the final draft, put each author’s name beside the claim that source supports. Naming someone in a list at the end does not do that. Five paragraphs, with a blank line between them, is the school form you are practicing. The check below can see that a name appears. It cannot see whether the name sits beside the right fact, and it does not score the writing.</p>' +
       '<button type="button" class="primary" data-act="desk-library-check">Check the structure I can see</button>' +
       '<div class="feedback quiet" data-desk-note></div></article>';
   }

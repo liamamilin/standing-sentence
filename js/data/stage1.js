@@ -256,7 +256,7 @@
           ]
         }
       ],
-      rule: "The simple subject is the word the focus hangs on. The complete subject is that word plus the words that tell which one. The simple predicate is the verb or the verb phrase. The complete predicate is everything the sentence says about the subject.",
+      rule: "The simple subject is the word the focus hangs on. The complete subject is that word plus the words that tell which one. The simple predicate is the verb or the verb phrase, the core of the news. The complete predicate is everything the sentence says about the subject, including a place, an object, or a description that belongs to that news. Calling the verb the simple predicate does not make the verb the whole predicate.",
       terms: [
         { en: "simple subject", zh: "简单主语" },
         { en: "complete subject", zh: "完整主语" },
@@ -379,7 +379,7 @@
         { text: "The dog is sleeping.", note: "News, offered as a fact." },
         { text: "Close the gate.", note: "A request. The subject you is understood, not written." }
       ],
-      counter: "“Close the gate.” is a complete sentence. It is not a fragment just because no subject is written. The subject of a command is usually the omitted you. An imperative does not need an spoken subject to be finished.",
+      counter: "“Close the gate.” is a complete sentence. It is not a fragment just because no subject is written. The subject of a command is usually the omitted you. An imperative does not need a spoken subject to be finished.",
       before: [
         {
           id: "kind-sort",

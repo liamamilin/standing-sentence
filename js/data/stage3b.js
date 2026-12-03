@@ -26,7 +26,7 @@
         { text: "she walked / she has walked", note: "For walk, the simple past and the form after has match." },
         { text: "she went / she has gone", note: "For go, they do not match. went cannot follow has." }
       ],
-      counter: "The scope list you may see in a printed outline spells this idea “principle parts.” The word you want is principal: the main forms. A principle is a rule. Do not add -s for I, you, we, they, or a plural subject. she goes, not she go. they go, not they goes.",
+      counter: "The scope list you may see in a printed outline spells this idea “principle parts.” The word you want is principal: the main forms. A principle is a rule. Do not add -s for I, you, we, they, or a plural subject. she goes, not she go. they go, not they goes. The -ing line on the chart is a form, not a job. In “the sleeping dog,” sleeping tells which dog. The group is not a sentence yet, because no verb is at work.",
       before: [
         {
           id: "vf-parts",
@@ -38,6 +38,8 @@
             { id: "went", prompt: "Yesterday she ____ (go).", answer: "went", why: "The simple past of go is went. It is irregular.", miss: "went, not goed." },
             { id: "hoping", prompt: "She is ____ (hope).", answer: "hoping", why: "Drop the silent e before -ing.", miss: "hoping, with no e." },
             { id: "stopped", prompt: "Yesterday the bus ____ (stop).", answer: "stopped", why: "One-syllable word ending in consonant-vowel-consonant: double the final consonant before -ed.", miss: "stopped, with two p’s." },
+            { id: "preferred", prompt: "Yesterday she ____ (prefer). The stress is on the last syllable: pre-FER.", answer: "preferred", why: "The last syllable is stressed and ends in consonant-vowel-consonant, so the r doubles: preferred.", miss: "preferred, with two r’s. The stress is on fer." },
+            { id: "visited", prompt: "Yesterday they ____ (visit). The stress is on the first syllable: VIS-it.", answer: "visited", why: "The stress is not on the last syllable, so the t does not double: visited.", miss: "visited, with one t. The stress is on vis." },
             { id: "carried", prompt: "Yesterday he ____ (carry).", answer: "carried", why: "Consonant + y becomes i before -ed.", miss: "carried" },
             { id: "played", prompt: "Yesterday they ____ (play).", answer: "played", why: "Vowel + y keeps the y.", miss: "played" },
             { id: "carries", prompt: "Today she ____ (carry).", answer: "carries", why: "Third person singular: consonant + y becomes ies.", miss: "carries" },
@@ -48,7 +50,7 @@
           ]
         }
       ],
-      rule: "The principal parts are the present, the past, the past participle (the form after has/have/had), and the present participle (-ing). Regular verbs add -ed for the past and the past participle, with spelling changes: drop silent e, double a final consonant in a one-syllable consonant-vowel-consonant word, and change consonant-y to i. Irregular verbs break that pattern and must be learned. In the present, a third-person singular subject (he, she, it, or a singular noun) adds -s or -es. I, you, we, they, and plural nouns do not.",
+      rule: "The principal parts in this course are the present, the past, the past participle (the form after has, have, or had), and the present participle (-ing). Some books count three principal parts and build the -ing form from the present. You are using the four-part list. That -ing form is not automatically the verb of a sentence: in “the sleeping dog” it tells which dog; in “The dog is sleeping” it is the main verb, and is only helps it. Regular verbs add -ed for the past and the past participle. Drop a silent e (hope, hoped). Change consonant-y to i (carry, carried), and keep y after a vowel (play, played). Double the final consonant when a one-syllable word ends in consonant-vowel-consonant (stop, stopped), and when a longer word is stressed on that same kind of last syllable (prefer, preferred). Do not double when the stress is earlier (visit, visited). You have to hear the stress. The letters alone do not show it. Irregular verbs break the -ed pattern and must be learned. In the present, a third-person singular subject (he, she, it, or a singular noun) adds -s or -es. I, you, we, they, and plural nouns do not.",
       terms: [
         { en: "principal parts", zh: "动词主要形式" },
         { en: "past participle", zh: "过去分词" },
@@ -307,7 +309,7 @@
           ]
         }
       ],
-      rule: "Personal pronouns change case. Subjective: I, he, she, we, they. Objective: me, him, her, us, them. Possessive forms that stand alone include mine, yours, his, hers, ours, theirs. Test a compound by dropping the other person. This course’s compound pronouns are the -self/-selves forms; they reflect or intensify, and they do not replace the subject. Interrogative pronouns ask: who, whom, whose, which, what. In formal writing, who is subjective and whom is objective. Demonstratives are pronouns when they stand alone and adjectives when they modify a noun. A pronoun agrees with its antecedent, the noun it stands for: the dogs lost their collars.",
+      rule: "Personal pronouns change case. Subjective: I, he, she, we, they. Objective: me, him, her, us, them. you and it keep the same form for both jobs. Possessive forms that stand alone include mine, yours, his, hers, ours, theirs. her is the object form when it stands in for a noun (saw her) and, in this course, an adjective when it modifies a noun (her dog). Test a compound by dropping the other person. This course’s compound pronouns are the -self/-selves forms; they reflect or intensify, and they do not replace the subject. Many grammars call those reflexive or intensive instead. Interrogative pronouns ask: who, whom, whose, which, what. In formal writing, who is subjective and whom is objective. Demonstratives are pronouns when they stand alone and adjectives when they modify a noun. A pronoun agrees with its antecedent, the noun it stands for: the dogs lost their collars.",
       terms: [
         { en: "case", zh: "格" },
         { en: "antecedent", zh: "先行词" },
@@ -364,7 +366,7 @@
           ],
           cards: [
             card("bark", "the barking dog", "adj", "barking tells which dog."),
-            card("was", "The dog was barking.", "verb", "was barking is the verb. The dog did the barking."),
+            card("was", "The dog was barking.", "verb", "was barking is the verb phrase, the simple predicate. A place such as at the gate would still belong to the complete predicate. barking is not an adjective here."),
             card("maya", "Maya’s dog", "adj", "Maya’s tells which dog. A possessive noun can work as an adjective."),
             card("her", "her dog", "adj", "her tells which dog. The possessive pronoun is an adjective here, not a pronoun standing alone."),
             card("green", "a green house", "adj", "green describes the house. Two words, two jobs."),
@@ -388,7 +390,7 @@
           ]
         }
       ],
-      rule: "An adjective modifies a noun or pronoun. Proper adjectives come from proper nouns and are capitalized. Possessive nouns and pronouns can do the adjective job. Articles do it too, in this course. A word that looks like a verb is an adjective when it modifies a noun, and part of the verb when a helping verb makes it the predicate. An adjective plus a noun is not always a compound noun: the writing and the meaning decide. Comparison uses -er/-est or more/most. good/better/best and bad/worse/worst are irregular.",
+      rule: "An adjective modifies a noun or pronoun. Proper adjectives come from proper nouns and are capitalized. Possessive nouns and pronouns can do the adjective job. Articles do it too, in this course. A word that looks like a verb is an adjective when it modifies a noun (the barking dog). When a helping verb joins it (was barking), that word is the main verb inside the verb phrase. The verb phrase is the simple predicate. It is not the whole predicate: at the gate can still belong to the news. An adjective plus a noun is not always a compound noun: the writing and the meaning decide. Comparison uses -er/-est or more/most, not both at once. good/better/best and bad/worse/worst are irregular.",
       terms: [
         { en: "proper adjective", zh: "专有形容词" },
         { en: "degrees of comparison", zh: "比较等级" }
@@ -479,11 +481,11 @@
             { id: "fast", prompt: "comparative of fast (it modifies a verb)", answer: "faster", why: "fast, faster, fastest. The form does not add -ly.", miss: "faster" },
             { id: "care", prompt: "comparative of carefully", answer: "more carefully", why: "Adverbs in -ly usually take more or most.", miss: "more carefully" },
             { id: "well", prompt: "comparative of well", answer: "better", why: "Irregular, like good.", miss: "better" },
-            { id: "badly", prompt: "superlative of badly", answer: "worst", why: "badly, worse, worst.", miss: "worst" }
+            { id: "badly", prompt: "superlative of badly, the form this course charts", answer: "worst", why: "This course compares badly on the irregular path: badly, worse, worst. most badly is also used. This blank wants worst.", miss: "worst. most badly is a real form, and it is not the one this course’s chart uses." }
           ]
         }
       ],
-      rule: "An adverb modifies a verb, an adjective, or another adverb. An adjective modifies a noun or pronoun. If you are describing the action, formal writing wants the adverb (softly, well). If you are describing the subject after a linking verb, you want the adjective (soft, good), except that well is the usual adjective for health. Use one negative in formal writing. Compare adverbs with -er/-est when the form is short, with more/most when it ends in -ly, and with better/best or worse/worst when it is irregular.",
+      rule: "An adverb modifies a verb, an adjective, or another adverb. An adjective modifies a noun or pronoun. If you are describing the action, formal writing wants the adverb (softly, well). If you are describing the subject after a linking verb, you want the adjective (soft, good), except that well is the usual adjective for health. Use one negative in formal writing. Compare short adverbs with -er/-est, adverbs in -ly with more/most, and irregular ones with better/best or worse/worst. In this course, badly compares as worse and worst. most badly is a real alternative, and it is not the form the drill asks for.",
       terms: [
         { en: "adverb", zh: "副词" }
       ],
@@ -567,7 +569,7 @@
         prompt: "In “Neither the lid nor the jar cracked,” what kind of conjunction is at work?",
         options: [
           opt("a", "A single coordinating or", false, "or is not the word in the sentence, and neither needs its partner."),
-          opt("b", "The correlative pair neither/nor", true, "The two words work as one join."),
+          opt("b", "The correlative pair neither/nor", true, "neither and nor work as one join. They join two subjects, the lid and the jar, inside one clause. They do not make a clause lean."),
           opt("c", "A subordinating conjunction", false, "Neither clause is turned into a dependent clause. The pair joins two subjects.")
         ]
       },
