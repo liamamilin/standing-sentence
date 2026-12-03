@@ -45,24 +45,42 @@ assert.ok(sounds.indexOf("phone") !== -1 && sounds.indexOf("city") !== -1);
 assert.ok(sounds.indexOf("three content words that start with the same letter") === -1);
 assert.ok(fs.readFileSync(require("path").join(__dirname, "../js/engine.js"), "utf8").indexOf("lesson.objectives :") === -1);
 
+var registry = {};
+course.objectives.forEach(function (objective) { registry[objective.id] = objective; });
+var attemptsFile = fs.readFileSync(require("path").join(__dirname, "../js/attempts.js"), "utf8");
+assert.strictEqual(attemptsFile.indexOf("index % pool.length"), -1);
+assert.strictEqual(attemptsFile.indexOf("bindScopes"), -1);
+var covered = {};
 course.lessons.forEach(function (lesson) {
+  assert.deepStrictEqual(lesson.mappingGaps, [], lesson.id + " " + (lesson.mappingGaps || []).join(","));
   attempts.eachPlay(lesson, function (play) {
-    if (play.type === "mark") {
-      play.tasks.forEach(function (task) {
-        assert.ok(task.objectives && task.objectives.length, lesson.id + " " + play.id);
-        assert.ok(task.objectives.length < lesson.objectives.length || lesson.objectives.length === 1, lesson.id);
+    var units = [];
+    if (play.type === "mark") play.tasks.forEach(function (task, index) { units.push([play.id + ":" + index, task.objectives]); });
+    else if (play.type === "drill") play.items.forEach(function (item) { units.push([item.id, item.objectives]); });
+    else units.push([play.id, play.objectives]);
+    units.forEach(function (pair) {
+      assert.ok(pair[1] && pair[1].length, lesson.id + " " + pair[0] + " has no explicit objectives");
+      pair[1].forEach(function (id) {
+        assert.ok(registry[id], id + " is not in the registry");
+        var owner = course.byId[registry[id].lesson];
+        assert.ok(owner, id);
+        assert.ok(owner.index <= lesson.index, id + " is used in " + lesson.id + " before it is taught");
+        covered[id] = (covered[id] ? covered[id] + ", " : "") + lesson.id + "/" + pair[0];
       });
-    } else if (play.type === "drill") {
-      play.items.forEach(function (item) {
-        assert.ok(item.objectives && item.objectives.length === 1, lesson.id + " " + item.id);
-      });
-    } else {
-      assert.ok(play.objectives && play.objectives.length, lesson.id + " " + play.id);
-      if (lesson.objectives.length > 1 && (lesson.before.length + 1) > 1 && play.type !== "write" && play.type !== "letter") {
-        assert.ok(play.objectives.length < lesson.objectives.length, lesson.id + " " + play.id + " tagged every objective");
-      }
-    }
+    });
   });
+});
+var walked = course.byId["verb-forms"].before[0].items.filter(function (item) { return item.id === "walked"; })[0];
+assert.deepStrictEqual(walked.objectives.slice().sort(), ["verb.principal", "verb.spelling"]);
+var gone = course.byId["verb-forms"].before[0].items.filter(function (item) { return item.id === "gone"; })[0];
+assert.ok(gone.objectives.indexOf("verb.irregular") !== -1);
+assert.ok(gone.objectives.indexOf("verb.spelling") === -1);
+course.objectives.forEach(function (objective) {
+  if (objective.id.indexOf("meta.") === 0) {
+    assert.ok(require("../js/data/item-objectives.js").evidence[objective.id], objective.id);
+    return;
+  }
+  assert.ok(covered[objective.id], "no assessed task for " + objective.id);
 });
 
 course.objectives.forEach(function (objective) {
@@ -164,12 +182,11 @@ course.allPlays().forEach(function (row) {
   } else if (play.type === "write") {
     check({ text: sampleWrite(play.spec), previous: "not the draft" });
   } else if (play.type === "alliteration") {
-    var heard = score.assess(play, { text: "Fun photos fill the phone.", sound: "/f/", readAloud: true });
+    var heard = score.assess(play, { text: "Fun photos fill the phone.", sound: "/f/", readAloud: true, subject: "photos", predicate: "fill" });
     assert.ok(heard.ok, label + " " + (heard.why || ""));
-    var unread = score.assess(play, { text: "Fun photos fill the phone.", sound: "/f/", readAloud: false });
-    assert.strictEqual(unread.ok, false, label + " listened");
-    var unnamed = score.assess(play, { text: "Cat city cake sat quietly.", readAloud: true });
-    assert.strictEqual(unnamed.ok, false, label + " sound");
+    var fragment = score.assess(play, { text: "The old green tree.", sound: "/g/", readAloud: true, subject: "tree", predicate: "green" });
+    assert.strictEqual(fragment.ok, false, label);
+    assert.ok(fragment.why.indexOf("old green tree") !== -1 || fragment.why.indexOf("not a sentence") !== -1 || fragment.why.indexOf("names a thing") !== -1);
   } else if (play.type === "letter") {
     check(sampleLetter(play));
   } else if (play.type === "card") {

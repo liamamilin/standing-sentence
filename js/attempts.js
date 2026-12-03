@@ -38,7 +38,8 @@
   }
 
   function recordScoped(store, spec) {
-    var objectives = objectivesOf(spec.play, spec.taskIndex || 0);
+    var objectives = spec.objectives ? list(spec.objectives) : objectivesOf(spec.play, spec.taskIndex || 0);
+    if (!objectives.length) return [];
     store.recordAttempt({
       lessonId: spec.lessonId,
       playId: spec.play.id,
@@ -123,23 +124,43 @@
     return {};
   }
 
-  function bindScopes(lesson) {
-    var slots = [];
-    function add(owner) { slots.push(owner); }
+  function unitKeys(lesson, play) {
+    if (play.type === "mark") return play.tasks.map(function (task, index) { return lesson.id + "/" + play.id + ":" + index; });
+    if (play.type === "drill") return play.items.map(function (item) { return lesson.id + "/" + play.id + ":" + item.id; });
+    return [lesson.id + "/" + play.id];
+  }
+
+  function lookupMap(map, lesson, local) {
+    if (map[lesson.id + "/" + local]) return map[lesson.id + "/" + local];
+    var owners = 0;
+    if (map[local]) owners = 1;
+    return owners ? map[local] : null;
+  }
+
+  function applyExplicit(lesson, map) {
+    var missing = [];
     eachPlay(lesson, function (play) {
-      if (play.type === "mark") play.tasks.forEach(add);
-      else if (play.type === "drill") play.items.forEach(add);
-      else add(play);
+      if (play.type === "mark") {
+        play.tasks.forEach(function (task, index) {
+          var found = lookupMap(map, lesson, play.id + ":" + index);
+          if (!found) missing.push(lesson.id + "/" + play.id + ":" + index);
+          else task.objectives = found.slice();
+        });
+        return;
+      }
+      if (play.type === "drill") {
+        play.items.forEach(function (item) {
+          var found = lookupMap(map, lesson, play.id + ":" + item.id);
+          if (!found) missing.push(lesson.id + "/" + play.id + ":" + item.id);
+          else item.objectives = found.slice();
+        });
+        return;
+      }
+      var found = lookupMap(map, lesson, play.id);
+      if (!found) missing.push(lesson.id + "/" + play.id);
+      else play.objectives = found.slice();
     });
-    var pool = (lesson.objectives || []).slice();
-    if (!pool.length || !slots.length) return;
-    slots.forEach(function (slot, index) {
-      if (!slot.objectives || !slot.objectives.length) slot.objectives = [pool[index % pool.length]];
-    });
-    pool.forEach(function (id) {
-      var present = slots.some(function (slot) { return slot.objectives.indexOf(id) !== -1; });
-      if (!present) slots[0].objectives.push(id);
-    });
+    return missing;
   }
 
   return {
@@ -150,7 +171,8 @@
     findForObjective: findForObjective,
     draftKey: draftKey,
     afterEdit: afterEdit,
-    bindScopes: bindScopes,
+    applyExplicit: applyExplicit,
+    unitKeys: unitKeys,
     eachPlay: eachPlay
   };
 });

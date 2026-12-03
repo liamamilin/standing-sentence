@@ -254,20 +254,8 @@
       return;
     }
     if (act === "desk-library-check") {
-      var lib = store.library();
-      var errors = [];
-      if (!String(lib.question || "").trim()) errors.push("Write your own question.");
-      var ready = (lib.sources || []).filter(function (source) { return source && source.author && source.title && source.year; });
-      if (ready.length < 3) errors.push("Three sources each need an author, a title, and a year.");
-      ["draft1", "draft2", "draft3", "prelim", "finalOutline"].forEach(function (key) {
-        if (!String(lib[key] || "").trim()) errors.push("The " + key + " is still empty.");
-      });
-      ready.forEach(function (source) {
-        var last = source.author.split(" ").slice(-1)[0];
-        if (String(lib.draft3 || "").indexOf(last) === -1) errors.push("The final draft does not name " + last + ".");
-      });
-      if (String(lib.draft1 || "") && lib.draft1 === lib.draft2) errors.push("The second draft is identical to the first.");
-      note(main, errors.length ? errors.join(" ") : "The pieces I can see are present: question, three sources, outlines, and three drafts that name the authors. That is not a grade of the essay.", !!errors.length);
+      var report = checkLibrary(store.library());
+      note(main, report.ok ? report.note : report.errors.join(" "), !report.ok);
     }
   }
 
@@ -337,6 +325,7 @@
       } else {
         var patch = {};
         patch[name] = t.value;
+        if (name === "draft3") patch.checklist = {};
         store.saveLibrary(patch);
       }
     }
@@ -362,5 +351,43 @@
     }
   }
 
-  return { owns: owns, draw: draw, onAct: onAct, onInput: onInput, onChange: onChange };
+  function checkLibrary(lib) {
+    lib = lib || {};
+    var errors = [];
+    if (!String(lib.question || "").trim()) errors.push("Write your own research question.");
+    var sources = lib.sources || [];
+    var ready = 0;
+    var i;
+    for (i = 0; i < 3; i++) {
+      var source = sources[i] || {};
+      if (source.author && source.title && source.year) ready += 1;
+      else errors.push("Source " + (i + 1) + " needs an author, a title, and a year.");
+      var noteText = (lib.notes && (lib.notes[i] || lib.notes[String(i)])) || "";
+      if (!String(noteText).trim()) errors.push("Notes for source " + (i + 1) + " are empty.");
+    }
+    function hierarchy(text, name) {
+      var lines = String(text || "").split(/\n/).map(function (line) { return line.trim(); }).filter(Boolean);
+      var main = lines.some(function (line) { return /^(I\.|1\.)/.test(line); });
+      var detail = lines.some(function (line) { return /^(A\.|a\.|- )/.test(line); });
+      if (!main || !detail) errors.push(name + " needs a main point (I. or 1.) and a detail under it (A. or - ). That is structure, not a quality score.");
+    }
+    hierarchy(lib.prelim, "The preliminary outline");
+    hierarchy(lib.finalOutline, "The final outline");
+    if (!String(lib.draft1 || "").trim() || !String(lib.draft2 || "").trim() || !String(lib.draft3 || "").trim()) {
+      errors.push("The first draft, second draft, and final draft are saved separately. One of them is empty.");
+    }
+    if (String(lib.draft1 || "") && lib.draft1 === lib.draft2) errors.push("The second draft is still identical to the first. Change something from the first draft.");
+    (sources || []).forEach(function (source) {
+      if (!source || !source.author) return;
+      var last = source.author.split(" ").slice(-1)[0];
+      if (last && String(lib.draft3 || "").indexOf(last) === -1) errors.push("The final draft does not name " + last + ". Naming a source is not a judgment that the essay is good.");
+    });
+    return {
+      ok: errors.length === 0 && ready >= 3,
+      errors: errors,
+      note: "The question, three sources, notes, two outlines with a main point and a detail, and three different drafts are present. This is not a score of the essay's quality."
+    };
+  }
+
+  return { owns: owns, draw: draw, onAct: onAct, onInput: onInput, onChange: onChange, checkLibrary: checkLibrary };
 });

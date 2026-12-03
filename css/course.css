@@ -162,6 +162,13 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 
 .start span, .lines span { font-size: 1.15rem; }
 
+.diagram-svg { width: 100%; max-width: 40rem; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 0.6rem; display: block; }
+.diagram-svg line { stroke: #1c1915; stroke-width: 2; }
+.diagram-svg line[data-line="compound-join"] { stroke-dasharray: 4 3; }
+.diagram-hit { fill: rgba(15, 76, 92, 0.08); stroke: #0f4c5c; stroke-width: 1; cursor: pointer; }
+.diagram-hit:focus { stroke: #b45309; stroke-width: 3; }
+.diagram-word { font: 15px Georgia, serif; fill: #1c1915; }
+
 .diagram {
   position: relative;
   min-height: 16rem;

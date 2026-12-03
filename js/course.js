@@ -12,6 +12,7 @@
   }
 
   var attempts = (root.SS && root.SS.attempts) ? root.SS.attempts : req("./attempts.js");
+  var itemObjectives = (root.SS && root.SS.itemObjectives) ? root.SS.itemObjectives : req("./data/item-objectives.js");
   var objectives = load("objectives", "objectives.js");
   var lessons = []
     .concat(load("stage1", "stage1.js"))
@@ -34,7 +35,7 @@
     });
   });
   lessons.forEach(function (lesson, index) {
-    attempts.bindScopes(lesson);
+    lesson.mappingGaps = attempts.applyExplicit(lesson, itemObjectives.map);
     lesson.index = index;
     byId[lesson.id] = lesson;
     var reviews = [];

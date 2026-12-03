@@ -23,7 +23,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Test the published course
-        run: node test/score.test.js && node test/progress.test.js && node test/attempts.test.js && node test/interactions.test.js && node test/course.test.js && node test/pages.test.js && npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium && node test/browser.test.js
+        run: node test/score.test.js && node test/progress.test.js && node test/attempts.test.js && node test/interactions.test.js && node test/diagram.test.js && node test/schedule.test.js && node test/course.test.js && node test/pages.test.js && npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium && node test/browser.test.js
       - name: Collect the static site
         run: |
           mkdir -p _site

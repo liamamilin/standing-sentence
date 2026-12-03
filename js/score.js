@@ -395,19 +395,35 @@
   function gradeSoundCheck(payload) {
     var raw = String((payload && payload.text) || "").trim();
     var errors = [];
+    var low = raw.toLowerCase();
     if (!raw) errors.push("Write the sentence before you check.");
     else {
       if (!/^[A-Z"“]/.test(raw)) errors.push("Start with a capital letter.");
       if (!/[.!?]$/.test(raw)) errors.push("Finish the sentence with an end mark.");
-      if (words(raw).length < 4) errors.push("Name a focus and say what it did. A sound with no news is not the sentence.");
+      if (!hasVerbLike(low)) errors.push("A capital, a period, and several words are not a sentence. “The old green tree.” names a thing and stops. Say what that focus does, or this check cannot treat it as finished.");
     }
-    if (!payload || !payload.sound) errors.push("Name the beginning sound you hear. This check cannot hear the sentence for you.");
-    if (!payload || !payload.readAloud) errors.push("Read the sentence aloud, then mark that you listened. Same letters are not the same sound: cat and city both start with c.");
+    var subject = String((payload && payload.subject) || "").trim();
+    var predicate = String((payload && payload.predicate) || "").trim();
+    if (!subject || !predicate) errors.push("Name the subject and the predicate yourself. This check does not parse the sentence for you.");
+    else if (raw && (low.indexOf(subject.toLowerCase()) === -1 || low.indexOf(predicate.toLowerCase()) === -1)) {
+      errors.push("The subject and the predicate you named have to be words in the sentence.");
+    } else if (subject.toLowerCase() === predicate.toLowerCase()) {
+      errors.push("The subject and the predicate are not the same words.");
+    }
+    if (!payload || !payload.sound) errors.push("Name the beginning sound you hear.");
+    if (!payload || !payload.readAloud) errors.push("Read the sentence aloud, then mark that you listened.");
     return {
       ok: errors.length === 0,
       errors: errors,
-      note: "Checked: a finished sentence, a sound you named, and that you listened. Not checked: whether those sounds really match. phone, photo, and fun share /f/ even though the letters differ."
+      note: "You named a subject, a predicate, and a beginning sound, and you marked that you read the sentence aloud. This check did not hear you, and it did not verify that the sounds match. phone, photo, and fun can share /f/ with different letters. cat and city share c and not a sound."
     };
+  }
+
+  function hasVerbLike(low) {
+    var verbs = { is: 1, are: 1, was: 1, were: 1, be: 1, been: 1, being: 1, has: 1, have: 1, had: 1, do: 1, does: 1, did: 1, fill: 1, fills: 1, filled: 1, rattled: 1, stood: 1, fell: 1, blew: 1, struck: 1, worried: 1, worried: 1 };
+    return words(low.replace(/[^a-z'\s-]/g, " ")).some(function (word) {
+      return verbs[word] || /ed$/.test(word) || /ing$/.test(word);
+    });
   }
 
   function thirdPerson(base) {
@@ -425,8 +441,8 @@
     return base + "ed";
   }
 
-  function playObjectives(play, lesson) {
-    return (play && play.objectives && play.objectives.length) ? play.objectives : (lesson.objectives || []);
+  function playObjectives(play) {
+    return (play && play.objectives && play.objectives.length) ? play.objectives.slice() : [];
   }
 
   function diagnosticReport(items, results) {
@@ -463,6 +479,20 @@
     return { ok: true, why: why || "Each item is in the relation it actually has.", detail: result };
   }
 
+  function diagramRelation(id) {
+    if (id === "do") return "A direct object stays on the baseline after the divider that stops at the line.";
+    if (id === "io") return "An indirect object hangs under the verb on a slant. It is not the direct object.";
+    if (id === "conj") return "The conjunction sits on the link between the two baselines, not inside a predicate.";
+    if (id === "prep" || id === "p") return "The preposition sits on the slant leaving the word it modifies.";
+    if (id === "op" || id === "o") return "The object of the preposition sits on the short horizontal line at the end of that slant.";
+    if (id === "adj") return "An adjective hangs on a slant under the noun. It is not a complement.";
+    if (id === "adv") return "An adverb hangs on a slant under the word it modifies.";
+    if (id === "ij") return "An interjection stays off the baseline.";
+    if (/^s/.test(id)) return "The subject sits left of the vertical divider on its baseline.";
+    if (/^v/.test(id)) return "The verb sits on the baseline to the right of the subject divider.";
+    return "Match the word to the relation drawn by the line, not to a label.";
+  }
+
   function withWhy(result) {
     if (!result) return { ok: false, why: "No result." };
     if (!result.why && result.errors && result.errors.length) result.why = result.errors.join(" ");
@@ -487,8 +517,12 @@
     }
     if (play.type === "diagram") {
       var slots = gradeSlots(play.slots, payload.filled || {});
+      if (!slots.ok && slots.wrong.length) {
+        var missed = slots.wrong[0];
+        var placedWord = payload.filled[missed.id] || "";
+        return { ok: false, why: "“" + placedWord + "” is on the wrong part of the diagram. " + diagramRelation(missed.id), detail: slots };
+      }
       if (!slots.ok && slots.empty.length) return { ok: false, why: "Every relation still needs its word.", detail: slots };
-      if (!slots.ok) return { ok: false, why: "“" + (payload.filled[slots.wrong[0].id] || "") + "” does not have the job labeled “" + slots.wrong[0].label + ".”", detail: slots };
       return { ok: true, why: play.why, detail: slots };
     }
     if (play.type === "punctuate") {

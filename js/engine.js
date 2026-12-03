@@ -126,8 +126,61 @@
         '<p class="fine">Original examples for study. Not a copy of a published textbook. English first. A Chinese gloss appears only after a hard term has been earned. Tab and Enter reach every control. The record stays in this browser.</p>';
     }
 
+    function drawEnginePaper() {
+      var item = session.paper.items[session.index];
+      if (!item) return "<article class=\"work\"><h1>This paper has no items.</h1></article>";
+      return '<article class="work"><p class="fine">' + esc(session.paper.title) + " · " + (session.index + 1) + " of " + session.paper.items.length + "</p><h1>" + esc(item.play.prompt || session.paper.title) + "</h1>" +
+        drawPlay(item.play) + feedbackBox() + nextRow(!!session.play.solved) + "</article>";
+    }
+
+    function checkPaper() {
+      var item = session.paper.items[session.index];
+      var result = score.assess(item.play, payloadFor(item.play));
+      if (!session.results[session.index]) {
+        var objectives = (item.objectives && item.objectives.length) ? item.objectives : attempts.objectivesOf(item.play, session.play.task);
+        attempts.recordScoped(store, {
+          lessonId: item.lessonId,
+          play: item.play,
+          taskIndex: session.play.task,
+          ok: !!result.ok,
+          clears: false,
+          objectives: objectives
+        });
+        session.results[session.index] = { ok: !!result.ok, objectives: objectives };
+      }
+      session.play.feedback = result.why || "";
+      session.play.bad = !result.ok;
+      session.play.solved = true;
+      render();
+    }
+
+    function advancePaper() {
+      if (!session.play.solved) return;
+      if (session.index < session.paper.items.length - 1) {
+        session.index += 1;
+        session.play = blankPlay();
+        shuffleOptions(session.paper.items[session.index].play);
+        render();
+        return;
+      }
+      var correct = session.results.filter(function (row) { return row && row.ok; }).length;
+      var misses = [];
+      session.results.forEach(function (row) {
+        if (row && !row.ok) (row.objectives || []).forEach(function (id) { if (misses.indexOf(id) === -1) misses.push(id); });
+      });
+      store.saveAssessment(session.paper.id, { correct: correct, total: session.paper.items.length, misses: misses });
+      session.quizReport = { title: session.paper.title, correct: correct, total: session.paper.items.length };
+      session.paper = null;
+      session.results = [];
+      render();
+    }
+
     function draw() {
       if (!session) return "";
+      if (session.quizReport && desks.owns(session.mode)) {
+        return '<article class="work"><h1>' + esc(session.quizReport.title) + "</h1><p>" + session.quizReport.correct + " of " + session.quizReport.total + ' held. Missed objectives are the ones this item measured.</p><button type="button" data-act="desk-papers">Back to the schedule</button></article>';
+      }
+      if (session.paper) return drawEnginePaper();
       if (desks.owns(session.mode)) return desks.draw(session, store, course, built);
       if (session.mode === "lesson") return drawLesson();
       if (session.mode === "gate") return drawGate();
@@ -255,29 +308,13 @@
     }
 
     function drawDiagram(play) {
-      var placed = {};
-      Object.keys(session.play.filled).forEach(function (id) { placed[session.play.filled[id]] = id; });
-      var places = {
-        s1: "left:6%;top:22%", v1: "left:32%;top:22%", conj: "left:46%;top:42%",
-        s2: "left:6%;top:62%", v2: "left:32%;top:62%", s: "left:8%;top:40%",
-        v: "left:36%;top:40%", do: "left:64%;top:40%", io: "left:36%;top:64%",
-        prep: "left:50%;top:58%", p: "left:50%;top:58%", op: "left:68%;top:72%",
-        o: "left:68%;top:72%", adj: "left:8%;top:64%", adv: "left:36%;top:64%", ij: "left:8%;top:6%"
-      };
-      var spots = play.slots.map(function (slot) {
-        var word = session.play.filled[slot.id] || "";
-        var role = diagramRole(slot);
-        var style = places[slot.id] || "left:8%;top:40%";
-        return '<button type="button" class="hot hot-' + role + '" style="' + style + '" data-act="place" data-hot="' + esc(slot.id) + '" data-focus="hot-' + esc(slot.id) + '" aria-label="' + esc(slot.label) + '">' + esc(word || "·") + "</button>";
-      }).join("");
+      var drawn = root.SS.diagram.svg(play.slots, session.play.filled);
       var bank = play.bank.map(function (word) {
-        var used = placed[word] ? "true" : "false";
         var on = session.play.picked === word ? "true" : "false";
-        return '<button type="button" class="token" data-act="pick" data-word="' + esc(word) + '" data-focus="word-' + esc(word) + '" aria-pressed="' + on + '" data-used="' + used + '">' + esc(word) + "</button>";
+        return '<button type="button" class="token" data-act="pick" data-word="' + esc(word) + '" data-focus="word-' + esc(word) + '" aria-pressed="' + on + '">' + esc(word) + "</button>";
       }).join("");
-      return '<p class="fine">The lines are a picture of relations you can already explain. Pick a word, then pick the place on the drawing where that relation sits. The place is not a new name for the relation.</p>' +
-        '<div class="diagram diagram-' + esc(play.layout || "line") + '" role="group" aria-label="Sentence diagram">' + spots + "</div>" +
-        '<div class="tokens">' + bank + "</div>";
+      return '<p class="fine">The lines are the relations. Pick a word, then press the place on the diagram where that relation is drawn. You can move a word and check again.</p>' +
+        drawn.markup + '<div class="tokens">' + bank + "</div>";
     }
 
     function marks() {
@@ -322,8 +359,11 @@
           var label = value || "The sound I hear";
           return '<option value="' + esc(value) + '"' + (session.play.sound === value ? " selected" : "") + ">" + esc(label) + "</option>";
         }).join("");
-        sound = '<label class="stack">Beginning sound I hear<select data-sound="1">' + options + "</select></label>" +
-          '<label class="rubric"><input type="checkbox" data-aloud="1"' + (session.play.readAloud ? " checked" : "") + "><span>I read the sentence aloud and listened for that sound. phone, photo, and fun can share /f/. cat and city share a letter and not a sound.</span></label>";
+        sound = '<label class="stack">Subject I am naming<input data-part="subject" value="' + esc(session.play.subject || "") + '"></label>' +
+          '<label class="stack">Predicate I am naming<input data-part="predicate" value="' + esc(session.play.predicate || "") + '"></label>' +
+          '<label class="stack">Beginning sound I hear<select data-sound="1">' + options + "</select></label>" +
+          '<p class="fine">The page cannot hear you and will not decide that the sounds match. phone, photo, and fun can share /f/. cat and city share a letter and not a sound.</p>' +
+          '<label class="rubric"><input type="checkbox" data-aloud="1"' + (session.play.readAloud ? " checked" : "") + "><span>I read the sentence aloud and listened for that sound.</span></label>";
       }
       return earlier + field + sound;
     }
@@ -405,7 +445,7 @@
       if (play.type === "punctuate") return { caps: p.caps, gaps: p.gaps };
       if (play.type === "drill") return { index: p.task, text: p.text };
       if (play.type === "compose" || play.type === "edit") return { text: p.text };
-      if (play.type === "alliteration") return { text: p.text, sound: p.sound, readAloud: p.readAloud };
+      if (play.type === "alliteration") return { text: p.text, sound: p.sound, readAloud: p.readAloud, subject: p.subject, predicate: p.predicate };
       if (play.type === "write") {
         var previous = "";
         if (play.spec && play.spec.differFromWriting) previous = store.writing(play.spec.differFromWriting);
@@ -496,6 +536,7 @@
     }
 
     function advance() {
+      if (session.paper) return advancePaper();
       if (session.mode === "practice") return advancePractice();
       if (session.mode === "diagnostic") return advanceDiagnostic();
       var phase = currentPhase();
@@ -750,14 +791,24 @@
     }
 
     function onClick(event) {
-      var target = event.target.closest("button");
+      var target = event.target.closest("[data-act]");
       if (!target || target.disabled) return;
       var act = target.getAttribute("data-act");
       if (act && act.indexOf("desk-") === 0) {
+        var previousPaper = session.paper && session.paper.id;
         desks.onAct({
           session: session, store: store, act: act, target: target, main: main,
           schedule: built, score: score, attempts: attempts, render: render
         });
+        if (act === "desk-papers") session.quizReport = null;
+        if (session.paper && (!previousPaper || session.paper.id !== previousPaper)) {
+          session.play = blankPlay();
+          session.results = [];
+          session.index = 0;
+          session.quizReport = null;
+          if (session.paper.items[0]) shuffleOptions(session.paper.items[0].play);
+          render();
+        }
         return;
       }
       if (act === "pick") {
@@ -786,7 +837,8 @@
       }
       if (act === "choice") {
         session.play.choice = target.getAttribute("data-choice");
-        if (session.mode === "lesson") checkCurrent();
+        if (session.paper) checkPaper();
+        else if (session.mode === "lesson") checkCurrent();
         else checkSpecial();
         return;
       }
@@ -807,7 +859,8 @@
         return;
       }
       if (act === "check") {
-        if (session.mode === "lesson") checkCurrent();
+        if (session.paper) checkPaper();
+        else if (session.mode === "lesson") checkCurrent();
         else checkSpecial();
         return;
       }
@@ -858,6 +911,7 @@
       if (t.hasAttribute("data-gap")) session.play.gaps[Number(t.getAttribute("data-gap"))] = t.value;
       if (t.hasAttribute("data-position")) session.play.positions[t.getAttribute("data-position")] = t.value;
       if (t.hasAttribute("data-detail")) session.play.assign[t.getAttribute("data-detail")] = t.value;
+      if (t.hasAttribute("data-part")) session.play[t.getAttribute("data-part")] = t.value;
       if (t.hasAttribute("data-sound")) session.play.sound = t.value;
       if (t.hasAttribute("data-aloud")) {
         session.play.readAloud = t.checked;
@@ -886,6 +940,11 @@
       var t = event.target;
       if (!session || !session.play || !t) return;
       if (t.hasAttribute("data-rubric")) return;
+      if (t.hasAttribute("data-part")) {
+        session.play[t.getAttribute("data-part")] = t.value;
+        session.play.solved = false;
+        return;
+      }
       if (desks.owns(session.mode) && t.hasAttribute("data-desk-field")) {
         desks.onInput({ session: session, store: store, target: t, main: main });
         return;
@@ -921,6 +980,13 @@
     }
 
     main.addEventListener("click", onClick);
+    main.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      var target = event.target.closest("[data-act]");
+      if (!target || target.tagName === "BUTTON" || target.tagName === "A") return;
+      event.preventDefault();
+      target.click();
+    });
     main.addEventListener("change", onChange);
     main.addEventListener("input", onInput);
 

@@ -77,8 +77,10 @@ assert.strictEqual(score.assess(notes, { notes: { s: "Chips kept the bed damp af
 wrong("notes-copy", notes, { notes: { s: "A layer of mulch shades the soil today." } });
 wrong("notes-empty", notes, { notes: {} });
 
-assert.strictEqual(score.assess({ type: "alliteration" }, { text: "Fun photos fill the phone.", sound: "/f/", readAloud: true }).ok, true);
-wrong("alliteration-unheard", { type: "alliteration" }, { text: "Fun photos fill the phone.", sound: "/f/", readAloud: false });
-wrong("alliteration-letter-only", { type: "alliteration" }, { text: "Cat city cake sat.", readAloud: true });
+var heard = { text: "Fun photos fill the phone.", sound: "/f/", readAloud: true, subject: "photos", predicate: "fill" };
+assert.strictEqual(score.assess({ type: "alliteration" }, heard).ok, true);
+var tree = score.assess({ type: "alliteration" }, { text: "The old green tree.", sound: "/g/", readAloud: true, subject: "tree", predicate: "green" });
+assert.strictEqual(tree.ok, false);
+assert.ok(tree.why.indexOf("green tree") !== -1 || tree.why.indexOf("names a thing") !== -1);
 
 console.log("interactions ok");

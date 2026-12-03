@@ -132,6 +132,115 @@ async function launch(chromium) {
   await select.focus();
   await mobile.keyboard.press("ArrowDown");
 
+  var courseMod = require("../js/course.js");
+  var scheduleMod = require("../js/schedule.js");
+  var desks = require("../js/desks.js");
+  var built = scheduleMod.build(courseMod.lessons);
+  var diagramPage = await open(390);
+  await diagramPage.goto(base + "/index.html");
+  var prior = courseMod.lessons.filter(function (lesson) { return lesson.index < courseMod.byId["diagram-compound"].index; }).map(function (lesson) { return lesson.id; });
+  await diagramPage.evaluate(function (ids) {
+    var data = JSON.parse(localStorage.getItem("standing-sentence.v3") || "{}");
+    data.v = 3;
+    data.lessons = data.lessons || {};
+    ids.forEach(function (id) { data.lessons[id] = { done: true, at: Date.now() }; });
+    localStorage.setItem("standing-sentence.v3", JSON.stringify(data));
+  }, prior);
+  await diagramPage.goto(base + "/index.html#/lesson/diagram-compound");
+  await diagramPage.locator("svg.diagram-svg").waitFor();
+  assert.ok(await diagramPage.locator('svg line[data-line="baseline"]').count() >= 2);
+  assert.ok(await diagramPage.locator('svg line[data-line="compound-join"]').count() >= 1);
+  await diagramPage.locator('[data-word="and"]').click();
+  await diagramPage.locator('[data-hot="s1"]').click();
+  await diagramPage.locator('[data-word="dog"]').click();
+  await diagramPage.locator('[data-hot="v1"]').click();
+  await diagramPage.locator('[data-word="barked"]').click();
+  await diagramPage.locator('[data-hot="conj"]').click();
+  await diagramPage.locator('[data-word="cat"]').click();
+  await diagramPage.locator('[data-hot="s2"]').click();
+  await diagramPage.locator('[data-word="hid"]').click();
+  await diagramPage.locator('[data-hot="v2"]').click();
+  await diagramPage.getByRole("button", { name: "Check this" }).click();
+  var diagramFeedback = await diagramPage.locator(".feedback").innerText();
+  assert.ok(/baseline|link|conjunction/i.test(diagramFeedback), diagramFeedback);
+  await diagramPage.locator('[data-word="and"]').click();
+  await diagramPage.locator('[data-hot="conj"]').click();
+  await diagramPage.locator('[data-word="dog"]').click();
+  await diagramPage.locator('[data-hot="s1"]').click();
+  await diagramPage.locator('[data-word="barked"]').click();
+  await diagramPage.locator('[data-hot="v1"]').click();
+  await diagramPage.locator('[data-word="cat"]').click();
+  await diagramPage.locator('[data-hot="s2"]').click();
+  await diagramPage.locator('[data-word="hid"]').click();
+  await diagramPage.locator('[data-hot="v2"]').click();
+  await diagramPage.getByRole("button", { name: "Check this" }).click();
+  assert.strictEqual(await diagramPage.locator("button", { hasText: "Next" }).isEnabled(), true);
+  assert.strictEqual(await diagramPage.evaluate(function () { return document.documentElement.scrollWidth > window.innerWidth + 1; }), false);
+
+  var assess = await open();
+  var papers = built.weeks.concat(built.tests);
+  for (var q = 0; q < papers.length; q++) {
+    await assess.goto(base + "/assess.html");
+    await assess.getByRole("button", { name: papers[q].title, exact: true }).click();
+    assert.ok((await assess.locator(".fine").first().innerText()).indexOf(papers[q].title) !== -1, papers[q].id);
+  }
+  await assess.goto(base + "/assess.html");
+  await assess.getByRole("button", { name: "Weekly quiz 1", exact: true }).click();
+  var firstQuiz = built.weeks[0].items[0];
+  if (firstQuiz.play.type === "choose") {
+    var bad = firstQuiz.play.options.filter(function (option) { return !option.ok; })[0];
+    await assess.getByRole("button", { name: bad.text, exact: true }).click();
+  } else {
+    await assess.getByRole("button", { name: "Check this" }).click();
+  }
+  await assess.locator("button", { hasText: "Next" }).click();
+  await assess.goto(base + "/practice.html");
+  var afterMiss = await assess.locator("main").innerText();
+  assert.ok(afterMiss.indexOf("Nothing has slipped") === -1, afterMiss.slice(0, 160));
+
+  var reports = await open();
+  await reports.goto(base + "/reports.html");
+  await reports.getByRole("button", { name: /Report 1/ }).click();
+  await reports.locator('[data-desk-field="title"]').fill("River Notes");
+  await reports.locator('[data-desk-field="finalText"]').fill("Mara returned the notebook.");
+  await reports.locator('[data-desk-check="final"]').check();
+  await reports.locator('[data-desk-field="finalText"]').fill("Mara returned the notebook before dinner.");
+  assert.strictEqual(await reports.locator('[data-desk-check="final"]').isChecked(), false);
+  await reports.getByRole("button", { name: "All five reports" }).click();
+  await reports.getByRole("button", { name: /Report 2/ }).click();
+  await reports.locator('[data-desk-field="title"]').fill("The Blue Gate");
+  await reports.getByRole("button", { name: "All five reports" }).click();
+  await reports.getByRole("button", { name: /Report 1/ }).click();
+  assert.strictEqual(await reports.locator('[data-desk-field="title"]').inputValue(), "River Notes");
+  await reports.reload();
+  await reports.getByRole("button", { name: /Report 1/ }).click();
+  assert.strictEqual(await reports.locator('[data-desk-field="finalText"]').inputValue(), "Mara returned the notebook before dinner.");
+
+  var library = await open();
+  await library.goto(base + "/library.html");
+  await library.locator('[data-desk-field="question"]').fill("How do school gardens keep water?");
+  for (var s = 0; s < 3; s++) {
+    await library.locator('[data-desk-field="author-' + s + '"]').fill("Author " + s + " Lane");
+    await library.locator('[data-desk-field="title-' + s + '"]').fill("Source " + s);
+    await library.locator('[data-desk-field="year-' + s + '"]').fill("2020");
+    await library.locator('[data-desk-field="note-' + s + '"]').fill("Note " + s + " says the soil stays damp.");
+  }
+  var outline = "I. Shade\n- Chips cover the soil.";
+  await library.locator('[data-desk-field="prelim"]').fill(outline);
+  await library.locator('[data-desk-field="finalOutline"]').fill("1. Water stays\nA. Students still water.");
+  await library.locator('[data-desk-field="draft1"]').fill("First draft about Lane.");
+  await library.locator('[data-desk-field="draft2"]').fill("Second draft about Lane with a change.");
+  await library.locator('[data-desk-field="draft3"]').fill("Final draft names Lane.");
+  await library.getByRole("button", { name: "Check the structure I can see" }).click();
+  var libraryNote = await library.locator("[data-desk-note]").innerText();
+  assert.ok(libraryNote.indexOf("not a score") !== -1 || libraryNote.indexOf("not a judgment") !== -1 || libraryNote.indexOf("quality") !== -1, libraryNote);
+  await library.reload();
+  assert.strictEqual(await library.locator('[data-desk-field="note-1"]').inputValue(), "Note 1 says the soil stays damp.");
+  assert.strictEqual(await library.locator('[data-desk-field="draft2"]').inputValue(), "Second draft about Lane with a change.");
+  var emptyCheck = desks.checkLibrary({ question: "Q", sources: [{ author: "A", title: "T", year: "1" }], notes: {}, prelim: "no hierarchy", finalOutline: "", draft1: "a", draft2: "a", draft3: "a" });
+  assert.strictEqual(emptyCheck.ok, false);
+  assert.ok(emptyCheck.errors.some(function (line) { return line.indexOf("Notes") !== -1; }));
+
   assert.deepStrictEqual(errors, []);
   await browser.close();
   server.close();
