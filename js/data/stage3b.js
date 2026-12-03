@@ -265,10 +265,12 @@
       },
       question: "Which shape of the pronoun matches the job, and which noun is it standing for?",
       phenomenon: "She and I saw the dog. The dog saw her and me. This boot is muddy. This is muddy.",
-      lines: ["She and I saw the dog.", "Give the leash to her and me.", "I hurt myself.", "This is muddy. This boot is muddy."],
+      lines: ["She and I saw the dog.", "Give the leash to her and me.", "The dog hurt itself.", "I carried the tent myself.", "This is muddy. This boot is muddy."],
       contrasts: [
         { text: "She and I saw the dog.", note: "Subject spot: she, I. Drop the other person and test: I saw the dog, not me saw the dog." },
-        { text: "The dog saw her and me.", note: "Object spot: her, me. The dog saw me, not the dog saw I." }
+        { text: "The dog saw her and me.", note: "Object spot: her, me. The dog saw me, not the dog saw I." },
+        { text: "The dog hurt itself.", note: "itself points back to the dog. The dog did the hurting and received it. Many grammars call this reflexive. This course still calls itself a compound pronoun." },
+        { text: "I carried the tent myself.", note: "I is already the subject. myself only emphasizes that subject. Many grammars call this intensive." }
       ],
       counter: "A compound pronoun in this course is a -self form: myself, ourselves. It is not the same thing as a compound subject (She and I). “Myself saw the dog” fails because a -self form does not take the subject’s place. Who and whom: formal writing uses who for subjects and whom for objects. In a lot of speech, who covers both. You are learning the formal distinction, not policing conversation. This, that, these, and those are pronouns when they stand alone and adjectives in this course when they modify a noun. Singular they is common and accepted by some current style guides; the formal exercises here use a clearly singular or plural pronoun, or a rewrite.",
       before: [
@@ -316,7 +318,7 @@
             card("heradj", "her jar", "mod", "her on a noun is the possessive adjective. The object form her, as in saw her, is a different job with the same spelling."),
             card("hers", "The jar is hers.", "alone", "hers is the form that stands alone. her does not."),
             card("his", "his bowl / The bowl is his.", "same", "his does not change. On a noun it modifies. Alone it stands for the noun."),
-            card("its", "its leash", "mod", "its sits on the noun and has no apostrophe. The spelling that would stand alone is the same word, and that use is rare. it's is a different word, it is, which you will mark as a contraction later."),
+            card("its", "its leash", "mod", "its modifies leash. In ordinary sentences that is its job. It is not a stand-alone possessive the way mine and hers are. “The leash is its” is not a normal sentence. its has no apostrophe. it's is a different word, it is."),
             card("our", "our jars", "mod", "our sits on the noun."),
             card("ours", "The jars are ours.", "alone", "ours stands alone."),
             card("their", "their map", "mod", "their sits on the noun and agrees with a plural owner."),
@@ -329,8 +331,18 @@
           prompt: "Which sentence uses a compound (-self) pronoun correctly?",
           options: [
             opt("a", "Myself carried the tent.", false, "The -self form cannot take the subject’s chair. I carried the tent."),
-            opt("b", "I carried the tent myself.", true, "myself intensifies I. The subject is still I. This course calls myself a compound pronoun; many grammars call it intensive here."),
-            opt("c", "I carried the tent me.", false, "me does not intensify. The -self form is the one that points back at the subject.")
+            opt("b", "I carried the tent myself.", true, "myself emphasizes I. The subject is still I, and myself is not the one who received the carrying. This course calls myself a compound pronoun. Many grammars call this use intensive."),
+            opt("c", "I carried the tent me.", false, "me does not emphasize the subject, and it does not point back in the -self form.")
+          ]
+        },
+        {
+          id: "pr-reflex",
+          type: "choose",
+          prompt: "In “The dog hurt itself,” what is itself doing?",
+          options: [
+            opt("a", "Emphasizing the dog, the way myself emphasizes I in “I carried the tent myself.”", false, "Nothing is being stressed as “the dog and nobody else.” The dog is the one who got hurt."),
+            opt("b", "Pointing back to the subject. The dog did the hurting, and the dog received it.", true, "itself refers to the dog. This course still calls it a compound pronoun. Many grammars call this use reflexive."),
+            opt("c", "Replacing the subject, as if the sentence were “Itself hurt the dog.”", false, "The subject is the dog. itself does not take that place.")
           ]
         },
         {
@@ -349,7 +361,7 @@
           ]
         }
       ],
-      rule: "Personal pronouns change case when the language gives them a second shape. Subject forms: I, you, he, she, it, we, they. Object forms: me, you, him, her, it, us, them. you and it do not change, because those two pronouns have one form for both jobs, not because they have no case. Possessive forms that sit on a noun, adjectives in this course, are my, your, his, her, its, our, their. Possessive forms that stand alone are mine, yours, his, hers, its, ours, theirs. his and its use one spelling for both of those jobs. her on a noun (her dog) is not the same job as her standing alone as an object (saw her). hers is the one that stands alone. its has no apostrophe. Test a compound by dropping the other person. This course’s compound pronouns are the -self/-selves forms; they reflect or intensify, and they do not replace the subject. Many grammars call those reflexive or intensive instead. Interrogative pronouns ask: who, whom, whose, which, what. In formal writing, who is subjective and whom is objective. Demonstratives are pronouns when they stand alone and adjectives when they modify a noun. A pronoun agrees with its antecedent, the noun it stands for: the dogs lost their collars.",
+      rule: "Personal pronouns change case when the language gives them a second shape. Subject forms: I, you, he, she, it, we, they. Object forms: me, you, him, her, it, us, them. you and it do not change, because those two pronouns have one form for both jobs, not because they have no case. Possessive forms that sit on a noun, adjectives in this course, are my, your, his, her, its, our, their. Possessive forms that stand alone are mine, yours, his, hers, ours, theirs. his uses one spelling for both jobs: his bowl, and The bowl is his. its does not. In ordinary sentences its modifies a noun: its leash. “The leash is its” is not a normal sentence, so its is not listed with mine and hers. In a phrase such as its own, its still modifies own. its has no apostrophe. her on a noun (her dog) is not the same job as her standing alone as an object (saw her). hers is the one that stands alone. Test a compound by dropping the other person. This course’s compound pronouns are the -self/-selves forms. They do not replace the subject. A reflexive use points back to the subject: “The dog hurt itself.” An intensive use emphasizes a subject that is already there: “I carried the tent myself.” Many grammars use those two names instead of compound pronoun. Interrogative pronouns ask: who, whom, whose, which, what. In formal writing, who is subjective and whom is objective. Demonstratives are pronouns when they stand alone and adjectives when they modify a noun. A pronoun agrees with its antecedent, the noun it stands for: the dogs lost their collars.",
       terms: [
         { en: "case", zh: "格" },
         { en: "antecedent", zh: "先行词" },

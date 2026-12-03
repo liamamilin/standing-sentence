@@ -153,6 +153,7 @@
     "pr-same": ["pron.case"],
     "pr-poss": ["pron.case", "pos.pronoun"],
     "pr-rest": ["pron.compound"],
+    "pr-reflex": ["pron.compound"],
     "pr-demo": ["pron.demonstrative", "pron.interrogative"],
     "pr-transfer": ["pron.case"],
     "pr-review": ["pron.agreement", "noun.antecedent"],

@@ -777,7 +777,7 @@
       phenomenon: "Three short sources about mulch and water. The question is narrower than “gardens.”",
       lines: [
         "How does mulch help a school garden keep water?",
-        "Amina Cole, “Soil That Keeps a Drink,” 2019",
+        "Amina Cole, “Soil That Keeps a Drink,” Madison: Field Notes Press, 2019",
         "Luis Ortega, “Mulch and Shade,” 2021",
         "Priya Shah, “A Garden After Rain,” 2018"
       ],
@@ -832,7 +832,7 @@
           prompt: "Cole wrote: “Shaded soil loses water to the air more slowly than bare soil.” Which note is a paraphrase? The five-word check would accept both a and b.",
           options: [
             opt("a", "Shaded dirt loses moisture to the atmosphere more slowly than naked ground.", false, "The nouns were swapped and the sentence frame is still Cole’s. Missing a five-word copy does not make the note yours. Passing that check is not proof of a paraphrase."),
-            opt("b", "Cover over the soil slows how fast that soil dries.", true, "The fact remains and the sentence is rebuilt. It is still Cole’s fact, so her name sits beside it. The checker cannot see this difference."),
+            opt("b", "Bare soil dries faster than soil kept in the shade.", true, "The comparison is still Cole’s: bare soil dries faster, so shaded soil loses water more slowly. No new fact is added. The wording is not hers. Her name still has to sit beside the sentence. The five-word check is not what makes this a paraphrase."),
             opt("c", "Mulch always saves a garden from drought.", false, "That claim is not in Cole’s sentence. A new opinion is not a paraphrase.")
           ]
         },
@@ -869,12 +869,13 @@
         {
           id: "rs-card",
           type: "card",
-          prompt: "Make a bibliography card for Amina Cole’s source. Copy the publication facts exactly. The note was yours; the card’s facts are the source’s.",
+          prompt: "Make a bibliography card for Amina Cole’s source. The facts are: Author Amina Cole. Title Soil That Keeps a Drink. City Madison. Publisher Field Notes Press. Year 2019. Put each fact in its own field. The note was yours. These facts are the source’s.",
           fields: [
             { id: "author", label: "Author", expect: "Amina Cole", miss: "The author is Amina Cole." },
             { id: "title", label: "Title", expect: "Soil That Keeps a Drink", miss: "The title is Soil That Keeps a Drink." },
-            { id: "year", label: "Year", expect: "2019", miss: "The year is 2019." },
-            { id: "city", label: "City", expect: "Madison", accept: ["Madison, Field Notes Press"], miss: "The city of publication is Madison." }
+            { id: "city", label: "City", expect: "Madison", miss: "The city is Madison. Do not put the publisher in this field." },
+            { id: "publisher", label: "Publisher", expect: "Field Notes Press", miss: "The publisher is Field Notes Press. It is not part of the city." },
+            { id: "year", label: "Year", expect: "2019", miss: "The year is 2019." }
           ]
         },
         {

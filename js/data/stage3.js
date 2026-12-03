@@ -205,7 +205,7 @@
       objectives: ["pos.verb", "verb.tense", "verb.action-being-helping", "verb.linking", "verb.phrase"],
       need: {
         already: "You can find the verb core of a predicate, such as is sleeping.",
-        stuck: "is does not always do the same job. In “The dog is sleeping,” is helps sleeping. In “The dog is sleepy,” is links the dog to a description. In “The dog is under the table,” is says where the dog is, and under the table does not describe the dog. In “The dog chased the cat,” the verb shows an action that lands on the cat. If every is is “just a verb,” you cannot yet see complements.",
+        stuck: "is does not always do the same job. In “The dog is sleeping,” is helps sleeping. In “The dog is sleepy,” is links the dog to a description. In “The dog is under the table,” under the table tells where the dog is. It does not give the dog another name, and it does not describe a quality of the dog. In “The dog chased the cat,” the verb shows an action that lands on the cat. If every is is “just a verb,” you cannot yet see complements.",
         forces: "You have to name the job in this sentence without pretending the names are four kinds that never overlap. A form of be that links is still a state-of-being verb."
       },
       question: "What job is this verb doing in this sentence, and does that job sit inside state of being or only beside it?",
@@ -214,9 +214,9 @@
       contrasts: [
         { text: "The dog is sleeping.", note: "A second verb is there. is only helps sleeping." },
         { text: "The dog is sleepy.", note: "No second verb. sleepy describes the dog, so is links." },
-        { text: "The dog is under the table.", note: "No second verb, and nothing renames or describes the dog. under the table tells where. is is a state-of-being verb." }
+        { text: "The dog is under the table.", note: "No second verb. under the table tells where the dog is. It does not give the dog another name or describe a quality of the dog. In this course, is here is a state-of-being verb and is not called linking." }
       ],
-      counter: "is sleeping is not linking, and the helping is is not the state-of-being verb of that sentence: sleeping is the main verb. The verb phrase is the simple predicate, not the whole predicate. sleepy describes, so that is is a state-of-being verb used as a linking verb. Those two names overlap. They are not two species. seem is linking and is not a form of be, so seem is not a state-of-being verb. under the table does not rename or describe the dog. In this course that is is state of being and is not called linking. Other books may still call every main-verb be a linking verb. You are learning this course’s line, and you can see where it is drawn.",
+      counter: "is sleeping is not linking, and the helping is is not the state-of-being verb of that sentence: sleeping is the main verb. The verb phrase is the simple predicate, not the whole predicate. sleepy describes a quality, so that is is a state-of-being verb used as a linking verb. Those two names overlap. They are not two species. seem is linking and is not a form of be, so seem is not a state-of-being verb. under the table tells where the dog is. It does not give the dog another name, and it does not describe a quality of the dog. This course calls that is state of being, not linking. That is this course’s classification. It is not a claim about every grammar book.",
       before: [
         {
           id: "verb-sort",
@@ -234,7 +234,7 @@
             card("sleepy", "The dog is sleepy.", "link", "sleepy describes the dog. is is a state-of-being verb, and the job in this sentence is linking. Sorting it here does not remove it from state of being."),
             card("hunter", "The dog is a hunter.", "link", "hunter renames the dog. Same overlap: state of being, used to link."),
             card("seem", "The road seems icy.", "link", "seems links road to icy. seem is not a form of be, so it is linking and it is not a state-of-being verb. The lists overlap on be. They are not the same list."),
-            card("place", "The dog is under the table.", "be", "No second verb, so is is not helping. under the table tells where. It does not rename or describe the dog. This course does not call this use linking.")
+            card("place", "The dog is under the table.", "be", "No second verb, so is is not helping. under the table tells where the dog is. It does not give the dog another name or describe a quality of the dog. This course calls this state of being, not linking.")
           ]
         },
         {
@@ -263,7 +263,7 @@
           ]
         }
       ],
-      rule: "An action verb tells what the subject does. A helping verb joins a main verb. Together they are a verb phrase, the simple predicate, not the whole predicate. When be helps, as in is sleeping, it is a helping verb in that sentence, not the state-of-being verb. Forms of be — am, is, are, was, were, be, being, been — are state-of-being verbs when they are the main verb. Linking is a job, not a separate species: the verb connects the subject to a word that renames or describes it. A form of be that does that job is both state of being and linking. Verbs that are not be, such as seem, become, smell, or feel, can link too, and they are not state-of-being verbs. In this course, be plus a place only, as in is under the table, stays state of being and is not called linking, because the phrase does not rename or describe the subject. Some books call that be linking anyway. Tense places the verb in the present, the past, or the future.",
+      rule: "An action verb tells what the subject does. A helping verb joins a main verb. Together they are a verb phrase, the simple predicate, not the whole predicate. When be helps, as in is sleeping, it is a helping verb in that sentence, not the state-of-being verb. Forms of be — am, is, are, was, were, be, being, been — are state-of-being verbs when they are the main verb. Linking is a job, not a separate species: the verb connects the subject to a word that renames the subject or describes a quality of the subject. A form of be that does that job is both state of being and linking. Verbs that are not be, such as seem, become, smell, or feel, can link too, and they are not state-of-being verbs. In this course, be plus a place only, as in is under the table, stays state of being and is not called linking. The phrase tells where the subject is. It does not give the subject another name or describe a quality of the subject. That is this course’s classification, not a claim about every grammar book. Tense places the verb in the present, the past, or the future.",
       terms: [
         { en: "action verb", zh: "行为动词" },
         { en: "helping verb", zh: "助动词" },
@@ -438,7 +438,7 @@
       objectives: ["comp.pn", "comp.pa", "adj.predicate"],
       need: {
         already: "You can find direct and indirect objects after action verbs. You also saw that “The dog is a hunter” does not have a direct object.",
-        stuck: "The word after a linking verb still has to go somewhere. In “The dog is a hunter,” hunter names the dog again. In “The dog is sleepy,” sleepy describes the dog. Neither one receives an action. A place is a third temptation: in “The dog is under the table,” the phrase tells where, and it neither renames nor describes. If you call all three direct objects, or call the place a predicate adjective, the diagram and the meaning both lie.",
+        stuck: "The word after a linking verb still has to go somewhere. In “The dog is a hunter,” hunter names the dog again. In “The dog is sleepy,” sleepy describes a quality of the dog. Neither one receives an action. A place is a third temptation: in “The dog is under the table,” the phrase tells where the dog is. It does not give the dog another name or describe a quality of the dog. If you call all three direct objects, or call the place a predicate adjective, the diagram and the meaning both lie.",
         forces: "You need two subject complements: a predicate nominative that renames the subject, and a predicate adjective that describes it."
       },
       question: "Does the word after the linking verb rename the subject or describe it?",
@@ -448,7 +448,7 @@
         { text: "is a hunter", note: "The dog = a hunter. A noun renames the subject." },
         { text: "is sleepy", note: "Sleepy describes the dog. It is not a second name." }
       ],
-      counter: "“The dog chased a hunter” uses the noun hunter and is not a predicate nominative. chased is an action, and the hunter receives it. The dog is not the hunter. A predicate nominative follows a linking verb and matches the subject. Also, “the sleepy dog barked” puts sleepy before the noun. That adjective is not a predicate adjective. A predicate adjective follows a linking verb. “The dog is under the table” is different again: under the table tells where. It does not rename the dog and it does not describe the dog the way sleepy does. is there is a state-of-being verb with a place phrase, not a subject complement.",
+      counter: "“The dog chased a hunter” uses the noun hunter and is not a predicate nominative. chased is an action, and the hunter receives it. The dog is not the hunter. A predicate nominative follows a linking verb and matches the subject. Also, “the sleepy dog barked” puts sleepy before the noun. That adjective is not a predicate adjective. A predicate adjective follows a linking verb. “The dog is under the table” is different again: under the table tells where the dog is. It does not give the dog another name, and it does not describe a quality of the dog the way sleepy does. is there is a state-of-being verb with a place phrase, not a subject complement.",
       before: [
         {
           id: "sc-sort",
@@ -710,7 +710,7 @@
         { text: "gave the cat a toy", note: "cat and toy complete the giving. Take them away and gave has nowhere to land." },
         { text: "The small dog under the porch", note: "small and under the porch only tell which dog. The dog can stay in the sentence without them." }
       ],
-      counter: "A modifier can often be lifted off and the skeleton still stands: “The small dog slept” still has a subject and a verb without small, and “The dog slept under the table” still stands without the place. A complement cannot: “The dog gave the cat” leaves the giving unfinished, and “The dog is sleepy” leaves the link unfinished if you delete sleepy. One limit: “The dog is under the table” uses is as a state-of-being verb and under the table as a place phrase, not as a predicate adjective. Deleting the place leaves “The dog is,” which ordinary speech does not leave hanging. The place is still not a subject complement, because it does not rename or describe the dog. The removal test is a clue, not a law that covers every be.",
+      counter: "A modifier can often be lifted off and the skeleton still stands: “The small dog slept” still has a subject and a verb without small, and “The dog slept under the table” still stands without the place. A complement cannot: “The dog gave the cat” leaves the giving unfinished, and “The dog is sleepy” leaves the link unfinished if you delete sleepy. One limit: “The dog is under the table” uses is as a state-of-being verb and under the table as a place phrase, not as a predicate adjective. Deleting the place leaves “The dog is,” which ordinary speech does not leave hanging. The place is still not a subject complement. It tells where the dog is. It does not give the dog another name or describe a quality of the dog. The removal test is a clue, not a law that covers every be.",
       before: [
         {
           id: "pat-sort",
@@ -749,7 +749,7 @@
           type: "choose",
           prompt: "Which pattern fits “The dog is under the table”?",
           options: [
-            opt("a", "S–LV–PA, because the phrase sits where a description would sit", false, "A predicate adjective would describe the dog. under the table tells where."),
+            opt("a", "S–LV–PA, because the phrase sits where a description would sit", false, "A predicate adjective would describe a quality of the dog. under the table tells where the dog is."),
             opt("b", "S–V, with a place phrase after a state-of-being verb", true, "is is the main verb, not a helper. The phrase is not a subject complement, so it does not make a linking pattern."),
             opt("c", "S–V–DO, because the table receives an action", false, "is is not an action landing on the table. table is the object of the preposition under.")
           ]

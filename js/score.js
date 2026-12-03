@@ -243,12 +243,14 @@
     var errors = [];
     spec.sources.forEach(function (source) {
       var note = String((notes && notes[source.id]) || "").trim();
-      if (splitSentences(note).length < 1 || words(note).length < 4) {
-        errors.push("The note for “" + source.title + "” does not yet say a fact in your own words.");
+      if (words(note).length < 4) {
+        errors.push("The note for “" + source.title + "” has fewer than four words. This check counted words. It did not judge whether the note keeps the source’s meaning.");
+      } else if (splitSentences(note).length < 1) {
+        errors.push("The note for “" + source.title + "” did not come through as a sentence. This check did not judge its meaning.");
       } else if (!/[.!?]$/.test(note)) {
-        errors.push("Finish the note for “" + source.title + "” with an end mark.");
+        errors.push("Finish the note for “" + source.title + "” with an end mark. This check looked for a period, question mark, or exclamation point. It did not judge the meaning.");
       } else if (fiveGramTooClose(note, source.text)) {
-        errors.push("The note for “" + source.title + "” follows the source’s wording for five words in a row. Say the fact another way.");
+        errors.push("The note for “" + source.title + "” repeats five words in a row from the source. That is a mechanical match. It is not a judgment that the note is or is not a paraphrase. Say the fact in a sentence that does not copy that run.");
       }
     });
     return {

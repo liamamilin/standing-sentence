@@ -230,7 +230,7 @@ async function launch(chromium) {
   await library.locator('[data-desk-field="finalOutline"]').fill("1. Water stays\nA. Students still water.");
   await library.locator('[data-desk-field="draft1"]').fill("First draft about Lane.");
   await library.locator('[data-desk-field="draft2"]').fill("Second draft about Lane with a change.");
-  await library.locator('[data-desk-field="draft3"]').fill("Final draft names Lane.");
+  await library.locator('[data-desk-field="draft3"]').fill("Final copy names Lane.\n\nShade keeps the soil damp.\n\nStudents still water.\n\nThe next rain can sink in.\n\nThat is how the garden keeps water.");
   await library.getByRole("button", { name: "Check the structure I can see" }).click();
   var libraryNote = await library.locator("[data-desk-note]").innerText();
   assert.ok(libraryNote.indexOf("not a score") !== -1 || libraryNote.indexOf("not a judgment") !== -1 || libraryNote.indexOf("quality") !== -1, libraryNote);
@@ -240,6 +240,60 @@ async function launch(chromium) {
   var emptyCheck = desks.checkLibrary({ question: "Q", sources: [{ author: "A", title: "T", year: "1" }], notes: {}, prelim: "no hierarchy", finalOutline: "", draft1: "a", draft2: "a", draft3: "a" });
   assert.strictEqual(emptyCheck.ok, false);
   assert.ok(emptyCheck.errors.some(function (line) { return line.indexOf("Notes") !== -1; }));
+  var sameFinal = desks.checkLibrary({
+    question: "Q",
+    sources: [
+      { author: "Ann Lane", title: "T", year: "1" },
+      { author: "Bo Lane", title: "U", year: "2" },
+      { author: "Cy Lane", title: "V", year: "3" }
+    ],
+    notes: { 0: "n", 1: "n", 2: "n" },
+    prelim: "I. Shade\n- chips",
+    finalOutline: "1. Water\nA. still water",
+    draft1: "first",
+    draft2: "second",
+    draft3: "second"
+  });
+  assert.strictEqual(sameFinal.ok, false);
+  assert.ok(sameFinal.errors.some(function (line) { return line.indexOf("identical to the second") !== -1; }));
+  var thinFinal = desks.checkLibrary({
+    question: "Q",
+    sources: [
+      { author: "Ann Lane", title: "T", year: "1" },
+      { author: "Bo Lane", title: "U", year: "2" },
+      { author: "Cy Lane", title: "V", year: "3" }
+    ],
+    notes: { 0: "n", 1: "n", 2: "n" },
+    prelim: "I. Shade\n- chips",
+    finalOutline: "1. Water\nA. still water",
+    draft1: "first",
+    draft2: "second",
+    draft3: "Final names Lane."
+  });
+  assert.strictEqual(thinFinal.ok, false);
+  assert.ok(thinFinal.errors.some(function (line) { return line.indexOf("five paragraphs") !== -1; }));
+  assert.ok(thinFinal.errors.some(function (line) { return line.indexOf("does not judge") !== -1; }));
+  var held = desks.checkLibrary({
+    question: "Q",
+    sources: [
+      { author: "Ann Lane", title: "T", year: "1" },
+      { author: "Bo Lane", title: "U", year: "2" },
+      { author: "Cy Lane", title: "V", year: "3" }
+    ],
+    notes: { 0: "n", 1: "n", 2: "n" },
+    prelim: "I. Shade\n- chips",
+    finalOutline: "1. Water\nA. still water",
+    draft1: "first",
+    draft2: "second",
+    draft3: "One names Lane.\n\nTwo.\n\nThree.\n\nFour.\n\nFive."
+  });
+  assert.strictEqual(held.ok, true, held.errors && held.errors.join(" | "));
+  assert.ok(held.note.indexOf("second draft different from the first") !== -1);
+  assert.ok(held.note.indexOf("final copy different from the second") !== -1);
+  assert.ok(held.note.indexOf("five blank-line paragraphs") !== -1);
+  assert.ok(held.note.indexOf("faithful paraphrase") !== -1);
+  assert.ok(held.note.indexOf("trustworthy") !== -1);
+  assert.strictEqual(held.note.indexOf("three different drafts"), -1);
 
   assert.deepStrictEqual(errors, []);
   await browser.close();

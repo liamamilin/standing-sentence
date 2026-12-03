@@ -78,7 +78,7 @@
       field("Second draft", "draft2", lib.draft2, true) +
       '<aside class="source"><h3>First draft, kept while you revise</h3><p>' + esc(lib.draft1 || "Nothing saved in the first draft yet.") + "</p></aside>" +
       field("Final draft", "draft3", lib.draft3, true) +
-      '<p class="fine">A note here is a paraphrase: the fact in your words, not five of the source’s words in a row. A quotation keeps the exact words inside quotation marks and still names the author. In the final draft, put each author’s name beside the claim that source supports. Naming someone in a list at the end does not do that. Five paragraphs, with a blank line between them, is the school form you are practicing. The check below can see that a name appears. It cannot see whether the name sits beside the right fact, and it does not score the writing.</p>' +
+      '<p class="fine">A paraphrase keeps the source’s information and says it in your own words. Attribution says which source that information came from. A quotation keeps the source’s exact words and puts them in quotation marks. Five identical words in a row is only a mechanical check. It is not what a paraphrase is. Passing it does not prove the paraphrase is right. Failing it is not a full plagiarism judgment. The check below can see a question, three sources with author, title, and year, a non-empty note for each, two outlines with a main point and a detail, a second draft different from the first, a final copy different from the second, five blank-line paragraphs in the final copy, and each author’s last name somewhere in that copy. It cannot see whether a paragraph’s point holds, whether the argument holds, whether a note is a faithful paraphrase, whether a source is trustworthy, or whether that author supports the nearby claim.</p>' +
       '<button type="button" class="primary" data-act="desk-library-check">Check the structure I can see</button>' +
       '<div class="feedback quiet" data-desk-note></div></article>';
   }
@@ -373,19 +373,27 @@
     }
     hierarchy(lib.prelim, "The preliminary outline");
     hierarchy(lib.finalOutline, "The final outline");
-    if (!String(lib.draft1 || "").trim() || !String(lib.draft2 || "").trim() || !String(lib.draft3 || "").trim()) {
-      errors.push("The first draft, second draft, and final draft are saved separately. One of them is empty.");
+    var draft1 = String(lib.draft1 || "");
+    var draft2 = String(lib.draft2 || "");
+    var finalCopy = String(lib.draft3 || "");
+    if (!draft1.trim() || !draft2.trim() || !finalCopy.trim()) {
+      errors.push("The first draft, second draft, and final copy are saved separately. One of them is empty.");
     }
-    if (String(lib.draft1 || "") && lib.draft1 === lib.draft2) errors.push("The second draft is still identical to the first. Change something from the first draft.");
+    if (draft1.trim() && draft2.trim() && draft1 === draft2) errors.push("The second draft is still identical to the first. Change something from the first draft.");
+    if (draft2.trim() && finalCopy.trim() && draft2 === finalCopy) errors.push("The final copy is still identical to the second draft. Change something from the second draft.");
+    var blocks = finalCopy.trim().split(/\n\s*\n/).map(function (part) { return part.trim(); }).filter(Boolean);
+    if (finalCopy.trim() && blocks.length < 5) {
+      errors.push("The final copy needs five paragraphs, with a blank line between them. This counts blank-line blocks. It does not judge whether each block has its own point.");
+    }
     (sources || []).forEach(function (source) {
       if (!source || !source.author) return;
       var last = source.author.split(" ").slice(-1)[0];
-      if (last && String(lib.draft3 || "").indexOf(last) === -1) errors.push("The final draft does not name " + last + ". Naming a source is not a judgment that the essay is good.");
+      if (last && finalCopy.indexOf(last) === -1) errors.push("The final copy does not contain the name " + last + ". Seeing a name is not a judgment that this author supports a claim.");
     });
     return {
       ok: errors.length === 0 && ready >= 3,
       errors: errors,
-      note: "The question, three sources, notes, two outlines with a main point and a detail, and three different drafts are present. This is not a score of the essay's quality."
+      note: "Checked only this: a question; three sources each with an author, a title, and a year; a non-empty note for each source; two outlines that each have a main point and a detail; a second draft different from the first; a final copy different from the second draft; five blank-line paragraphs in the final copy; and each author’s last name somewhere in the final copy. Not checked: whether a paragraph’s point holds, whether the argument holds, whether a note is a faithful paraphrase, whether a source is trustworthy, or whether the author supports the nearby claim. This is not a score of the writing."
     };
   }
 

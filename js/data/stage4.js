@@ -328,7 +328,7 @@
         { text: "The dog’s bowl is full.", note: "One owner. Apostrophe before the s." },
         { text: "The dogs’ bowls are full.", note: "The plural dogs already ends in s. The apostrophe follows that s." }
       ],
-      counter: "Possessive pronouns do not take apostrophes: its, yours, hers, ours, theirs. it’s always means it is or it has. An irregular plural that does not end in s takes ’s: children’s, not childrens’. A plural that is not possessive takes no apostrophe at all: two dogs, not two dog’s.",
+      counter: "Stand-alone possessive pronouns do not take apostrophes: yours, hers, ours, theirs. its in its bowl does not take one either, and there it modifies the noun. It is not a stand-alone form like hers. it’s always means it is or it has. An irregular plural that does not end in s takes ’s: children’s, not childrens’. A plural that is not possessive takes no apostrophe at all: two dogs, not two dog’s.",
       before: [
         {
           id: "ap-sort",
@@ -342,7 +342,7 @@
           ],
           cards: [
             card("its", "it's late", "con", "it is late. The apostrophe marks the missing i."),
-            card("bowl", "its bowl", "none", "Belonging to it. Possessive pronouns do not use an apostrophe."),
+            card("bowl", "its bowl", "none", "its modifies bowl. No apostrophe. This is not the stand-alone form hers."),
             card("dog", "the dog's bowl", "sing", "One dog owns the bowl."),
             card("dogs", "the dogs' bowls", "plur", "More than one dog. The plural ends in s, so the apostrophe follows."),
             card("child", "the children's boots", "plur", "children is an irregular plural with no s, so ownership adds ’s. The meaning is still plural owners."),
@@ -359,7 +359,7 @@
           miss: "it's, dog's, it's. The middle one is ownership by one dog."
         }
       ],
-      rule: "An apostrophe in a contraction marks missing letters. An apostrophe plus s makes a singular noun possessive, and also a plural noun that does not already end in s. A plural that ends in s adds only the apostrophe. Possessive pronouns do not take apostrophes. A plain plural takes none.",
+      rule: "An apostrophe in a contraction marks missing letters. An apostrophe plus s makes a singular noun possessive, and also a plural noun that does not already end in s. A plural that ends in s adds only the apostrophe. Stand-alone possessive pronouns do not take apostrophes. its before a noun does not take one either. A plain plural takes none.",
       terms: [
         { en: "contraction", zh: "缩写（省字符）" },
         { en: "possessive", zh: "所有格" }
@@ -380,7 +380,7 @@
         prompt: "The leash belongs to it. Which word?",
         options: [
           opt("a", "it's leash", false, "it's means it is. “It is leash” does not make sense."),
-          opt("b", "its leash", true, "Possessive pronoun. No apostrophe."),
+          opt("b", "its leash", true, "its modifies leash. No apostrophe. It is not the stand-alone form hers."),
           opt("c", "its' leash", false, "Possessive pronouns do not grow an apostrophe.")
         ]
       }
