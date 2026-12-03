@@ -2,9 +2,9 @@
 
 「一句怎么站住」
 
-A single-page workbench. You play one trail at a time: act on a line, read the receipt for that action, change the action and watch the receipt change. The Next button stays shut until the distinction is the one you made. The formal name appears after that.
+A single-page workbench. Grammar starts with a sentence: when has a sentence finished saying something? You act, the receipt answers that action, and Next stays shut until you make the distinction. The name Sentence (句子) appears after that. The next step splits the sentence into subject (主语) and predicate (谓语).
 
-The seed is how a string of words becomes something you can hand over intact. Later trails open only when you choose the next seed. Together they walk Grade 5 grammar: sentences and clauses, the eight parts of speech, diagramming, the four complements, mechanics, usage, and writing that uses those tools (paragraphs, outlines, letters, persuasion, a book-report sketch, a research-paper order, a business letter and email).
+Begin always starts at that sentence. If this browser has later progress, Resume names the real place. Later trails open only when you choose the next seed. Together they walk Grade 5 grammar: sentences and clauses, the eight parts of speech, diagramming, the four complements, mechanics, usage, and writing that uses those tools (paragraphs, outlines, letters, persuasion, a book-report sketch, a research-paper order, a business letter and email).
 
 English, with a Chinese gloss on the harder terms.
 

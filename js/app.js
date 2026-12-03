@@ -20,24 +20,36 @@
     order: 0
   };
 
+  var savedPlace = null;
+
   function load() {
     try {
       var raw = localStorage.getItem(KEY);
       if (!raw) return;
       var data = JSON.parse(raw);
-      if (!data || data.v !== 1) return;
-      if (typeof data.trail === "number") state.trail = data.trail;
-      if (typeof data.step === "number") state.step = data.step;
-      state.map = !!data.map;
+      if (!data || (data.v !== 1 && data.v !== 2)) return;
+      if (typeof data.trail === "number" && data.trail >= 0) {
+        savedPlace = { trail: data.trail, step: data.step || 0, map: !!data.map };
+      }
     } catch (err) { /* keep defaults */ }
   }
 
   function save() {
+    if (state.trail < 0) return;
+    savedPlace = { trail: state.trail, step: state.step, map: !!state.map };
     try {
       localStorage.setItem(KEY, JSON.stringify({
-        v: 1, trail: state.trail, step: state.step, map: state.map
+        v: 2, trail: state.trail, step: state.step, map: state.map
       }));
     } catch (err) { /* private mode */ }
+  }
+
+  function placeLabel(place) {
+    var t = trails[place.trail];
+    if (!t) return "a later trail";
+    if (place.map) return "the end of “" + t.seed + "”";
+    var s = t.steps[place.step] || t.steps[0];
+    return "“" + s.title + "”";
   }
 
   function resetStep() {
@@ -80,11 +92,11 @@
 
   trails.push({
     id: "stand",
-    seed: "When has a string of words finished its job?",
-    nextSeed: "Once a line can stand, what job is each word doing inside it?",
+    seed: "When has a sentence finished saying something?",
+    nextSeed: "Once you can tell a complete sentence, what job is each word doing in it?",
     found: [
-      ["A finished handoff", "A pile, or a leaning because, still leaves the listener waiting."],
-      ["Two parts", "Subject (主语) is what the line is about. Predicate (谓语) is what is said about it."],
+      ["A complete sentence", "Some words only name a thing. A complete sentence has already said what happened. A because-clause still leaves you waiting."],
+      ["Subject and predicate", "Subject (主语) is what the sentence is about. Predicate (谓语) is what the sentence says about it."],
       ["The whole subject", "The head noun is not the whole subject."],
       ["The whole predicate", "A verb phrase is the core. The complete predicate holds more."],
       ["What and joins", "One subject can do two acts. Two clauses are a different structure."],
@@ -93,52 +105,52 @@
     steps: [
       {
         tag: "THE SEED · 01",
-        title: "When has the line finished?",
-        intro: "Do not reach for a definition. Listen as if someone stopped talking.",
+        title: "When has a sentence finished saying something?",
+        intro: "Do not start with a definition. Compare a few groups of words. Notice when you have already heard a complete sentence, and when you are still waiting.",
         bridgeTitle: "Where this starts",
-        bridge: "You already know the feeling. Some strings only name a thing. Some hand you news you could repeat. Some start a reason and leave you waiting.",
-        anchor: "Having the words is not the same as a finished handoff.",
+        bridge: "You already hear sentences every day. Some groups of words only name a thing. Some sentences have already said what happened. Some start a reason and make you wait for the rest.",
+        anchor: "Having the words is not yet a complete sentence.",
         play: choose(
-          "Which line can stand on its own?",
-          "Imagine each one said aloud, then silence. Which one does not make you wait?",
+          "Which of these is already a complete sentence?",
+          "Imagine someone says this to you and then stops. Which one does not make you wait for more?",
           [
-            opt("The iron lock.", "You can point at a lock. Nothing was claimed about it. The listener is still waiting.", false),
-            opt("The iron lock closed.", "A thing, and a claim that landed. You could repeat the news.", true),
-            opt("Because the iron lock closed.", "Because turns this into a reason. The listener asks: and then what happened?", false)
+            opt("The iron lock.", "This names a thing. It has not said what happened. You are still waiting.", false),
+            opt("The iron lock closed.", "This sentence has already said something complete. You do not need to wait.", true),
+            opt("Because the iron lock closed.", "Because starts a reason. You still wait: because the lock closed, what happened?", false)
           ],
           "Sentence (句子)",
-          "A sentence can be handed over intact. A fragment (碎句) only names a thing, or only leans. The name comes after the difference, not before it."
+          "A sentence (句子) has already said something complete. A fragment (碎句) only names a thing, or only leans and leaves you waiting. You saw the difference first. The name is a handle for it."
         )
       },
       {
         tag: "GROWTH · 02",
-        title: "What is the line about, and what is said?",
-        intro: "A finished line has an inside. Find both parts.",
+        title: "What is the sentence about, and what does it say?",
+        intro: "A complete sentence has an inside. Find both parts.",
         bridgeTitle: "Why this had to grow",
-        bridge: "You can tell a finished line from a pile. That test does not show how the finished line is built. Split it: what it is about, and what is said about that.",
+        bridge: "You can tell a complete sentence from words that only name a thing. That still does not show how the sentence is built. Split it: what the sentence is about, and what it says about that.",
         anchor: "The night ferry left the dock.",
         play: mark(
           "Mark one part, check it, then mark the other.",
           "Select every word that belongs. Check. Change the selection and the next check answers that selection.",
           ["The", "night", "ferry", "left", "the", "dock."],
           [
-            { id: "subject", label: "What is the line about?", expected: [0, 1, 2], ok: "The night ferry is the whole subject. Not only ferry." },
-            { id: "predicate", label: "What is said about it?", expected: [3, 4, 5], ok: "left the dock is the whole predicate. The verb does not end the predicate." }
+            { id: "subject", label: "What is this sentence about?", expected: [0, 1, 2], ok: "The night ferry is the whole subject. Not only ferry." },
+            { id: "predicate", label: "What does the sentence say about it?", expected: [3, 4, 5], ok: "left the dock is the whole predicate. The verb does not end the predicate." }
           ],
           "Subject (主语) and predicate (谓语)",
-          "Subject: what the claim is about. Predicate: everything said about it. The predicate is larger than the verb."
+          "Subject (主语) is what the sentence is about. Predicate (谓语) is what the sentence says about it. The predicate is larger than the verb."
         )
       },
       {
         tag: "GROWTH · 03",
         title: "Why is the subject more than one word?",
-        intro: "The thing the line is about can wear a description.",
+        intro: "What the sentence is about can wear a description.",
         bridgeTitle: "Why this had to grow",
         bridge: "You can find a subject. If you mark only the noun, you drop the words that say which one. Separate the head from the whole subject.",
         anchor: "The two rusty barges from Ohio",
         play: headSpan(
           "Find the head, then the whole subject.",
-          "First tap the one word the line is really about. Then select every word that belongs to the subject and check.",
+          "First tap the one word the sentence is really about. Then select every word that belongs to the subject and check.",
           ["The", "two", "rusty", "barges", "from", "Ohio", "entered", "the", "lock."],
           { index: 3, ok: "barges is the head. two, rusty, and from Ohio tell which barges.", bad: "That word only narrows which barges, or it is the claim about them. Which word is the thing itself?" },
           { expected: [0, 1, 2, 3, 4, 5], ok: "The two rusty barges from Ohio is the complete subject. entered the lock is said about them.", missing: "The subject includes the words that narrow which barges.", extra: "entered the lock is what is said about the barges, not part of the subject." },
@@ -177,7 +189,7 @@
           "Read both lines before you answer.",
           [
             {
-              prompt: "Which line is one subject doing two acts?",
+              prompt: "Which sentence is one subject doing two acts?",
               cards: [
                 { label: "A", text: "The barge scraped and stalled.", note: "One barge, two acts" },
                 { label: "B", text: "The barge scraped, and the pilot cut the engine.", note: "A barge does one thing. A pilot does another." }
@@ -188,7 +200,7 @@
               ]
             },
             {
-              prompt: "Which line has two clauses that could each stand alone?",
+              prompt: "Which sentence has two clauses that could each stand alone?",
               options: [
                 opt("Sentence A", "A has one subject. Two acts are not two clauses.", false),
                 opt("Sentence B", "The barge scraped. The pilot cut the engine. Each can stand. Together they are one compound sentence (并列句).", true)
@@ -207,7 +219,7 @@
         bridge: "You can see more than one clause. Not every clause can be handed over alone. A comma is not a joint between two clauses that can each stand.",
         anchor: "The rain stopped, we left the pier.",
         play: phases(
-          "Repair the line, then test a new one.",
+          "Repair the sentence, then test a new one.",
           "Both halves can stand. They are stuck together with only a comma.",
           [
             {
@@ -235,7 +247,7 @@
 
   trails.push({
     id: "jobs",
-    seed: "What job is this word doing in this line?",
+    seed: "What job is this word doing in this sentence?",
     nextSeed: "Some acts still owe a payment after the verb.",
     found: [
       ["Job is the slot", "The same slot accepts one kind of work."],
@@ -251,7 +263,7 @@
         title: "The slot refuses the wrong job",
         intro: "Do not sort a word by the list you memorized. See what the hole is asking for.",
         bridgeTitle: "Why this had to grow",
-        bridge: "A line can stand and still snag: “The beautifully ferry quick docks.” The places are aimed at an event. The pieces will not sit. A place is a demand for a kind of work.",
+        bridge: "A sentence can stand and still snag: “The beautifully ferry quick docks.” The places are aimed at an event. The pieces will not sit. A place is a demand for a kind of work.",
         anchor: "Substitution is the test.",
         play: phases(
           "Fill the hole. Then fill a different hole.",
@@ -315,7 +327,7 @@
             }
           ],
           "Job follows the slot",
-          "A dictionary list of meanings is a later tool. In a line, the slot you can substitute into is the job."
+          "A dictionary list of meanings is a later tool. In a sentence, the slot you can substitute into is the job."
         )
       },
       {
@@ -379,7 +391,7 @@
               prompt: "Take “under the mat” off “The key is under the mat.”",
               options: [
                 opt("“The key is” does not stand. The phrase was the payment.", "Same shape as the park phrase. Opposite relation. It was required.", true),
-                opt("The keys still exist, so the sentence stands.", "You added existence. The line only said where.", false),
+                opt("The keys still exist, so the sentence stands.", "You added existence. The sentence only said where.", false),
                 opt("under is an adjective.", "under welds the mat on. It does not by itself say which kind of key.", false)
               ]
             }
@@ -404,7 +416,7 @@
             opt("A command to be impressed.", "Nobody was told to do an act.", false)
           ],
           "Interjection (感叹词)",
-          "Diagram it off the line. “Wow!” beside “The ferry left.” is a burst plus a claim. The burst is not the subject and not the object. An exclamation (感叹句) is different: a claim that already stands, said with force."
+          "Diagram it beside the sentence, not on the baseline. “Wow!” beside “The ferry left.” is a burst plus a claim. The burst is not the subject and not the object. An exclamation (感叹句) is different: a sentence that already stands, said with force."
         )
       }
     ]
@@ -427,18 +439,18 @@
         title: "The same words, the other event",
         intro: "Completeness does not decide which news arrived.",
         bridgeTitle: "Why this had to grow",
-        bridge: "“The ferry struck the pier” and “The pier struck the ferry” both stand. The places inside the line decide the event.",
+        bridge: "“The ferry struck the pier” and “The pier struck the ferry” both stand. The places inside the sentence decide the event.",
         anchor: "Say the event in other words before you trust it.",
         play: phases(
-          "Read the line you actually have.",
-          "Do not let the usual world edit the package.",
+          "Read the sentence you actually have.",
+          "Do not let the usual world rewrite the sentence.",
           [
             {
               prompt: "“The mailman chased the dog.” Who did the chasing?",
               options: [
                 opt("The mailman.", "The place before the act is what the claim is about.", true),
-                opt("The dog. That is how mail usually goes.", "Habit edited the package. The places say the mailman chased.", false),
-                opt("The letter.", "No letter is in the line.", false)
+                opt("The dog. That is how mail usually goes.", "Habit rewrote the sentence. The places say the mailman chased.", false),
+                opt("The letter.", "No letter is in the sentence.", false)
               ]
             },
             {
@@ -509,7 +521,7 @@
               prompt: "“She gave the dog to a bone.” What arrived?",
               options: [
                 opt("The dog was handed to a bone. Strange, and intact.", "The places changed the news.", true),
-                opt("A bone was handed to the dog.", "That is the other line.", false),
+                opt("A bone was handed to the dog.", "That is the other sentence.", false),
                 opt("Nothing, because it is nonsense.", "Nonsense can stand.", false)
               ]
             }
@@ -523,11 +535,11 @@
         title: "A diagram is a drawing of slots you already filled",
         intro: "The slant does not know anything the sentence failed to say.",
         bridgeTitle: "Why this had to grow",
-        bridge: "You can say the slots in words. A diagram (图解) is only those slots drawn. Pick the drawing that matches the line, not the drawing that looks official.",
+        bridge: "You can say the slots in words. A diagram (图解) is only those slots drawn. Pick the drawing that matches the sentence, not the drawing that looks official.",
         anchor: "The ferry struck the pier.",
         play: choose(
-          "Which drawing is that line?",
-          "Who acts is on the line. The target hangs off the act.",
+          "Which drawing is that sentence?",
+          "Who acts stays on the baseline. The target hangs off the act.",
           [
             opt("ferry ——— struck\n              \\ pier", "Subject, act, direct object. The slant is ink.", true),
             opt("pier ——— struck\n             \\ ferry", "That is the other event.", false),
@@ -565,10 +577,10 @@
     nextSeed: "The right job can still wear the wrong form.",
     found: [
       ["The end mark", "Statement, question, command, exclamation."],
-      ["Capitals", "The start of a package, and a particular name."],
+      ["Capitals", "The start of a sentence, and a particular name."],
       ["Inside commas", "Lists, equal clauses, and a leaner that comes first."],
       ["Apostrophes", "Whose, or a folded pair of words. its / it's is a custom."],
-      ["Quotation marks", "Someone else’s package, fenced inside yours."],
+      ["Quotation marks", "Someone else’s sentence, fenced inside yours."],
       ["Semicolon and colon", "Customs with a job you can state. Not a new kind of event."]
     ],
     steps: [
@@ -601,7 +613,7 @@
             }
           ],
           "Four uses",
-          "Statement (陈述句), question (疑问句), command (祈使句), exclamation (感叹句). An exclamation still has to be a claim. Capitalization (大写) of the first word shows where the package starts."
+          "Statement (陈述句), question (疑问句), command (祈使句), exclamation (感叹句). An exclamation still has to be a sentence. Capitalization (大写) of the first word shows where the sentence starts."
         )
       },
       {
@@ -641,7 +653,7 @@
             }
           ],
           "Capitalization (大写)",
-          "First word: the start of the package. Particular name: one person, place, or thing. Title: only when it is part of that name. Proper adjective (专有形容词): that name used to describe. A few frozen cases are custom. A dictionary settles those."
+          "First word: the start of the sentence. Particular name: one person, place, or thing. Title: only when it is part of that name. Proper adjective (专有形容词): that name used to describe. A few frozen cases are custom. A dictionary settles those."
         )
       },
       {
@@ -699,7 +711,7 @@
               prompt: "The dog wagged ___ tail.",
               options: [
                 opt("its", "Belonging. No apostrophe. it's always unfolds to it is or it has.", true),
-                opt("it's", "You wrote “it is tail.” Unfold the spelling, then read the line again.", false),
+                opt("it's", "You wrote “it is tail.” Unfold the spelling, then read the sentence again.", false),
                 opt("its'", "That is not the belonging form.", false)
               ]
             }
@@ -711,17 +723,17 @@
       {
         tag: "GROWTH · 05",
         title: "Fence someone else’s words",
-        intro: "The reader has to see where their package stops and yours continues.",
+        intro: "The reader has to see where their sentence stops and yours continues.",
         bridgeTitle: "Why this had to grow",
         bridge: "“Nia said the gate is open” can be guessed. It does not show which words were hers.",
-        anchor: "A package inside a package.",
+        anchor: "A sentence inside your sentence.",
         play: choose(
           "Nia said “The gate is open.” You are reporting that.",
           "The marks should catch her words, not yours.",
           [
-            opt("Nia said, “The gate is open.”", "Quotation marks (引号) fence her package. In American custom the period sits inside the marks. That placement is a custom.", true),
+            opt("Nia said, “The gate is open.”", "Quotation marks (引号) fence her sentence. In American custom the period sits inside the marks. That placement is a custom.", true),
             opt("Nia said the gate is open.", "The reader has to guess where her words stop.", false),
-            opt("“Nia said the gate is open.”", "The marks swallowed your words and hers into one package.", false)
+            opt("“Nia said the gate is open.”", "The marks swallowed your words and hers into one sentence.", false)
           ],
           "Quotation marks (引号)",
           "They show whose words are inside yours. They do not, by themselves, make a fragment stand."
@@ -735,13 +747,13 @@
         bridge: "Two standing claims can already be two sentences, or one sentence with and. A heavier mark does not create a new event. It is a written habit with a describable use.",
         anchor: "Learn the job. Skip the myth.",
         play: phases(
-          "Pick the mark whose job matches the line.",
+          "Pick the mark whose job matches the sentence.",
           "If the words before a colon cannot stand, the colon is being asked to finish a verb. It cannot.",
           [
             {
-              prompt: "Two standing claims, one package, no joining word.",
+              prompt: "Two sentences that can each stand, joined in one sentence, with no joining word.",
               options: [
-                opt("The gate was open; the dog left.", "A semicolon (分号) holds them. A period would make two packages. Same relation.", true),
+                opt("The gate was open; the dog left.", "A semicolon (分号) holds them. A period would make two sentences. Same relation.", true),
                 opt("The gate was open, the dog left.", "A comma is not this custom.", false),
                 opt("Because the gate was open, the dog left.", "The first half leans. Different relation.", false)
               ]
@@ -756,7 +768,7 @@
             }
           ],
           "Semicolon (分号) and colon (冒号)",
-          "Semicolon: two independent clauses, no coordinating conjunction. Colon: after a package that can stand, to introduce a list, or after a business greeting. A friendly greeting uses a comma. Those are customs."
+          "Semicolon: two independent clauses, no coordinating conjunction. Colon: after a sentence that can stand, to introduce a list, or after a business greeting. A friendly greeting uses a comma. Those are customs."
         )
       }
     ]
@@ -765,7 +777,7 @@
   trails.push({
     id: "forms",
     seed: "The right job can still wear the wrong form.",
-    nextSeed: "A line can stand and still hand over a blur.",
+    nextSeed: "A sentence can stand and still hand over a blur.",
     found: [
       ["Four forms", "Present, -ing, past, past participle. Irregular sets are memorized."],
       ["Twins split on the object", "lie/lay, sit/set, rise/raise."],
@@ -788,7 +800,7 @@
           [
             opt("left", "left is the past participle of leave. has wants that form. Principal parts (动词的主要变化形式): present, present participle, past, past participle.", true),
             opt("went", "went is the plain past of go. After has the form is gone. go / went / gone is irregular (不规则动词). Memorize the set. Do not derive it.", false),
-            opt("leaving", "The -ing form wants a helper such as is, not has, in this line.", false)
+            opt("leaving", "The -ing form wants a helper such as is, not has, in this sentence.", false)
           ],
           "Principal parts (动词的主要变化形式)",
           "Regular verbs add -ed for the past and the participle. Irregular sets are a list: go/went/gone, see/saw/seen, run/ran/run. Learn the list."
@@ -925,7 +937,7 @@
               options: [
                 opt("are", "barges is nearer the verb, and it is more than one. either/or is a correlative conjunction (关联连词).", true),
                 opt("is", "That matches ferry, which is farther from the verb.", false),
-                opt("be", "The line wants a present claim, matched in number.", false)
+                opt("be", "The sentence wants a present claim, matched in number.", false)
               ]
             },
             {
@@ -946,7 +958,7 @@
 
   trails.push({
     id: "event",
-    seed: "Which standing line hands over the event you meant?",
+    seed: "Which standing sentence hands over the event you meant?",
     nextSeed: "Several finished lines still need one job as a group.",
     found: [
       ["Sharp is not the same as accurate", "A vivid verb can be the wrong event."],
@@ -977,7 +989,7 @@
       },
       {
         tag: "GROWTH · 02",
-        title: "The line can stand and name the wrong word",
+        title: "The sentence can stand and name the wrong word",
         intro: "Same sound. Different word.",
         bridgeTitle: "Why this had to grow",
         bridge: "Specificity does not catch a homonym. “The peer held the boat” is a finished sentence about a person, when you meant the landing.",
@@ -991,7 +1003,7 @@
             opt("The pier, because pier means a friend.", "That swaps the two words.", false)
           ],
           "Homonym (同音异义词)",
-          "Homonyms sound alike and mean different things. The line will not warn you. Check the word."
+          "Homonyms sound alike and mean different things. The sentence will not warn you. Check the word."
         )
       },
       {
@@ -1054,7 +1066,7 @@
         anchor: "may / can, between / among",
         play: phases(
           "Name the relation you are actually handing over.",
-          "Everyday speech uses can for permission. The careful fitting is still may. Do not pretend the other line is unintelligible.",
+          "Everyday speech uses can for permission. The careful fitting is still may. Do not pretend the other sentence is unintelligible.",
           [
             {
               prompt: "You are asking permission to open the hatch, in careful writing.",
@@ -1097,9 +1109,9 @@
       {
         tag: "THE SEED · 01",
         title: "Three good sentences can still have no job",
-        intro: "Each line can stand. Together they may hand the reader nothing they can keep.",
+        intro: "Each sentence can stand. Together they may hand the reader nothing they can keep.",
         bridgeTitle: "Why this had to grow",
-        bridge: "A fitted sentence is one handoff. A paragraph is several handoffs that keep one promise. Without a sentence that states the promise, the group has no job.",
+        bridge: "A fitted sentence is one complete sentence. A paragraph is several sentences that keep one promise. Without a sentence that states the promise, the group has no job.",
         anchor: "Every other sentence owes that promise.",
         play: phases(
           "Choose the promise. Then catch the sentence that leaves it.",
@@ -1230,7 +1242,7 @@
         bridge: "A book report walks a process, and it includes a character sketch. The process has an order. The sketch has a test: can the reader see a body in a scene?",
         anchor: "Hands, voice, a tool. Not the word brave.",
         play: phases(
-          "Order the work. Then choose the line that shows.",
+          "Order the work. Then choose the sentence that shows.",
           "Sharing a blank page skips the work that produces the page.",
           [
             {
@@ -1242,7 +1254,7 @@
               ]
             },
             {
-              prompt: "Which line is a character sketch (人物速写)?",
+              prompt: "Which sentence is a character sketch (人物速写)?",
               options: [
                 opt("She kept one hand on the wet rope and counted the bells before she spoke.", "The reader can see a person.", true),
                 opt("She was brave and nice and good.", "Three labels. No picture.", false),
@@ -1403,7 +1415,7 @@
     }
     var body = '<div class="play-card"><p class="eyebrow">Play</p><h3>' + esc(play.playTitle) + "</h3><p>" + esc(play.help) + '</p><div class="quote">' + esc(play.sentence.join(" ")) + "</div>";
     if (state.phase === 0) {
-      body += '<p class="task-label">Part A · the head</p><p>Which one word is the thing the line is about?</p>';
+      body += '<p class="task-label">Part A · the head</p><p>Which one word is the thing the sentence is about?</p>';
       body += wordButtons(play.sentence, state.choice === null ? [] : [state.choice]);
       if (state.choice !== null) {
         state.feedback = play.head.bad;
@@ -1440,7 +1452,7 @@
       }
     }
     body += feedbackBox() + (done ? nameBox(play) : "") +
-      '<div class="next-row"><span class="muted">A wrong line stays available. Click it and the receipt changes.</span>' +
+      '<div class="next-row"><span class="muted">A wrong choice stays available. Click it and the receipt changes.</span>' +
       nextButton(state.phase + 1 < play.questions.length ? "This part is not finished" : "Next", done) + "</div></div>";
     return body;
   }
@@ -1472,7 +1484,7 @@
     if (trimmed.length < 60) {
       return { ok: false, bad: true, text: "The reader cannot picture a body in a scene yet. You have " + trimmed.length + " characters. Add one concrete action, then check again." };
     }
-    return { ok: true, bad: false, text: "A detail arrived: “" + trimmed.slice(0, 90) + (trimmed.length > 90 ? "…" : "") + ".” Change the action and check again if you want a different handoff." };
+    return { ok: true, bad: false, text: "A detail arrived: “" + trimmed.slice(0, 90) + (trimmed.length > 90 ? "…" : "") + ".” Change the action and check again if you want a different sentence." };
   }
 
   function playWrite(play) {
@@ -1498,16 +1510,24 @@
   function lesson() {
     var s = step();
     return '<section><p class="kicker">' + esc(s.tag) + " · Trail " + (state.trail + 1) + " of " + trails.length + '</p><h2>' + esc(s.title) + '</h2><p>' + esc(s.intro) + "</p>" +
-      progress() + '<div class="lesson-grid"><aside class="thought-card"><p class="eyebrow">Why this had to grow</p><h3>' + esc(s.bridgeTitle) + "</h3><p>" + esc(s.bridge) + '</p><div class="quote">' + esc(s.anchor) + "</div></aside>" +
+      progress() + '<div class="lesson-grid"><aside class="thought-card"><p class="eyebrow">' + (state.step === 0 ? "Where this starts" : "Why this had to grow") + '</p><h3>' + esc(s.bridgeTitle) + "</h3><p>" + esc(s.bridge) + '</p><div class="quote">' + esc(s.anchor) + "</div></aside>" +
       panel() + "</div></section>";
   }
 
   function hero() {
-    var resume = state.trail >= 0;
-    return '<section class="hero"><p class="eyebrow">One question, then the work</p><h1>Do not start by memorizing the chart.</h1>' +
-      '<p class="hero-copy">A string of words is not yet something you can hand to someone else intact. Act on a line. The receipt answers that action. The name arrives after you can see the difference.</p>' +
-      '<div class="seed-line">This trail’s seed: ' + esc(trails[0].seed) + "</div>" +
-      '<div class="hero-actions"><button class="button" data-action="begin">' + (resume ? "Continue this trail" : "Begin this trail") + "</button></div></section>";
+    var later = savedPlace && (savedPlace.trail > 0 || savedPlace.step > 0 || savedPlace.map);
+    var html = '<section class="hero"><p class="eyebrow">Start with a sentence</p><h1>When has a sentence finished saying something?</h1>' +
+      '<p class="hero-copy">Do not start with a definition. You already hear sentences. Some groups of words only name a thing. Some sentences have already said what happened. Some leave you waiting for the rest.</p>' +
+      '<div class="seed-line">Which of these is already a complete sentence?</div>' +
+      '<div class="hero-actions"><button class="button" data-action="begin">Begin with a sentence</button>';
+    if (later) {
+      html += '<button class="button secondary" data-action="resume">Resume: ' + esc(placeLabel(savedPlace)) + "</button>";
+    }
+    html += "</div>";
+    if (later) {
+      html += '<p class="muted">Begin always starts at the sentence. Resume returns to the place named on that button.</p>';
+    }
+    return html + "</section>";
   }
 
   function mapView() {
@@ -1554,8 +1574,20 @@
     var action = target.getAttribute("data-action");
 
     if (action === "begin") {
-      if (state.trail < 0) state.trail = 0;
+      state.trail = 0;
+      state.step = 0;
       state.map = false;
+      resetStep();
+      render();
+      return;
+    }
+    if (action === "resume") {
+      if (!savedPlace) return;
+      state.trail = savedPlace.trail;
+      state.step = savedPlace.step || 0;
+      state.map = !!savedPlace.map;
+      if (state.trail >= trails.length) state.trail = 0;
+      if (state.trail >= 0 && state.step >= trails[state.trail].steps.length) state.step = 0;
       resetStep();
       render();
       return;
