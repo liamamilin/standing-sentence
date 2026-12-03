@@ -23,11 +23,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Test the toys and the page contract
-        run: node test/rules.test.js && node test/pages.test.js
+        run: node test/rules.test.js && node test/path.test.js && node test/pages.test.js
       - name: Collect the static site
         run: |
           mkdir -p _site
-          cp index.html stage-1.html stage-2.html stage-3.html stage-4.html quiz.html favicon.svg _site/
+          cp index.html stage.html practice.html quiz.html stage-1.html stage-2.html stage-3.html stage-4.html favicon.svg _site/
           cp -r css js _site/
           test -f _site/index.html
           test -f _site/css/site.css
@@ -53,7 +53,7 @@ jobs:
       - name: Collect the static site
         run: |
           mkdir -p _site
-          cp index.html stage-1.html stage-2.html stage-3.html stage-4.html quiz.html favicon.svg _site/
+          cp index.html stage.html practice.html quiz.html stage-1.html stage-2.html stage-3.html stage-4.html favicon.svg _site/
           cp -r css js _site/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

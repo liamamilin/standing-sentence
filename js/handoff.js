@@ -1,5 +1,5 @@
 (function () {
-  var root = document.getElementById("handoff");
+  function mountHandoff(root) {
   if (!root || !window.Standing) return;
   var S = window.Standing;
   var dom = S.dom;
@@ -95,4 +95,9 @@
 
   render(null);
   dom.receipt(root.querySelector("[data-receipt]"), null);
+  }
+  window.Standing = window.Standing || {};
+  window.Standing.mountHandoff = mountHandoff;
+  var found = document.getElementById("handoff");
+  if (found) mountHandoff(found);
 })();

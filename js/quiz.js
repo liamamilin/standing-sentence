@@ -20,10 +20,16 @@
     current.choices.forEach(function (choice) {
       var btn = dom.el("button", { type: "button", class: "choice", text: choice.text, "aria-checked": "false" });
       btn.addEventListener("click", function () {
-        if (locked) return;
         picked[current.id] = choice.id;
-        choices.querySelectorAll(".choice").forEach(function (node) { node.setAttribute("aria-checked", "false"); });
+        choices.querySelectorAll(".choice").forEach(function (node) {
+          node.setAttribute("aria-checked", "false");
+          node.classList.remove("ok", "bad");
+        });
         btn.setAttribute("aria-checked", "true");
+        var ok = choice.id === current.answer;
+        btn.classList.add(ok ? "ok" : "bad");
+        root.querySelector("[data-note]").textContent = current.notes[choice.id];
+        root.querySelector("[data-next]").hidden = true;
       });
       choices.appendChild(btn);
     });
@@ -38,15 +44,7 @@
       root.querySelector("[data-note]").textContent = "Choose what the listener actually received.";
       return;
     }
-    locked = true;
-    var ok = picked[current.id] === current.answer;
-    var choices = root.querySelector("[data-choices]").querySelectorAll(".choice");
-    current.choices.forEach(function (choice, i) {
-      choices[i].classList.remove("ok", "bad");
-      if (choice.id === current.answer) choices[i].classList.add("ok");
-      else if (choice.id === picked[current.id]) choices[i].classList.add("bad");
-    });
-    root.querySelector("[data-note]").textContent = current.notes[picked[current.id]];
+    root.querySelector("[data-note]").textContent = current.notes[picked[current.id]] + " Click another line if you want a different receipt before you move on.";
     var next = root.querySelector("[data-next]");
     if (index === items.length - 1) {
       next.textContent = "Print the receipt";
@@ -69,6 +67,7 @@
 
   function showResult() {
     var result = S.evaluateQuiz(picked);
+    if (S.store) S.store.rememberQuiz(result.score, result.total);
     root.querySelector("[data-play]").hidden = true;
     var panel = root.querySelector("[data-result]");
     panel.hidden = false;

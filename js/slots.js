@@ -1,5 +1,5 @@
 (function () {
-  var root = document.getElementById("slots");
+  function mountSlots(root) {
   if (!root || !window.Standing) return;
   var S = window.Standing;
   var dom = S.dom;
@@ -167,4 +167,9 @@
 
   render(null);
   dom.receipt(root.querySelector("[data-receipt]"), null);
+  }
+  window.Standing = window.Standing || {};
+  window.Standing.mountSlots = mountSlots;
+  var foundSlots = document.getElementById("slots");
+  if (foundSlots) mountSlots(foundSlots);
 })();

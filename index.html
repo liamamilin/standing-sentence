@@ -17,10 +17,9 @@
     </div>
     <nav class="path" aria-label="Path">
       <a href="index.html" aria-current="page">Seed</a>
-      <span>1</span>
-      <span>2</span>
-      <span>3</span>
-      <span>4</span>
+      <a href="stage.html#stand">Path</a>
+      <a href="quiz.html">Receipt</a>
+      <a href="practice.html">Bench</a>
     </nav>
   </header>
   <main id="content" class="sheet">
@@ -28,32 +27,35 @@
     <h1>How does a sentence hold a meaning so it can be handed over intact?</h1>
     <p class="lede">You already know the difference. Someone gives you a handful of words, and you cannot turn around and repeat the news. Someone else gives you one line, and you can.</p>
     <p>That difference is the whole subject here. The thing being studied is the package that survives a handoff. Words already carry scraps of meaning. A scrap is not yet something another person can take away whole.</p>
-    <p>One seed runs the entire path: <strong>a sentence has to hold a meaning together, or it cannot be given to someone else intact.</strong> A later idea appears only when a package that seemed to work still hands over the wrong thing, or hands over nothing. One seed, then the tension that seed cannot settle, then the smallest growth that settles it. Four steps. Then a receipt.</p>
+    <p id="continue" class="continue-line" hidden></p>
+    <p>One seed runs the entire path: <strong>a sentence has to hold a meaning together, or it cannot be given to someone else intact.</strong> A later bench opens only when a package that seemed to work still hands over the wrong thing, or hands over nothing. The year of grammar is that path: how a sentence stands, how its places and words fit, how the page shows the edges, and how you use it when you write. This page does not list those benches. You meet each one when the previous limit forces it.</p>
 
     <section class="toy" id="seed-toy" aria-labelledby="seed-title">
       <div class="toy-head">
         <h2 id="seed-title">Toy · Same words, two handoffs</h2>
       </div>
-      <p class="ask">Five words, loose on the desk. Send the pile. Then send one standing line made of those words.</p>
-      <div class="tray scatter" id="seed-pile" aria-hidden="true"></div>
+      <p class="ask">Click words onto the line. Hand over the line you built. Take words back and build a different one. The receipt follows that line.</p>
+      <div class="line is-empty" id="seed-line" aria-label="Line being built"></div>
+      <div class="tray" id="seed-tray"></div>
       <div class="toy-actions">
-        <button type="button" id="seed-bag">Hand over the pile</button>
-        <button type="button" id="seed-line" class="ghost">Hand over the standing line</button>
+        <button type="button" id="seed-send">Hand it over</button>
+        <button type="button" id="seed-clear" class="ghost">Return all</button>
       </div>
       <div class="receipt" id="seed-receipt" aria-live="polite"></div>
     </section>
 
-    <p>The pile mentioned a dog, a man, and biting. The listener still could not say what happened. The standing line could be repeated as news: a dog bit a man. So “the words were present” and “a meaning arrived” are different relations. The second one is what a sentence is for.</p>
+    <p>If the line you built can be repeated as news, a claim arrived. If the listener still cannot say what happened, the words were only parts. Swap two naming words and hand the line over again. A different order has to produce a different receipt, or the places are not doing any work.</p>
     <p>Formal names, with a Chinese gloss in parentheses, show up only after a test you can already run. They are short handles. They are not the test.</p>
     <p>The first step asks one question, and stops when that question has a working answer: what has to be true before the listener can stop and repeat the news?</p>
-    <p><a class="button" href="stage-1.html">Begin with what has to arrive whole</a></p>
+    <p><a class="button" href="stage.html#stand">Begin with what has to arrive whole</a></p>
   </main>
   <footer class="foot">
     <p>Standing Sentence. One path. Each step is forced by the limit of the step before it.</p>
-    <p class="return"><a href="index.html">Seed</a> · <a href="stage-1.html">1</a> · <a href="stage-2.html">2</a> · <a href="stage-3.html">3</a> · <a href="stage-4.html">4</a> · <a href="quiz.html">Receipt</a></p>
+    <p class="return"><a href="index.html">Seed</a> · <a href="stage.html#stand">Path</a> · <a href="quiz.html">Receipt</a> · <a href="practice.html">Bench</a></p>
   </footer>
-  <script src="js/rules.js"></script>
+  <script src="js/store.js"></script>
   <script src="js/site.js"></script>
   <script src="js/seed.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
