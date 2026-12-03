@@ -254,7 +254,7 @@
     return {
       ok: errors.length === 0,
       errors: errors,
-      note: "This check looks for a finished note that does not copy a five-word run from the source. It does not grade how elegant the paraphrase is."
+      note: "This check only catches one kind of copying: five words in a row from the source. A note can pass and still be the source’s sentence with the nouns swapped. Passing is not proof of a paraphrase. Failing is not a full plagiarism judgment."
     };
   }
 

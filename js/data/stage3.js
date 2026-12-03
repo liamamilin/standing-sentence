@@ -206,9 +206,9 @@
       need: {
         already: "You can find the verb core of a predicate, such as is sleeping.",
         stuck: "is does not always do the same job. In “The dog is sleeping,” is helps sleeping. In “The dog is sleepy,” is links the dog to a description. In “The dog is under the table,” is says where the dog is, and under the table does not describe the dog. In “The dog chased the cat,” the verb shows an action that lands on the cat. If every is is “just a verb,” you cannot yet see complements.",
-        forces: "You have to sort action, helping, state of being, and linking before a word after the verb will make sense."
+        forces: "You have to name the job in this sentence without pretending the names are four kinds that never overlap. A form of be that links is still a state-of-being verb."
       },
-      question: "Is the verb showing an action, helping another verb, linking the subject to a name or a description, or saying that the subject simply is somewhere?",
+      question: "What job is this verb doing in this sentence, and does that job sit inside state of being or only beside it?",
       phenomenon: "The spelling is keeps changing jobs. The words after it show which job.",
       lines: ["The dog chased the cat.", "The dog is sleeping.", "The dog is sleepy.", "The dog is a hunter.", "The dog is under the table."],
       contrasts: [
@@ -216,7 +216,7 @@
         { text: "The dog is sleepy.", note: "No second verb. sleepy describes the dog, so is links." },
         { text: "The dog is under the table.", note: "No second verb, and nothing renames or describes the dog. under the table tells where. is is a state-of-being verb." }
       ],
-      counter: "is sleeping is not a linking verb plus an adjective, and it is not state of being by itself. sleeping is the main verb. is only helps it. The verb phrase is sleeping is the simple predicate, not the whole predicate: a place can still belong to the news. sleepy describes, so that is links. hunter renames, so that is is a state-of-being verb doing the linking job. under the table does neither: it is not a subject complement. The test is the job of the words after the verb, not the spelling is.",
+      counter: "is sleeping is not linking, and the helping is is not the state-of-being verb of that sentence: sleeping is the main verb. The verb phrase is the simple predicate, not the whole predicate. sleepy describes, so that is is a state-of-being verb used as a linking verb. Those two names overlap. They are not two species. seem is linking and is not a form of be, so seem is not a state-of-being verb. under the table does not rename or describe the dog. In this course that is is state of being and is not called linking. Other books may still call every main-verb be a linking verb. You are learning this course’s line, and you can see where it is drawn.",
       before: [
         {
           id: "verb-sort",
@@ -225,15 +225,16 @@
           bins: [
             { id: "act", label: "Action" },
             { id: "help", label: "Helping + main verb" },
-            { id: "link", label: "Linking: the subject is described or renamed" },
-            { id: "be", label: "State of being: the subject is somewhere, and nothing renames or describes it" }
+            { id: "link", label: "Linking in this sentence. If the verb is a form of be, it is also state of being." },
+            { id: "be", label: "State of being with a place only. This course does not call this one linking." }
           ],
           cards: [
             card("chased", "The dog chased the cat.", "act", "chased is an action that lands on the cat."),
-            card("sleeping", "The dog is sleeping.", "help", "is helps sleeping. sleeping is the main verb. The verb phrase is not the whole predicate."),
-            card("sleepy", "The dog is sleepy.", "link", "sleepy describes the dog. is, a form of be, links them."),
-            card("hunter", "The dog is a hunter.", "link", "hunter renames the dog. This is is a state-of-being verb used as a linking verb."),
-            card("place", "The dog is under the table.", "be", "No second verb, so is is not helping. under the table tells where. It does not rename or describe the dog.")
+            card("sleeping", "The dog is sleeping.", "help", "is helps sleeping. sleeping is the main verb. This is is not the state-of-being verb of the sentence, because it is not the main verb."),
+            card("sleepy", "The dog is sleepy.", "link", "sleepy describes the dog. is is a state-of-being verb, and the job in this sentence is linking. Sorting it here does not remove it from state of being."),
+            card("hunter", "The dog is a hunter.", "link", "hunter renames the dog. Same overlap: state of being, used to link."),
+            card("seem", "The road seems icy.", "link", "seems links road to icy. seem is not a form of be, so it is linking and it is not a state-of-being verb. The lists overlap on be. They are not the same list."),
+            card("place", "The dog is under the table.", "be", "No second verb, so is is not helping. under the table tells where. It does not rename or describe the dog. This course does not call this use linking.")
           ]
         },
         {
@@ -250,9 +251,19 @@
             card("a", "The dog slept.", "past", "Already happened."),
             card("f", "The dog will sleep.", "fut", "will helps sleep and places it later.")
           ]
+        },
+        {
+          id: "verb-overlap",
+          type: "choose",
+          prompt: "In “The dog is a hunter,” which description fits is?",
+          options: [
+            opt("a", "A linking verb, and not a state-of-being verb.", false, "is is a form of be. Forms of be are state-of-being verbs. hunter renames the dog, so this one is also linking. The names overlap."),
+            opt("b", "A state-of-being verb doing the linking job.", true, "State of being is what this verb is. Linking is the job it is doing in this sentence."),
+            opt("c", "Only a helping verb.", false, "A helping verb stands beside a main verb. hunter is a noun.")
+          ]
         }
       ],
-      rule: "An action verb tells what the subject does. A helping verb (a form of be, or has, have, had, will, can, and others) joins a main verb. Together they are a verb phrase, the simple predicate, not the whole predicate. Forms of be — am, is, are, was, were, be, being, been — are state-of-being verbs when they are the main verb: they say the subject is, or exists in some way. When the word after be renames the subject (a hunter) or describes it (sleepy), that be is also a linking verb. When the words after be only tell place (under the table), be is still state of being, and the phrase is not a subject complement and not a helping verb. Other verbs, such as seem, become, smell, or feel, link in some sentences and show action in others. Tense places the verb in the present, the past, or the future.",
+      rule: "An action verb tells what the subject does. A helping verb joins a main verb. Together they are a verb phrase, the simple predicate, not the whole predicate. When be helps, as in is sleeping, it is a helping verb in that sentence, not the state-of-being verb. Forms of be — am, is, are, was, were, be, being, been — are state-of-being verbs when they are the main verb. Linking is a job, not a separate species: the verb connects the subject to a word that renames or describes it. A form of be that does that job is both state of being and linking. Verbs that are not be, such as seem, become, smell, or feel, can link too, and they are not state-of-being verbs. In this course, be plus a place only, as in is under the table, stays state of being and is not called linking, because the phrase does not rename or describe the subject. Some books call that be linking anyway. Tense places the verb in the present, the past, or the future.",
       terms: [
         { en: "action verb", zh: "行为动词" },
         { en: "helping verb", zh: "助动词" },
@@ -622,9 +633,33 @@
             { id: "o", label: "Object of the preposition, on the little horizontal line", accept: ["table"] }
           ],
           why: "under relates slept to table. table is not a direct object of slept."
+        },
+        {
+          id: "prep-pairs",
+          type: "classify",
+          prompt: "Sort the relation the preposition is marking. The word is already in the sentence.",
+          bins: [
+            { id: "into", label: "Movement into an interior" },
+            { id: "in", label: "Already inside, or inside a space" },
+            { id: "onto", label: "Movement onto a surface" },
+            { id: "on", label: "Already on a surface" },
+            { id: "at", label: "A point on a route or a meeting point" },
+            { id: "to", label: "The path toward a receiver" },
+            { id: "for", label: "Who it was intended for" }
+          ],
+          cards: [
+            card("jump", "The frog jumped into the pond.", "into", "The jump crosses from outside to inside."),
+            card("sat", "The frog sat in the pond.", "in", "The frog is already in the water. People also say “The frog jumped in.” That spoken sentence is ordinary English. This course uses into when the crossing itself is what you need to show."),
+            card("climb", "She climbed onto the roof.", "onto", "The climb arrives on the roof. Speech often says “climbed on.” onto is the school form when you need the arrival."),
+            card("ball", "The ball is on the roof.", "on", "The ball is already touching the roof. Nothing is arriving."),
+            card("bus", "The bus stops at the library.", "at", "The library is a point on the route. at the corner of a street is the same kind of point. in the corner would be the inside angle of a room."),
+            card("keys", "The keys are in the library.", "in", "The keys are inside the building. at the library would place a person or a stop at that point. It would not say the keys are indoors."),
+            card("hand", "She handed the map to Luis.", "to", "to traces the map toward Luis. This to is not the same job as the to that blocks an indirect object, but it is the same word: a preposition with an object."),
+            card("buy", "She bought the map for Luis.", "for", "Luis is who the map is for. for does not mean “buy,” and to does not mean “give.” She bought the map to Luis does not trace a purchase to a person.")
+          ]
         }
       ],
-      rule: "A prepositional phrase begins with a preposition and ends with its object, a noun or pronoun. The object completes the preposition, not the verb. If the phrase modifies a noun, it is an adjective phrase. If it modifies a verb, an adjective, or an adverb, it is an adverb phrase. A word such as around, in, or over is an adverb when no object follows it. On a diagram the preposition sits on a slant under the word the phrase modifies, and the object sits on a horizontal line.",
+      rule: "A prepositional phrase begins with a preposition and ends with its object, a noun or pronoun. The object completes the preposition, not the verb. If the phrase modifies a noun, it is an adjective phrase. If it modifies a verb, an adjective, or an adverb, it is an adverb phrase. A word such as around, in, or over is an adverb when no object follows it. into and onto mark a crossing into an interior or onto a surface. in and on can mark where something already is. Speech often uses in and on for the crossing too. That is ordinary English, and this course still uses into and onto when the crossing is the point you need to show. at marks a point, including a stop on a route. in can mark the inside of the same building. to can mark the path toward a receiver. for can mark the person something is intended for. Neither word is a label for one verb. On a diagram the preposition sits on a slant under the word the phrase modifies, and the object sits on a horizontal line.",
       terms: [
         { en: "prepositional phrase", zh: "介词短语" },
         { en: "object of the preposition", zh: "介词宾语" },

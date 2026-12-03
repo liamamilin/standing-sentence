@@ -29,7 +29,7 @@
         var name = report.title ? report.title : "Not started";
         return '<li><button type="button" data-act="desk-report" data-n="' + index + '">Report ' + (index + 1) + ": " + esc(name) + "</button></li>";
       }).join("");
-      return '<article class="work"><h1>Five book reports</h1><p>Each report is its own saved piece of work. The same checklist applies to all five. Supplied practice in the lesson does not fill these in.</p><ol class="desk-list">' + list + "</ol></article>";
+      return '<article class="work"><h1>Five book reports</h1><p>Each report is a book you read: that book’s title, its author, what happened in the book, and a character shown by actions. The short story in the lesson practices those two jobs. It does not fill any of these five. This page cannot tell whether you read the book, and the checklist is yours to mark. It is not a score of the writing.</p><ol class="desk-list">' + list + "</ol></article>";
     }
     var report = reports[session.reportN] || {};
     var checks = [

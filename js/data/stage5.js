@@ -602,18 +602,28 @@
       extraReviews: ["paragraph-unity"],
       need: {
         already: "You can write a paragraph with a topic sentence, details, and unity.",
-        stuck: "A book report asks for two different jobs at once: what happened, and what a person is like. “Mara is kind” is a label. The story showed her getting off early and leaving before the thanks finished. A summary that only says “it was good” never tells the plot. A summary that copies every sentence is not a summary.",
-        forces: "You need a summary of the events and a character sketch built from actions, checked against a list you can actually use."
+        stuck: "A book report asks for two different jobs at once: what happened, and what a person is like. “Mara is kind” is a label. The story showed her getting off early and leaving before the thanks finished. A summary that only says “it was good” never tells the plot. A summary that copies every sentence is not a summary. And a short story printed on this page is not a book you read. Practicing the two jobs here does not fill the five reports.",
+        forces: "You need a summary of the events and a character sketch built from actions. Then you need to know which piece of work is the practice, and which piece is a report on a whole book."
       },
-      question: "What did the person do, and what happened, in that order of proof?",
-      phenomenon: "The short story is on this page. Mara is not described with the word kind. The actions are the evidence.",
+      question: "What did the person do, and what happened — and is this page the book report itself?",
+      phenomenon: "The short story is on this page. Mara is not described with the word kind. The actions are the evidence. The five book reports are a different assignment: five books you have read.",
       lines: ["She got off two stops early.", "She did not read the pages.", "She left before he finished thanking her."],
       contrasts: [
         { text: "Mara is kind.", note: "A label. The reader got your judgment, not a person." },
         { text: "Mara left before Luis finished thanking her.", note: "An action. The reader can decide what it shows." }
       ],
-      counter: "A character sketch may include a careful judgment after the actions, not instead of them. “Kind” beside three actions is different from “kind” alone. This course will not fail you for using a judging word if the actions are there. A summary leaves out turns that do not change the story and keeps the ones that do. Do not invent a scene that is not in the story. Accuracy is part of the report.",
+      counter: "A character sketch may include a careful judgment after the actions, not instead of them. “Kind” beside three actions is different from “kind” alone. This course will not fail you for using a judging word if the actions are there. A summary leaves out turns that do not change the story and keeps the ones that do. Do not invent a scene that is not in the story. Accuracy is part of the writing. Two paragraphs about “The Blue Notebook” are practice on a short story. They are not a book report. A book report names a book you read and the person who wrote it, tells what happens in that book, and shows a character by what that person does. The five saved reports are that work. This page cannot tell whether you read the book. Writing the practice story five times would not make five reports.",
       before: [
+        {
+          id: "br-which",
+          type: "choose",
+          prompt: "What is the writing on this page for?",
+          options: [
+            opt("a", "It replaces the five book reports, because a short story is a kind of book.", false, "A short story printed here is the practice text. A book report is about a book you read, with that book’s title and author. Five copies of this story are not five reports."),
+            opt("b", "It practices the two jobs a book report uses: what happened, and what a person did. The five reports, each on a book you read, are saved separately.", true, "Summary and character come first, on a text you can check. The five reports use those jobs on books this page does not contain."),
+            opt("c", "It is a book report because it can be two paragraphs long.", false, "Length does not turn a practice story into a report on a book.")
+          ]
+        },
         {
           id: "br-summary-choice",
           type: "choose",
@@ -640,7 +650,7 @@
         {
           id: "br-report",
           type: "write",
-          prompt: "Write the book report: a title line, a summary of what happened, the character sketch idea in your own sentences, and a closing thought. At least two paragraphs, separated by a blank line. The story’s title is “The Blue Notebook.”",
+          prompt: "Practice the two jobs on this short story. Write a title line, a summary of what happened, the character shown by actions, and a closing thought. At least two paragraphs, separated by a blank line. The story’s title is “The Blue Notebook.” This piece is not one of the five book reports. Those name a book you read and its author, and they are saved on the book-report page.",
           placeholder: "The Blue Notebook\n\n",
           saveAs: "book-report",
           spec: { minSentences: 5, minParagraphs: 2, includeAny: ["notebook", "Mara"] },
@@ -652,7 +662,7 @@
           ]
         }
       ],
-      rule: "A book report uses the writing process you have already been using: read, notice the actions, draft, and check. The summary tells what happened, not whether you liked it. The character sketch proves a trait with actions. The checklist asks whether the title, the summary, the sketch, and the accuracy are actually in the draft. Liking the story is optional. Accuracy is not.",
+      rule: "This page practices two jobs a book report needs: a summary of what happened, and a character shown by actions. The text here is a short story, not a whole book, so the writing you do here is not one of the five book reports. A book report names a book you read and its author, tells what happens in that book without copying it, and shows a character by actions. You draft it, change something a reader could notice, and check the list yourself. The page where those five reports are saved cannot tell whether you read the book, and it does not score the prose. Liking the story is optional. Accuracy to the text you are writing about is not.",
       terms: [
         { en: "summary", zh: "梗概" },
         { en: "character sketch", zh: "人物速写" },
@@ -777,7 +787,7 @@
         { text: "Shaded soil loses water to the air more slowly than bare soil.", note: "Those are Cole’s words. In a paper they need quotation marks and her name. They are not a note." },
         { text: "Soil kept in the shade dries more slowly than soil left bare.", note: "Same fact, your words. It is still Cole’s fact, so the draft names her beside that sentence." }
       ],
-      counter: "These three cards are practice. They are not your library search. Your own question, sources, bibliography cards, notes, outlines, and three drafts are saved on the library research page. Copying five words in a row from a source is not a note. A quotation is a different tool: you keep the source’s exact words, put them in quotation marks, and name the author. A paraphrase says the same fact in your words and still names the author. A note on this page is a paraphrase. Naming an author at the end of a draft, away from the fact, does not show which claim that person supports. A five-paragraph shape — introduction, three body points, closing — is a school form that keeps a short research piece organized. Longer essays in the world do not always have three body paragraphs. You are practicing this form, not learning that every essay must have five paragraphs forever.",
+      counter: "These three cards are practice. They are not your library search. Your own question, sources, bibliography cards, notes, outlines, and three drafts are saved on the library research page. Copying five words in a row from a source is one warning, not a test of plagiarism and not a test of a good paraphrase. “Shaded dirt loses moisture to the atmosphere more slowly than naked ground” shares no five-word run with Cole and is still her sentence with the nouns swapped. A quotation keeps the source’s exact words inside quotation marks and names the author. A paraphrase rebuilds the sentence and keeps the fact, and it still names the author beside that fact. Three surnames at the end do not cite anything. Five finished sentences in one block are not five paragraphs. A five-paragraph shape — introduction, three body points, closing — is a school form. Longer essays in the world do not always have three body paragraphs. You are practicing this form, not learning that every essay must have five paragraphs forever. A source can mention gardens and still fail your question: a page about flower color does not answer how mulch keeps water.",
       before: [
         {
           id: "rs-question",
@@ -817,9 +827,39 @@
           ]
         },
         {
+          id: "rs-swap",
+          type: "choose",
+          prompt: "Cole wrote: “Shaded soil loses water to the air more slowly than bare soil.” Which note is a paraphrase? The five-word check would accept both a and b.",
+          options: [
+            opt("a", "Shaded dirt loses moisture to the atmosphere more slowly than naked ground.", false, "The nouns were swapped and the sentence frame is still Cole’s. Missing a five-word copy does not make the note yours. Passing that check is not proof of a paraphrase."),
+            opt("b", "Cover over the soil slows how fast that soil dries.", true, "The fact remains and the sentence is rebuilt. It is still Cole’s fact, so her name sits beside it. The checker cannot see this difference."),
+            opt("c", "Mulch always saves a garden from drought.", false, "That claim is not in Cole’s sentence. A new opinion is not a paraphrase.")
+          ]
+        },
+        {
+          id: "rs-blocks",
+          type: "choose",
+          prompt: "Which piece is the five-paragraph form you are practicing?",
+          options: [
+            opt("a", "Five sentences, one after another, with no blank line.", false, "The checker can count five sentences and still see one block. A paragraph break here is a blank line, and the point has to change. Five sentences do not prove five paragraphs."),
+            opt("b", "An introduction, three body points, and a closing, with a blank line between them.", true, "The blank lines are what a checker can see. You still check that each block has its own point. The checker cannot."),
+            opt("c", "The names Cole, Ortega, and Shah on the last line.", false, "Names are not paragraphs, and a list of names is not a citation.")
+          ]
+        },
+        {
+          id: "rs-cite",
+          type: "choose",
+          prompt: "Which sentence ties a source to a claim?",
+          options: [
+            opt("a", "Cole, Ortega, and Shah.", false, "Three surnames and no fact. The checker can see the names and still cannot see a citation."),
+            opt("b", "Cole reports that soil in the shade dries more slowly than bare soil.", true, "The name sits on Cole’s fact. That is the tie you have to make. The checker only notices that the name appears."),
+            opt("c", "Gardens are important, according to people.", false, "No author, and the claim is an opinion the sources did not make.")
+          ]
+        },
+        {
           id: "rs-notes",
           type: "notes",
-          prompt: "Take one note from each source in your own words. A note is a finished sentence, and it is a paraphrase: the fact, not the source’s wording. A quotation would keep the source’s words inside quotation marks. Do not copy five words in a row. The checker can see a five-word copy. It cannot judge whether your sentence is a graceful paraphrase.",
+          prompt: "Take one note from each source. A note is one finished sentence that rebuilds the fact. Swapping soil for dirt inside the source’s sentence is still too close, even when five words in a row have changed. A quotation would keep the source’s words inside quotation marks. The checker can catch a five-word copy. It will accept a synonym swap, and that acceptance is not a judgment that the paraphrase works.",
           sources: [
             { id: "cole", title: "Soil That Keeps a Drink", author: "Amina Cole", text: "A layer of mulch shades the soil. Shaded soil loses water to the air more slowly than bare soil. In a school garden, wood chips about two inches deep are enough to show the difference after one hot day." },
             { id: "ortega", title: "Mulch and Shade", author: "Luis Ortega", text: "Mulch does not water a garden by itself. It protects water that is already in the soil. Students who measure dampness under mulch and on bare ground usually find the covered soil wetter by evening." },
@@ -857,7 +897,7 @@
         {
           id: "rs-d1",
           type: "write",
-          prompt: "First draft. Five paragraphs, with a blank line between them: an introduction that states how mulch helps a school garden keep water, three body paragraphs, and a closing. At least five finished sentences in the whole piece. This draft may be rough. It still has to be sentences. If you keep a source’s exact words, put them in quotation marks and name the author. A paraphrase does not take quotation marks, and it still belongs to the person who reported the fact.",
+          prompt: "First draft. Five paragraphs, with a blank line between them: an introduction that states how mulch helps a school garden keep water, three body paragraphs, and a closing. Five sentences in one block are not five paragraphs. The checker counts end marks and blank lines. It does not know whether each block has its own point. If you keep a source’s exact words, put them in quotation marks and name the author. A paraphrase does not take quotation marks. It still belongs to the person who reported the fact, and a synonym swap of that person’s sentence is not yet a paraphrase.",
           placeholder: "Mulch helps a school garden keep water.\n\n",
           saveAs: "research-draft-1",
           spec: { minSentences: 5, minParagraphs: 5, includeAny: ["mulch"] },
@@ -894,7 +934,7 @@
           ]
         }
       ],
-      rule: "The research path is a narrow question a source can actually answer, a preliminary outline, notes in your own words, bibliography cards with the source’s facts, a final outline, a first draft, a second draft that changes something real, and a final draft that ties each source to the claim it supports. A quotation keeps the source’s words inside quotation marks. A paraphrase changes the wording and keeps the fact. Both name the author beside the claim. A list of names at the end does not do that job. The checker can see names, paragraph breaks, and a five-word copy. It cannot see whether a claim is warranted. The five-paragraph shape is the form you are practicing. The sources on this page stand in for a library search; they do not replace one.",
+      rule: "The research path is a question narrow enough that a source can answer it or fail it, a preliminary outline, notes that rebuild each fact, bibliography cards with the source’s author, title, and publication facts, a final outline, a first draft, a second draft that changes something a reader could notice, and a final draft that puts each author beside the claim that source supports. A quotation keeps the words and the quotation marks. A paraphrase keeps the fact and changes the sentence, not only the nouns. Five words in a row are one copying warning. They do not prove plagiarism, and their absence does not prove a paraphrase. Five sentences do not prove five paragraphs. Three surnames do not prove a citation. The checker can see names, blank lines, and a five-word copy. It cannot see whether a claim is warranted or a source is reliable. The five-paragraph shape is the school form you are practicing. The sources on this page stand in for a library search; they do not replace one.",
       terms: [
         { en: "bibliography card", zh: "书目卡" },
         { en: "preliminary outline", zh: "初步大纲" },

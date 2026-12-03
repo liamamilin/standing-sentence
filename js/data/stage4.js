@@ -736,6 +736,16 @@
             card("lift", "____ you lift this crate?", "can", "The question is about ability."),
             card("open", "____ I open the window?", "may", "In formal writing, permission takes may. Spoken English often uses can here. That spoken use is not a mistake. It is a different register.")
           ]
+        },
+        {
+          id: "use-three",
+          type: "choose",
+          prompt: "The trail runs between the three oaks, one gap at a time. Which word fits that pairwise reading?",
+          options: [
+            opt("a", "among, because any group larger than two must take among", false, "Three does not force among. between is standard when each pair is in view. among fits a group thought of as a mass, not every sentence that happens to contain three things."),
+            opt("b", "between", true, "One gap at a time is pairwise. between is not a rule that dies at the number two."),
+            opt("c", "into", false, "Nothing is crossing into the oaks. into marks a different relation.")
+          ]
         }
       ],
       rule: "In this course’s formal writing, use between for two (and remember that pairwise relations among more than two also take between in wider English), among for a group treated as a mass, fewer and number with count nouns, less and amount with noncount nouns, can for ability, and may for permission. can for permission and less with some count nouns are common in speech. Name the register. Do not pretend the spoken forms are broken grammar.",

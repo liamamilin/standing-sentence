@@ -24,7 +24,9 @@
       lines: ["walk, walked, (has) walked, walking", "go, went, (has) gone, going", "she carries / they carry"],
       contrasts: [
         { text: "she walked / she has walked", note: "For walk, the simple past and the form after has match." },
-        { text: "she went / she has gone", note: "For go, they do not match. went cannot follow has." }
+        { text: "she went / she has gone", note: "For go, they do not match. went cannot follow has." },
+        { text: "hope, hoped, hoping", note: "The silent e drops before -ed and before -ing." },
+        { text: "carry, carried, carrying", note: "y becomes i before -ed. y stays before -ing. carrying is not carriing." }
       ],
       counter: "The scope list you may see in a printed outline spells this idea “principle parts.” The word you want is principal: the main forms. A principle is a rule. Do not add -s for I, you, we, they, or a plural subject. she goes, not she go. they go, not they goes. The -ing line on the chart is a form, not a job. In “the sleeping dog,” sleeping tells which dog. The group is not a sentence yet, because no verb is at work.",
       before: [
@@ -37,6 +39,10 @@
             { id: "gone", prompt: "She has ____ (go).", answer: "gone", why: "After has, go uses its past participle, gone, not went.", miss: "After has, the form is gone." },
             { id: "went", prompt: "Yesterday she ____ (go).", answer: "went", why: "The simple past of go is went. It is irregular.", miss: "went, not goed." },
             { id: "hoping", prompt: "She is ____ (hope).", answer: "hoping", why: "Drop the silent e before -ing.", miss: "hoping, with no e." },
+            { id: "hoped", prompt: "Yesterday she ____ (hope).", answer: "hoped", why: "Drop the same silent e before -ed.", miss: "hoped, with no e." },
+            { id: "carrying", prompt: "She is ____ (carry).", answer: "carrying", why: "Before -ing, keep the y. carried changes y to i because -ed is not -ing. carrying does not.", miss: "carrying, with the y. Not carriing." },
+            { id: "stopping", prompt: "The bus is ____ (stop).", answer: "stopping", why: "Double the final consonant before -ing for the same reason you double it before -ed: one syllable, consonant-vowel-consonant.", miss: "stopping, with two p’s." },
+            { id: "playing", prompt: "They are ____ (play).", answer: "playing", why: "A vowel before y keeps the y, before -ed and before -ing.", miss: "playing" },
             { id: "stopped", prompt: "Yesterday the bus ____ (stop).", answer: "stopped", why: "One-syllable word ending in consonant-vowel-consonant: double the final consonant before -ed.", miss: "stopped, with two p’s." },
             { id: "preferred", prompt: "Yesterday she ____ (prefer). The stress is on the last syllable: pre-FER.", answer: "preferred", why: "The last syllable is stressed and ends in consonant-vowel-consonant, so the r doubles: preferred.", miss: "preferred, with two r’s. The stress is on fer." },
             { id: "visited", prompt: "Yesterday they ____ (visit). The stress is on the first syllable: VIS-it.", answer: "visited", why: "The stress is not on the last syllable, so the t does not double: visited.", miss: "visited, with one t. The stress is on vis." },
@@ -50,7 +56,7 @@
           ]
         }
       ],
-      rule: "The principal parts in this course are the present, the past, the past participle (the form after has, have, or had), and the present participle (-ing). Some books count three principal parts and build the -ing form from the present. You are using the four-part list. That -ing form is not automatically the verb of a sentence: in “the sleeping dog” it tells which dog; in “The dog is sleeping” it is the main verb, and is only helps it. Regular verbs add -ed for the past and the past participle. Drop a silent e (hope, hoped). Change consonant-y to i (carry, carried), and keep y after a vowel (play, played). Double the final consonant when a one-syllable word ends in consonant-vowel-consonant (stop, stopped), and when a longer word is stressed on that same kind of last syllable (prefer, preferred). Do not double when the stress is earlier (visit, visited). You have to hear the stress. The letters alone do not show it. Irregular verbs break the -ed pattern and must be learned. In the present, a third-person singular subject (he, she, it, or a singular noun) adds -s or -es. I, you, we, they, and plural nouns do not.",
+      rule: "The principal parts in this course are the present, the past, the past participle (the form after has, have, or had), and the present participle (-ing). Some books count three principal parts and build the -ing form from the present. You are using the four-part list. That -ing form is not automatically the verb of a sentence: in “the sleeping dog” it tells which dog; in “The dog is sleeping” it is the main verb, and is only helps it. Regular verbs add -ed for the past and the past participle. The spelling changes depend on the ending you are adding, not on a memorized verb. Drop a silent e before a vowel ending: hope, hoped, hoping. Change a consonant plus y to i before -ed or -es: carry, carried, carries. Keep that y before -ing: carrying, not carriing. Keep y when a vowel comes before it: play, played, playing. Double the final consonant before -ed or -ing when a one-syllable word ends in consonant-vowel-consonant (stop, stopped, stopping), and when a longer word is stressed on that same kind of last syllable (prefer, preferred). Do not double when the stress is earlier (visit, visited). You have to hear the stress. The letters alone do not show it. Irregular verbs break the -ed pattern and must be learned. In the present, a third-person singular subject (he, she, it, or a singular noun) adds -s or -es. I, you, we, they, and plural nouns do not.",
       terms: [
         { en: "principal parts", zh: "动词主要形式" },
         { en: "past participle", zh: "过去分词" },
@@ -284,6 +290,40 @@
           ]
         },
         {
+          id: "pr-same",
+          type: "choose",
+          prompt: "Why do you and it look the same in “You called” and “Mina called you,” and in “It fell” and “Mina caught it”?",
+          options: [
+            opt("a", "Those pronouns have no case at all.", false, "They still have a job. The subject you and the object you are different jobs with one spelling."),
+            opt("b", "you and it keep one form for the subject job and the object job. I/me and he/him are pronouns that change.", true, "The missing second spelling is a fact about these two pronouns, not a sign that the sentence has no object."),
+            opt("c", "you is always the object, so the subject form is optional.", false, "You called uses you as the subject.")
+          ]
+        },
+        {
+          id: "pr-poss",
+          type: "classify",
+          prompt: "Does this possessive sit on a noun, stand alone, or use one spelling for both jobs?",
+          bins: [
+            { id: "mod", label: "Sits on a noun. In this course that job is an adjective." },
+            { id: "alone", label: "Stands in for the noun. A possessive pronoun." },
+            { id: "same", label: "One spelling does both jobs" }
+          ],
+          cards: [
+            card("my", "my boot", "mod", "my cannot stand alone. The boot is my is not a sentence."),
+            card("mine2", "The boot is mine.", "alone", "mine stands in for the boot. It does not sit on a noun."),
+            card("your", "your desk", "mod", "your modifies desk."),
+            card("yours", "The desk is yours.", "alone", "yours replaces the noun."),
+            card("heradj", "her jar", "mod", "her on a noun is the possessive adjective. The object form her, as in saw her, is a different job with the same spelling."),
+            card("hers", "The jar is hers.", "alone", "hers is the form that stands alone. her does not."),
+            card("his", "his bowl / The bowl is his.", "same", "his does not change. On a noun it modifies. Alone it stands for the noun."),
+            card("its", "its leash", "mod", "its sits on the noun and has no apostrophe. The spelling that would stand alone is the same word, and that use is rare. it's is a different word, it is, which you will mark as a contraction later."),
+            card("our", "our jars", "mod", "our sits on the noun."),
+            card("ours", "The jars are ours.", "alone", "ours stands alone."),
+            card("their", "their map", "mod", "their sits on the noun and agrees with a plural owner."),
+            card("theirs", "The map is theirs.", "alone", "theirs stands alone. No apostrophe.")
+          ]
+        },
+        {
           id: "pr-rest",
           type: "choose",
           prompt: "Which sentence uses a compound (-self) pronoun correctly?",
@@ -309,7 +349,7 @@
           ]
         }
       ],
-      rule: "Personal pronouns change case. Subjective: I, he, she, we, they. Objective: me, him, her, us, them. you and it keep the same form for both jobs. Possessive forms that stand alone include mine, yours, his, hers, ours, theirs. her is the object form when it stands in for a noun (saw her) and, in this course, an adjective when it modifies a noun (her dog). Test a compound by dropping the other person. This course’s compound pronouns are the -self/-selves forms; they reflect or intensify, and they do not replace the subject. Many grammars call those reflexive or intensive instead. Interrogative pronouns ask: who, whom, whose, which, what. In formal writing, who is subjective and whom is objective. Demonstratives are pronouns when they stand alone and adjectives when they modify a noun. A pronoun agrees with its antecedent, the noun it stands for: the dogs lost their collars.",
+      rule: "Personal pronouns change case when the language gives them a second shape. Subject forms: I, you, he, she, it, we, they. Object forms: me, you, him, her, it, us, them. you and it do not change, because those two pronouns have one form for both jobs, not because they have no case. Possessive forms that sit on a noun, adjectives in this course, are my, your, his, her, its, our, their. Possessive forms that stand alone are mine, yours, his, hers, its, ours, theirs. his and its use one spelling for both of those jobs. her on a noun (her dog) is not the same job as her standing alone as an object (saw her). hers is the one that stands alone. its has no apostrophe. Test a compound by dropping the other person. This course’s compound pronouns are the -self/-selves forms; they reflect or intensify, and they do not replace the subject. Many grammars call those reflexive or intensive instead. Interrogative pronouns ask: who, whom, whose, which, what. In formal writing, who is subjective and whom is objective. Demonstratives are pronouns when they stand alone and adjectives when they modify a noun. A pronoun agrees with its antecedent, the noun it stands for: the dogs lost their collars.",
       terms: [
         { en: "case", zh: "格" },
         { en: "antecedent", zh: "先行词" },

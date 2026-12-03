@@ -182,8 +182,8 @@
     o("write.final-outline", "Composition", "Final outline.", "research"),
     o("write.drafts", "Composition", "First draft, second draft, and final draft.", "research"),
 
-    o("meta.book-count", "Evaluation schedule", "The print course lists five book reports as a yearly evaluation count.", "book-report", "partial", "This course teaches the full book-report process and requires one complete report plus a second character sketch on a new scene. It does not assign five separate books."),
-    o("meta.quiz-count", "Evaluation schedule", "The print course lists 37 weekly quizzes and 14 biweekly tests.", "capstone", "partial", "Those counts are a school calendar, not separate language skills. This course uses a check inside every node, a miss list, cumulative practice, and a diagnostic instead of cloning that calendar."),
-    o("meta.library-building", "Evaluation schedule", "A library research essay usually begins in a library.", "research", "partial", "The site has no library and no backend. The student practices every required step on original source cards supplied in the lesson. The physical search is not simulated as if it had happened.")
+    o("meta.book-count", "Evaluation schedule", "The print course lists five book reports as a yearly evaluation count.", "book-report", "partial", "The lesson practices summary and character on a short story. Five separate reports are saved for books the student read. The page cannot verify the reading or score the prose."),
+    o("meta.quiz-count", "Evaluation schedule", "The print course lists 37 weekly quizzes and 14 biweekly tests.", "capstone", "partial", "Those counts are a school calendar, not 51 new grammar topics. This course builds 37 weekly quizzes and 14 biweekly tests from lesson items already taught."),
+    o("meta.library-building", "Evaluation schedule", "A library research essay usually begins in a library.", "research", "partial", "The lesson uses printed practice sources. The library desk is where the student records a search this site cannot perform or judge. Neither one scores whether a paraphrase is faithful or a source is reliable.")
   ];
 });

@@ -187,10 +187,10 @@
           ]
         }
       ],
-      rule: "Every sentence you have met so far splits into what it is about and what it says about that. The news is often more than one word. A noun can do the job of naming the focus.",
+      rule: "Every sentence you have met so far splits into what it is about and what it says about that. The news is often more than one word. In “My sister burned the toast,” sister is the focus and burned the toast is the news. burned is the verb inside that news. The predicate is the whole news, not the verb alone. A noun can do the job of naming the focus.",
       terms: [
         { en: "subject", zh: "主语" },
-        { en: "predicate", zh: "谓语" }
+        { en: "predicate", zh: "谓语（整段消息，不只是动词）" }
       ],
       transfer: {
         id: "sp-transfer",
