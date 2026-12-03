@@ -33,6 +33,38 @@ course.lessons.forEach(function (lesson) {
   assert.ok(reviewed[lesson.id], "never reviewed " + lesson.id);
 });
 
+var attempts = require("../js/attempts.js");
+var fs = require("fs");
+var agreement = JSON.stringify(course.byId.agreement);
+assert.ok(agreement.indexOf("I don’t") !== -1 || agreement.indexOf("I don't") !== -1);
+assert.ok(agreement.indexOf("Plural subject, plural contraction") === -1);
+assert.ok(agreement.indexOf("not the plural contraction") !== -1 || agreement.indexOf("not simply a plural") !== -1);
+assert.ok(agreement.indexOf("You don’t") !== -1 || agreement.indexOf("You don't") !== -1);
+var sounds = JSON.stringify(course.byId.alliteration);
+assert.ok(sounds.indexOf("phone") !== -1 && sounds.indexOf("city") !== -1);
+assert.ok(sounds.indexOf("three content words that start with the same letter") === -1);
+assert.ok(fs.readFileSync(require("path").join(__dirname, "../js/engine.js"), "utf8").indexOf("lesson.objectives :") === -1);
+
+course.lessons.forEach(function (lesson) {
+  attempts.eachPlay(lesson, function (play) {
+    if (play.type === "mark") {
+      play.tasks.forEach(function (task) {
+        assert.ok(task.objectives && task.objectives.length, lesson.id + " " + play.id);
+        assert.ok(task.objectives.length < lesson.objectives.length || lesson.objectives.length === 1, lesson.id);
+      });
+    } else if (play.type === "drill") {
+      play.items.forEach(function (item) {
+        assert.ok(item.objectives && item.objectives.length === 1, lesson.id + " " + item.id);
+      });
+    } else {
+      assert.ok(play.objectives && play.objectives.length, lesson.id + " " + play.id);
+      if (lesson.objectives.length > 1 && (lesson.before.length + 1) > 1 && play.type !== "write" && play.type !== "letter") {
+        assert.ok(play.objectives.length < lesson.objectives.length, lesson.id + " " + play.id + " tagged every objective");
+      }
+    }
+  });
+});
+
 course.objectives.forEach(function (objective) {
   var lesson = course.byId[objective.lesson];
   assert.ok(lesson, objective.id);
@@ -132,7 +164,12 @@ course.allPlays().forEach(function (row) {
   } else if (play.type === "write") {
     check({ text: sampleWrite(play.spec), previous: "not the draft" });
   } else if (play.type === "alliteration") {
-    check({ text: "Rain rattled the rusty roof." });
+    var heard = score.assess(play, { text: "Fun photos fill the phone.", sound: "/f/", readAloud: true });
+    assert.ok(heard.ok, label + " " + (heard.why || ""));
+    var unread = score.assess(play, { text: "Fun photos fill the phone.", sound: "/f/", readAloud: false });
+    assert.strictEqual(unread.ok, false, label + " listened");
+    var unnamed = score.assess(play, { text: "Cat city cake sat quietly.", readAloud: true });
+    assert.strictEqual(unnamed.ok, false, label + " sound");
   } else if (play.type === "letter") {
     check(sampleLetter(play));
   } else if (play.type === "card") {

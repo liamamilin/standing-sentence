@@ -177,17 +177,17 @@
       extraReviews: ["there-here"],
       need: {
         already: "You know that she carries takes -s and they carry does not, and that there is not the subject in “There are two frogs.”",
-        stuck: "Agreement breaks in the spots that look plural and are not. “The list of names is long” has a plural word beside the verb, and the subject is list. “He don’t” puts a plural contraction with a singular subject. “Neither the dogs nor the cat are awake” has to decide which subject the verb matches.",
+        stuck: "Agreement breaks in the spots that look plural and are not. “The list of names is long” has a plural word beside the verb, and the subject is list. “He don’t” uses the wrong contraction for he. And don’t is not simply a plural form: I don’t and you don’t are singular subjects with don’t.",
         forces: "The verb has to match the real subject, including inside contractions."
       },
       question: "Which word is the subject the verb must match?",
       phenomenon: "The nearest noun is not always the subject. A contraction hides a verb that still has to agree.",
-      lines: ["The dog runs.", "The dogs run.", "The list of names is long.", "He doesn’t. They don’t."],
+      lines: ["The dog runs.", "The dogs run.", "I don’t. You don’t. He doesn’t.", "The list of names is long."],
       contrasts: [
         { text: "The dog runs. / The dogs run.", note: "The simple subject’s number decides the verb." },
         { text: "The list of names is long.", note: "names is only the object of of. list is the subject, and it is singular." }
       ],
-      counter: "With either/or and neither/nor, this course matches the verb to the subject nearer the verb: “Neither the dogs nor the cat is awake.” Editors still argue when the two subjects differ in number. You are learning the nearer-subject convention, not a law every living speaker obeys. A compound subject with and is plural: “The dog and the cat run,” unless the two words name one thing.",
+      counter: "don’t is not the plural contraction. I is singular and takes don’t: “I don’t want the leash.” You takes don’t even when you means one person: “You don’t need a coat.” He, she, and it take doesn’t. Calling don’t “plural” would make those two true sentences look wrong. With either/or and neither/nor, this course matches the verb to the nearer subject: “Neither the dogs nor the cat is awake.” That nearer-subject habit is a school convention editors still argue about when the subjects differ in number. A compound subject with and is plural: “The dog and the cat run,” unless the two words name one thing.",
       before: [
         {
           id: "ag-choose",
@@ -212,14 +212,16 @@
             card("p", "The dogs run.", "ok", "Plural subject, no -s."),
             card("and", "The dog and the cat run.", "ok", "and makes a plural subject."),
             card("nor", "Neither the dogs nor the cat is awake.", "ok", "The nearer subject, cat, is singular. This is the convention you are practicing."),
-            card("dont", "He doesn’t want the leash.", "ok", "doesn’t is the singular contraction."),
-            card("dont2", "He don’t want the leash.", "bad", "don’t is the plural contraction. He takes doesn’t."),
+            card("dont", "He doesn’t want the leash.", "ok", "He takes doesn’t. She and it do too."),
+            card("idont", "I don’t want the leash.", "ok", "I is singular and still takes don’t. don’t is not a plural marker."),
+            card("udont", "You don’t want the leash.", "ok", "You takes don’t, including when you means one person."),
+            card("dont2", "He don’t want the leash.", "bad", "He takes doesn’t. The problem is the subject he, not that don’t is “the plural form.”"),
             card("there", "There were two cracks.", "ok", "cracks is the subject, not There."),
             card("near", "Either the jars or the lid are cracked.", "bad", "The nearer subject is lid, singular. This course wants is.")
           ]
         }
       ],
-      rule: "The verb agrees with the simple subject, not with a noun inside a prepositional phrase. A compound subject joined by and is usually plural. With either/or or neither/nor, match the verb to the nearer subject in this course’s formal writing. Contractions still agree: he doesn’t, they don’t, she wasn’t, they weren’t.",
+      rule: "The verb agrees with the simple subject, not with a noun inside a prepositional phrase. A compound subject joined by and is usually plural. With either/or or neither/nor, match the verb to the nearer subject in this course’s formal writing. Contractions: I don’t, you don’t, we don’t, they don’t; he doesn’t, she doesn’t, it doesn’t. don’t is not defined as the plural form.",
       terms: [
         { en: "subject-verb agreement", zh: "主谓一致" }
       ],
@@ -236,11 +238,11 @@
       reviewBank: {
         id: "ag-review",
         type: "choose",
-        prompt: "Which contraction matches they?",
+        prompt: "Which sentence uses the contraction that matches its subject?",
         options: [
-          opt("a", "They doesn’t", false, "doesn’t is singular."),
-          opt("b", "They don’t", true, "Plural subject, plural contraction."),
-          opt("c", "They isn’t", false, "isn’t does not match they. aren’t would.")
+          opt("a", "I doesn’t want the leash.", false, "I takes don’t. doesn’t belongs with he, she, and it."),
+          opt("b", "I don’t want the leash.", true, "I is one person and still takes don’t. You don’t works the same way."),
+          opt("c", "You doesn’t want the leash.", false, "You takes don’t, whether you means one person or more than one.")
         ]
       }
     },

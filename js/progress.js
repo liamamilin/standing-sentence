@@ -22,8 +22,20 @@
       writings: {},
       practice: { sittings: 0, last: null },
       diagnostic: { last: null, best: null, runs: 0 },
+      reports: [{}, {}, {}, {}, {}],
+      assessments: {},
+      library: { question: "", sources: [], notes: {}, prelim: "", finalOutline: "", draft1: "", draft2: "", draft3: "" },
+      take5: { runs: 0, last: null },
+      homework: { sittings: 0, last: null },
+      themes: {},
       startedAt: null
     };
+  }
+
+  function fiveReports(value) {
+    var reports = Array.isArray(value) ? value.slice(0, 5) : [];
+    while (reports.length < 5) reports.push({});
+    return reports;
   }
 
   function createStore(storage) {
@@ -41,6 +53,12 @@
         data.writings = data.writings || {};
         data.practice = data.practice || { sittings: 0, last: null };
         data.diagnostic = data.diagnostic || { last: null, best: null, runs: 0 };
+        data.reports = fiveReports(data.reports);
+        data.assessments = data.assessments || {};
+        data.library = data.library || blank().library;
+        data.take5 = data.take5 || { runs: 0, last: null };
+        data.homework = data.homework || { sittings: 0, last: null };
+        data.themes = data.themes || {};
         return data;
       } catch (err) {
         return blank();
@@ -109,6 +127,45 @@
         write(data);
       },
       writing: function (id) { return read().writings[id] || ""; },
+      reports: function () { return fiveReports(read().reports); },
+      saveReport: function (index, patch) {
+        var data = read();
+        var reports = fiveReports(data.reports);
+        reports[index] = Object.assign({}, reports[index], patch, { updated: Date.now() });
+        data.reports = reports;
+        write(data);
+        return reports[index];
+      },
+      saveAssessment: function (id, result) {
+        var data = read();
+        data.assessments[id] = Object.assign({ at: Date.now() }, result);
+        write(data);
+      },
+      assessment: function (id) { return read().assessments[id] || null; },
+      saveLibrary: function (patch) {
+        var data = read();
+        data.library = Object.assign({}, data.library, patch);
+        write(data);
+        return data.library;
+      },
+      library: function () { return read().library; },
+      saveTake5: function (result) {
+        var data = read();
+        data.take5.runs += 1;
+        data.take5.last = result;
+        write(data);
+      },
+      saveHomework: function (result) {
+        var data = read();
+        data.homework.sittings += 1;
+        data.homework.last = result;
+        write(data);
+      },
+      saveTheme: function (id, result) {
+        var data = read();
+        data.themes[id] = result;
+        write(data);
+      },
       finishPractice: function (correct, total) {
         var data = read();
         data.practice.sittings += 1;

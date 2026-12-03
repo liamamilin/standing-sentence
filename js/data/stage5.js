@@ -400,26 +400,44 @@
         { text: "Wild wind worried the window.", note: "The repeated w makes the gusts feel continuous." },
         { text: "The wind blew hard against the window.", note: "Clear, and silent. The reader gets the fact without the sound." }
       ],
-      counter: "Alliteration is a tool, not a virtue. “Perfect purple pencils please picky people” repeats a sound and says nothing a reader needs. Use it when the sound helps the meaning. This course’s check looks for three content words that start with the same letter. That is a spelling test, not a full sound test: phone and farm would not match here even though both start with /f/.",
+      counter: "Alliteration is a beginning sound, not a beginning letter. phone, photo, and fun share /f/ and do not share a letter. cat, city, and cake share the letter c, and city does not share their /k/: city begins with /s/. A checker on this page cannot hear your sentence. It can ask you to read it and to name the sound. Repeating a sound without news is still a weak sentence.",
       before: [
+        {
+          id: "al-sounds",
+          type: "classify",
+          prompt: "Sort by the sound you hear at the beginning, not by the first letter.",
+          bins: [
+            { id: "f", label: "Begins with /f/" },
+            { id: "k", label: "Begins with /k/" },
+            { id: "s", label: "Begins with /s/" }
+          ],
+          cards: [
+            card("phone", "phone", "f", "ph spells /f/. The letter p is not the sound."),
+            card("photo", "photo", "f", "Same /f/ as phone and as fun."),
+            card("fun", "fun", "f", "The letter is f. The sound matches phone, which is not spelled with f."),
+            card("cat", "cat", "k", "c spells /k/ here."),
+            card("cake", "cake", "k", "Same /k/ as cat."),
+            card("city", "city", "s", "The letter is c, as in cat, and the sound is /s/. The same letter does not guarantee the same sound.")
+          ]
+        },
         {
           id: "al-choose",
           type: "choose",
-          prompt: "Which sentence uses alliteration to support the meaning, rather than only to repeat a letter?",
+          prompt: "Which sentence uses a repeated beginning sound and still tells what happened?",
           options: [
-            opt("a", "Wild wind worried the window.", true, "The repeated w carries the nagging sound of the gusts. The sentence still says what the wind did."),
-            opt("b", "Big bad burgers boil brightly.", false, "The letters repeat. The picture does not hold together. Sound replaced meaning."),
-            opt("c", "The wind blew hard against the window.", false, "A clear sentence with no repeated initial sound. Useful, and not alliteration.")
+            opt("a", "Wild wind worried the window.", true, "The /w/ sound repeats, and the wind does something to the window."),
+            opt("b", "Cat, city, cake.", false, "The letter c repeats. city does not begin with the /k/ of cat and cake. There is also no finished news."),
+            opt("c", "The wind blew hard against the window.", false, "Clear news, and the beginning sounds are not repeating.")
           ]
         },
         {
           id: "al-write",
           type: "alliteration",
-          prompt: "Write one finished sentence about rain on a roof. Use at least three content words that start with the same letter, and make sure the sentence still says what the rain did.",
+          prompt: "Write one finished sentence about rain on a roof. Then read it aloud. Name the beginning sound you are repeating. The page cannot hear you; the listening is yours.",
           placeholder: "Rain …"
         }
       ],
-      rule: "Alliteration is the repetition of a beginning sound in nearby words. Writers use it to make a line stick or to echo the thing being described. It does not replace a clear sentence. Repeating a letter without a picture is noise.",
+      rule: "Alliteration repeats a beginning sound in nearby words. phone, photo, and fun alliterate on /f/. cat and city do not alliterate just because both start with c. Use the sound when it helps the meaning. A sentence that only repeats a sound, with no news, still fails the listener.",
       terms: [
         { en: "alliteration", zh: "头韵" }
       ],
@@ -757,7 +775,7 @@
         { text: "Write about gardens.", note: "Too wide. Any fact fits, so no fact has a job." },
         { text: "How does mulch help a school garden keep water?", note: "Narrow enough that each source either helps or does not." }
       ],
-      counter: "These sources were written for this course. They are not a trip to the library, and the page will not pretend you searched a catalog. Copying five words in a row from a source is not a note. A five-paragraph shape — introduction, three body points, closing — is a school form that keeps a short research piece organized. Longer essays in the world do not always have three body paragraphs. You are practicing this form, not learning that every essay must have five paragraphs forever.",
+      counter: "These three cards are practice. They are not your library search. Your own question, sources, bibliography cards, notes, outlines, and three drafts are saved on the library research page. Copying five words in a row from a source is not a note. A five-paragraph shape — introduction, three body points, closing — is a school form that keeps a short research piece organized. Longer essays in the world do not always have three body paragraphs. You are practicing this form, not learning that every essay must have five paragraphs forever.",
       before: [
         {
           id: "rs-question",

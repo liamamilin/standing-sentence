@@ -19,7 +19,7 @@ The scope follows the Language section of the Grade 5 sequence (sentence structu
 - Sort, mark, repair, diagram, and write. Multiple choice is one tool.
 - Hear why a specific action held or failed, then retry. Next stays shut until the current distinction holds.
 - Write sentences, paragraphs, a letter, a postcard, a thank-you note, a book report, a business letter, an email, and a short research piece from sources printed on the page.
-- Keep a record in this browser: place, attempts, misses, writing, practice, and a ten-problem diagnostic. Export or erase it locally. There is no account and no server.
+- Keep a record in this browser: place, attempts, the exact objective missed, writing, practice, five book reports, a library-research desk, 37 weekly quizzes, 14 biweekly tests, and a ten-problem diagnostic. Export or erase it locally. There is no account and no server.
 
 Writing checks look for structure that can be seen (finished sentences, required parts, a real change between drafts). A self-check list is not a score of how good the writing is.
 

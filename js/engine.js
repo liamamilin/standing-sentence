@@ -17,6 +17,11 @@
   function start(doc, store) {
     var course = root.SS.course;
     var score = root.SS.score;
+    var attempts = root.SS.attempts;
+    var desks = root.SS.desks;
+    var built = root.SS.schedule.build(course.lessons, attempts);
+    built.themes = root.SS.schedule.themes;
+    built.mulberry32 = root.SS.schedule.mulberry32;
     var main = doc.getElementById("main");
     var view = doc.body.getAttribute("data-view") || "course";
     var stageAttr = doc.body.getAttribute("data-stage");
@@ -62,6 +67,9 @@
         assign: {},
         orderIds: null,
         task: 0,
+        picked: null,
+        sound: "",
+        readAloud: false,
         solved: false,
         mechanical: false,
         feedback: "",
@@ -80,6 +88,7 @@
     }
 
     function currentPhase() {
+      if (!session || !session.phases) return null;
       return session.phases[session.phaseIndex];
     }
 
@@ -104,6 +113,13 @@
         '<a href="index.html">The problem in front of you</a>' +
         '<a href="practice.html">Practice what slipped</a>' +
         '<a href="quiz.html">Diagnostic</a>' +
+        '<a href="assess.html">Quizzes and tests</a>' +
+        '<a href="homework.html">Homework</a>' +
+        '<a href="take5.html">Take 5</a>' +
+        '<a href="reports.html">Five book reports</a>' +
+        '<a href="library.html">Library research</a>' +
+        '<a href="themes.html">Four themes</a>' +
+        '<a href="glossary.html">Glossary</a>' +
         '<a href="index.html#/record">Learning record</a>' +
         '<a href="index.html#/done">What you have already settled</a>' +
         "</nav>" +
@@ -112,6 +128,7 @@
 
     function draw() {
       if (!session) return "";
+      if (desks.owns(session.mode)) return desks.draw(session, store, course, built);
       if (session.mode === "lesson") return drawLesson();
       if (session.mode === "gate") return drawGate();
       if (session.mode === "practice") return drawPractice();
@@ -222,18 +239,45 @@
       return "<p>" + esc(task.prompt) + '</p><div class="tokens">' + tokens + "</div>";
     }
 
+    function diagramRole(slot) {
+      var id = slot.id;
+      if (/^s/.test(id) || id === "subj") return "subject";
+      if (/^v/.test(id) || id === "verb") return "verb";
+      if (id === "do") return "object";
+      if (id === "io") return "indirect";
+      if (id === "conj") return "join";
+      if (id === "prep" || id === "p") return "prep";
+      if (id === "op" || id === "o") return "prep-object";
+      if (id === "adj") return "adjective";
+      if (id === "adv") return "adverb";
+      if (id === "ij") return "burst";
+      return "verb";
+    }
+
     function drawDiagram(play) {
-      var bank = play.bank.map(function (word) {
-        return '<option value="' + esc(word) + '">' + esc(word) + "</option>";
+      var placed = {};
+      Object.keys(session.play.filled).forEach(function (id) { placed[session.play.filled[id]] = id; });
+      var places = {
+        s1: "left:6%;top:22%", v1: "left:32%;top:22%", conj: "left:46%;top:42%",
+        s2: "left:6%;top:62%", v2: "left:32%;top:62%", s: "left:8%;top:40%",
+        v: "left:36%;top:40%", do: "left:64%;top:40%", io: "left:36%;top:64%",
+        prep: "left:50%;top:58%", p: "left:50%;top:58%", op: "left:68%;top:72%",
+        o: "left:68%;top:72%", adj: "left:8%;top:64%", adv: "left:36%;top:64%", ij: "left:8%;top:6%"
+      };
+      var spots = play.slots.map(function (slot) {
+        var word = session.play.filled[slot.id] || "";
+        var role = diagramRole(slot);
+        var style = places[slot.id] || "left:8%;top:40%";
+        return '<button type="button" class="hot hot-' + role + '" style="' + style + '" data-act="place" data-hot="' + esc(slot.id) + '" data-focus="hot-' + esc(slot.id) + '" aria-label="' + esc(slot.label) + '">' + esc(word || "·") + "</button>";
       }).join("");
-      return '<p class="fine">The slot records a relation you can already explain. It is not a new name for that relation.</p>' +
-        play.slots.map(function (slot) {
-          var current = session.play.filled[slot.id] || "";
-          var options = '<option value="">Choose</option>' + play.bank.map(function (word) {
-            return '<option value="' + esc(word) + '"' + (current === word ? " selected" : "") + ">" + esc(word) + "</option>";
-          }).join("");
-          return '<label class="row"><span>' + esc(slot.label) + '</span><select data-slot="' + esc(slot.id) + '">' + options + "</select></label>";
-        }).join("") + '<p class="fine">Words in the bank: ' + esc(play.bank.join(", ")) + ".</p>";
+      var bank = play.bank.map(function (word) {
+        var used = placed[word] ? "true" : "false";
+        var on = session.play.picked === word ? "true" : "false";
+        return '<button type="button" class="token" data-act="pick" data-word="' + esc(word) + '" data-focus="word-' + esc(word) + '" aria-pressed="' + on + '" data-used="' + used + '">' + esc(word) + "</button>";
+      }).join("");
+      return '<p class="fine">The lines are a picture of relations you can already explain. Pick a word, then pick the place on the drawing where that relation sits. The place is not a new name for the relation.</p>' +
+        '<div class="diagram diagram-' + esc(play.layout || "line") + '" role="group" aria-label="Sentence diagram">' + spots + "</div>" +
+        '<div class="tokens">' + bank + "</div>";
     }
 
     function marks() {
@@ -260,12 +304,28 @@
       return "<p>" + esc(item.prompt) + '</p><label class="stack">Your form<input data-text="1" value="' + esc(session.play.text) + '" autocomplete="off"></label>';
     }
 
+    function earlierDraft(play) {
+      if (!play.spec || !play.spec.differFromWriting || !session.lesson) return "";
+      var prev = store.writing(play.spec.differFromWriting) || store.writing(attempts.draftKey(session.lesson.id, play.spec.differFromWriting, "body"));
+      return '<aside class="source"><h3>Earlier draft</h3><p>' + esc(prev || "No earlier draft is saved yet.") + "</p></aside>";
+    }
+
     function drawText(play) {
-      var tag = play.type === "alliteration" || play.type === "compose" ? "input" : "textarea";
-      if (tag === "input") {
-        return '<label class="stack">Your sentence<input data-text="1" value="' + esc(session.play.text) + '" placeholder="' + esc(play.placeholder || "") + '"></label>';
+      var earlier = earlierDraft(play);
+      var tag = play.type === "compose" ? "input" : "textarea";
+      var field = tag === "input"
+        ? '<label class="stack">Your sentence<input data-text="1" value="' + esc(session.play.text) + '" placeholder="' + esc(play.placeholder || "") + '"></label>'
+        : '<label class="stack">Your draft<textarea data-text="1" rows="8" placeholder="' + esc(play.placeholder || "") + '">' + esc(session.play.text) + "</textarea></label>";
+      var sound = "";
+      if (play.type === "alliteration") {
+        var options = ["", "/f/", "/k/", "/s/", "/w/", "/r/", "/m/"].map(function (value) {
+          var label = value || "The sound I hear";
+          return '<option value="' + esc(value) + '"' + (session.play.sound === value ? " selected" : "") + ">" + esc(label) + "</option>";
+        }).join("");
+        sound = '<label class="stack">Beginning sound I hear<select data-sound="1">' + options + "</select></label>" +
+          '<label class="rubric"><input type="checkbox" data-aloud="1"' + (session.play.readAloud ? " checked" : "") + "><span>I read the sentence aloud and listened for that sound. phone, photo, and fun can share /f/. cat and city share a letter and not a sound.</span></label>";
       }
-      return '<label class="stack">Your draft<textarea data-text="1" rows="8" placeholder="' + esc(play.placeholder || "") + '">' + esc(session.play.text) + "</textarea></label>";
+      return earlier + field + sound;
     }
 
     function letterFields(play) {
@@ -344,7 +404,8 @@
       if (play.type === "diagram") return { filled: p.filled };
       if (play.type === "punctuate") return { caps: p.caps, gaps: p.gaps };
       if (play.type === "drill") return { index: p.task, text: p.text };
-      if (play.type === "compose" || play.type === "edit" || play.type === "alliteration") return { text: p.text };
+      if (play.type === "compose" || play.type === "edit") return { text: p.text };
+      if (play.type === "alliteration") return { text: p.text, sound: p.sound, readAloud: p.readAloud };
       if (play.type === "write") {
         var previous = "";
         if (play.spec && play.spec.differFromWriting) previous = store.writing(play.spec.differFromWriting);
@@ -371,8 +432,18 @@
       return { order: order, assign: session.play.assign };
     }
 
-    function objectivesFor(play, lesson) {
-      return (play.objectives && play.objectives.length) ? play.objectives : (lesson ? lesson.objectives : []);
+    function restoreDraft() {
+      var phase = currentPhase();
+      if (!phase || !phase.play || !session.lesson) return;
+      var play = phase.play;
+      var body = store.writing(attempts.draftKey(session.lesson.id, play.id, "body"));
+      var named = play.saveAs ? store.writing(play.saveAs) : "";
+      if (!session.play.text) session.play.text = body || named || "";
+      ["values", "notes"].forEach(function (field) {
+        var raw = store.writing(attempts.draftKey(session.lesson.id, play.id, field));
+        if (!raw) return;
+        try { session.play[field] = JSON.parse(raw); } catch (err) { /* keep the blank */ }
+      });
     }
 
     function checkCurrent() {
@@ -380,8 +451,14 @@
       if (!phase || !phase.play) return;
       var play = phase.play;
       var result = score.assess(play, payloadFor(play));
-      var objectives = objectivesFor(play, session.lesson);
-      store.recordAttempt({ lessonId: session.lesson.id, playId: play.id, ok: !!result.ok, objectives: objectives });
+      var passedTask = !!result.ok;
+      attempts.recordScoped(store, {
+        lessonId: session.lesson.id,
+        play: play,
+        taskIndex: session.play.task,
+        ok: passedTask,
+        clears: passedTask && phase.kind === "review"
+      });
       session.play.feedback = result.why || "";
       session.play.bad = !result.ok;
       if (!result.ok) {
@@ -414,7 +491,6 @@
         return;
       }
       if (play.saveAs) store.saveWriting(play.saveAs, session.play.text || "");
-      if (phase.kind === "review" && phase.source) store.clearMisses(phase.source.objectives);
       session.play.solved = true;
       render();
     }
@@ -429,6 +505,7 @@
         session.play = blankPlay();
         var next = currentPhase();
         if (next.play) shuffleOptions(next.play);
+        restoreDraft();
         persistPlace();
         render();
         main.scrollIntoView();
@@ -471,7 +548,8 @@
       session = { mode: "lesson", lesson: lesson, phases: phases, phaseIndex: phaseIndex, play: blankPlay() };
       var phase = currentPhase();
       if (phase && phase.play) shuffleOptions(phase.play);
-      if (place && place.lessonId === lesson.id && place.task) session.play.task = place.task;
+      if (place && place.lessonId === lesson.id && place.task && !replay) session.play.task = place.task;
+      restoreDraft();
       persistPlace();
       render();
     }
@@ -503,35 +581,25 @@
 
     function showPractice() {
       var open = store.stats().openMisses;
-      var pool = [];
-      course.lessons.forEach(function (lesson) {
-        if (lesson.objectives.some(function (id) { return open.indexOf(id) !== -1; })) pool.push(lesson);
-      });
-      course.lessons.forEach(function (lesson) {
-        if (pool.length >= 5) return;
-        if (store.isDone(lesson.id) && pool.indexOf(lesson) === -1) pool.push(lesson);
-      });
-      if (!pool.length) {
+      var items = attempts.practiceQueue(course.lessons, open);
+      if (!items.length) {
+        course.lessons.forEach(function (lesson) {
+          if (items.length >= 5 || !store.isDone(lesson.id) || !lesson.reviewBank) return;
+          items.push({ lesson: lesson, play: lesson.reviewBank, objectives: attempts.objectivesOf(lesson.reviewBank, 0) });
+        });
+      }
+      if (!items.length) {
         session = {
           mode: "gate",
           title: "Nothing has slipped yet.",
-          body: "Practice collects distinctions you missed, then distinctions you have already settled. The first problem is still the one to start.",
+          body: "Practice collects the objective you missed, not the rest of that lesson. The first problem is still the one to start.",
           href: "index.html",
           hrefLabel: "Start with the three lines"
         };
         render();
         return;
       }
-      session = {
-        mode: "practice",
-        items: pool.slice(0, 5).map(function (lesson) {
-          return { lesson: lesson, play: lesson.reviewBank };
-        }),
-        index: 0,
-        correct: 0,
-        play: blankPlay(),
-        report: null
-      };
+      session = { mode: "practice", items: items.slice(0, 5), index: 0, correct: 0, play: blankPlay(), report: null };
       shuffleOptions(session.items[0].play);
       render();
     }
@@ -547,7 +615,7 @@
     function advancePractice() {
       if (!session.play.solved) return;
       session.correct += 1;
-      store.clearMisses(session.items[session.index].lesson.objectives);
+      store.clearMisses(attempts.objectivesOf(session.items[session.index].play, 0));
       if (session.index < session.items.length - 1) {
         session.index += 1;
         session.play = blankPlay();
@@ -601,8 +669,8 @@
         var item = session.items[session.index];
         play = item.play;
         lessonId = item.lesson.id;
-        objectives = item.lesson.objectives;
-        clearLesson = item.lesson;
+        objectives = attempts.objectivesOf(play, session.play.task);
+        clearLesson = { objectives: objectives };
       } else {
         var diagItem = course.diagnostic.items[session.index];
         play = diagItem.play;
@@ -613,7 +681,7 @@
       if (session.mode === "diagnostic" && !session.first[session.index]) {
         session.first[session.index] = { ok: !!result.ok };
       }
-      store.recordAttempt({ lessonId: lessonId, playId: play.id, ok: !!result.ok, objectives: objectives });
+      attempts.recordScoped(store, { lessonId: lessonId, play: play, taskIndex: session.play.task, ok: !!result.ok, clears: false });
       session.play.feedback = result.why || "";
       session.play.bad = !result.ok;
       if (session.mode === "diagnostic") {
@@ -685,6 +753,37 @@
       var target = event.target.closest("button");
       if (!target || target.disabled) return;
       var act = target.getAttribute("data-act");
+      if (act && act.indexOf("desk-") === 0) {
+        desks.onAct({
+          session: session, store: store, act: act, target: target, main: main,
+          schedule: built, score: score, attempts: attempts, render: render
+        });
+        return;
+      }
+      if (act === "pick") {
+        session.play.picked = target.getAttribute("data-word");
+        session.play.solved = false;
+        render();
+        return;
+      }
+      if (act === "place") {
+        var hot = target.getAttribute("data-hot");
+        var word = session.play.picked;
+        if (!word) {
+          session.play.feedback = "Pick a word from the bank first, then choose its place on the drawing.";
+          session.play.bad = true;
+          render();
+          return;
+        }
+        Object.keys(session.play.filled).forEach(function (id) {
+          if (session.play.filled[id] === word) delete session.play.filled[id];
+        });
+        session.play.filled[hot] = word;
+        session.play.picked = null;
+        session.play.solved = false;
+        render();
+        return;
+      }
       if (act === "choice") {
         session.play.choice = target.getAttribute("data-choice");
         if (session.mode === "lesson") checkCurrent();
@@ -759,6 +858,16 @@
       if (t.hasAttribute("data-gap")) session.play.gaps[Number(t.getAttribute("data-gap"))] = t.value;
       if (t.hasAttribute("data-position")) session.play.positions[t.getAttribute("data-position")] = t.value;
       if (t.hasAttribute("data-detail")) session.play.assign[t.getAttribute("data-detail")] = t.value;
+      if (t.hasAttribute("data-sound")) session.play.sound = t.value;
+      if (t.hasAttribute("data-aloud")) {
+        session.play.readAloud = t.checked;
+        session.play.solved = false;
+        return;
+      }
+      if (desks.owns(session.mode)) {
+        desks.onChange({ session: session, store: store, target: t, main: main });
+        return;
+      }
       if (t.hasAttribute("data-rubric")) {
         session.play.rubric[t.getAttribute("data-rubric")] = t.checked;
         if (session.play.mechanical && session.mode === "lesson") {
@@ -777,12 +886,33 @@
       var t = event.target;
       if (!session || !session.play || !t) return;
       if (t.hasAttribute("data-rubric")) return;
+      if (desks.owns(session.mode) && t.hasAttribute("data-desk-field")) {
+        desks.onInput({ session: session, store: store, target: t, main: main });
+        return;
+      }
       if (!t.hasAttribute("data-text") && !t.hasAttribute("data-field") && !t.hasAttribute("data-note")) return;
+      if (desks.owns(session.mode)) {
+        desks.onInput({ session: session, store: store, target: t, main: main });
+        return;
+      }
       if (t.hasAttribute("data-text")) session.play.text = t.value;
       if (t.hasAttribute("data-field")) session.play.values[t.getAttribute("data-field")] = t.value;
       if (t.hasAttribute("data-note")) session.play.notes[t.getAttribute("data-note")] = t.value;
+      session.play.rubric = attempts.afterEdit(session.play.rubric);
       session.play.solved = false;
       session.play.mechanical = false;
+      var phaseNow = currentPhase();
+      if (phaseNow && phaseNow.play && session.lesson) {
+        var draftPlay = phaseNow.play;
+        if (t.hasAttribute("data-text")) {
+          store.saveWriting(attempts.draftKey(session.lesson.id, draftPlay.id, "body"), session.play.text);
+          if (draftPlay.saveAs) store.saveWriting(draftPlay.saveAs, session.play.text);
+        }
+        if (t.hasAttribute("data-field")) store.saveWriting(attempts.draftKey(session.lesson.id, draftPlay.id, "values"), JSON.stringify(session.play.values));
+        if (t.hasAttribute("data-note")) store.saveWriting(attempts.draftKey(session.lesson.id, draftPlay.id, "notes"), JSON.stringify(session.play.notes));
+      }
+      var rubricBox = main.querySelector(".rubric-box");
+      if (rubricBox && t.hasAttribute("data-text")) rubricBox.remove();
       var next = main.querySelector('[data-act="next"]');
       if (next && session.mode === "lesson") {
         var phase = currentPhase();
@@ -794,7 +924,24 @@
     main.addEventListener("change", onChange);
     main.addEventListener("input", onInput);
 
+    function openDesk(mode) {
+      var items = [];
+      if (mode === "homework") {
+        items = attempts.practiceQueue(course.lessons, store.stats().openMisses).filter(function (item) {
+          return item.play.type === "choose";
+        }).slice(0, 4);
+      }
+      if (mode === "take5") {
+        var bag = built.pool.filter(function (item) { return item.play.type === "choose"; });
+        var rng = built.mulberry32(70);
+        while (items.length < 5 && bag.length) items.push(bag.splice(Math.floor(rng() * bag.length), 1)[0]);
+      }
+      session = { mode: mode, items: items, index: 0, reportN: null, paper: null, report: null, assignments: {}, play: blankPlay() };
+      render();
+    }
+
     function route() {
+      if (desks.owns(view)) return openDesk(view);
       if (view === "practice") return showPractice();
       if (view === "diagnostic") return showDiagnostic();
       if (view === "stage") return showStage(Number(stageAttr));

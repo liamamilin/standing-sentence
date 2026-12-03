@@ -16,7 +16,14 @@ var pages = [
   ["stage-2.html", "stage", "2"],
   ["stage-3.html", "stage", "3"],
   ["stage-4.html", "stage", "4"],
-  ["stage-5.html", "stage", "5"]
+  ["stage-5.html", "stage", "5"],
+  ["reports.html", "reports", null],
+  ["assess.html", "assess", null],
+  ["library.html", "library", null],
+  ["glossary.html", "glossary", null],
+  ["homework.html", "homework", null],
+  ["take5.html", "take5", null],
+  ["themes.html", "themes", null]
 ];
 
 pages.forEach(function (page) {

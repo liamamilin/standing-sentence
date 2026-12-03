@@ -11,6 +11,7 @@
     return req("./data/" + file);
   }
 
+  var attempts = (root.SS && root.SS.attempts) ? root.SS.attempts : req("./attempts.js");
   var objectives = load("objectives", "objectives.js");
   var lessons = []
     .concat(load("stage1", "stage1.js"))
@@ -22,7 +23,18 @@
   var diagnostic = load("diagnostic", "diagnostic.js");
 
   var byId = {};
+  diagnostic.items.forEach(function (item) {
+    if (!item.play || !item.objectives) return;
+    item.play.objectives = item.objectives.slice();
+    (item.play.tasks || []).forEach(function (task) {
+      if (!task.objectives || !task.objectives.length) task.objectives = item.objectives.slice();
+    });
+    (item.play.items || []).forEach(function (task) {
+      if (!task.objectives || !task.objectives.length) task.objectives = item.objectives.slice();
+    });
+  });
   lessons.forEach(function (lesson, index) {
+    attempts.bindScopes(lesson);
     lesson.index = index;
     byId[lesson.id] = lesson;
     var reviews = [];

@@ -392,22 +392,22 @@
     return { ok: errors.length === 0, errors: errors };
   }
 
-  function gradeAlliteration(text) {
-    var raw = String(text || "").trim();
+  function gradeSoundCheck(payload) {
+    var raw = String((payload && payload.text) || "").trim();
     var errors = [];
-    if (!/^[A-Z"“]/.test(raw)) errors.push("Start with a capital letter.");
-    if (!/[.!?]$/.test(raw)) errors.push("Finish the sentence with an end mark.");
-    var skip = { the: 1, a: 1, an: 1, of: 1, and: 1, to: 1, in: 1, on: 1, for: 1, with: 1, at: 1, from: 1, by: 1 };
-    var counts = {};
-    words(raw.toLowerCase().replace(/[^a-z'\s-]/g, " ")).forEach(function (word) {
-      word = word.replace(/^[^a-z]+|[^a-z]+$/g, "");
-      if (!word || skip[word]) return;
-      var ch = word[0];
-      counts[ch] = (counts[ch] || 0) + 1;
-    });
-    var hit = Object.keys(counts).some(function (ch) { return counts[ch] >= 3; });
-    if (!hit) errors.push("Use at least three content words that start with the same letter. This is a letter test, not a full sound test: phone and farm would not match here even though both start with the sound /f/.");
-    return { ok: errors.length === 0, errors: errors, note: "The repeated letter is a rough stand-in for alliteration. It does not hear sounds the spelling hides." };
+    if (!raw) errors.push("Write the sentence before you check.");
+    else {
+      if (!/^[A-Z"“]/.test(raw)) errors.push("Start with a capital letter.");
+      if (!/[.!?]$/.test(raw)) errors.push("Finish the sentence with an end mark.");
+      if (words(raw).length < 4) errors.push("Name a focus and say what it did. A sound with no news is not the sentence.");
+    }
+    if (!payload || !payload.sound) errors.push("Name the beginning sound you hear. This check cannot hear the sentence for you.");
+    if (!payload || !payload.readAloud) errors.push("Read the sentence aloud, then mark that you listened. Same letters are not the same sound: cat and city both start with c.");
+    return {
+      ok: errors.length === 0,
+      errors: errors,
+      note: "Checked: a finished sentence, a sound you named, and that you listened. Not checked: whether those sounds really match. phone, photo, and fun share /f/ even though the letters differ."
+    };
   }
 
   function thirdPerson(base) {
@@ -508,7 +508,7 @@
     if (play.type === "letter") return withWhy(gradeLetter(payload.values, play.spec || { kind: play.kind }));
     if (play.type === "card") return withWhy(gradeCard(play.fields, payload.values || {}));
     if (play.type === "outline") return withWhy(gradeOutline(play, payload.outline || {}));
-    if (play.type === "alliteration") return withWhy(gradeAlliteration(payload.text));
+    if (play.type === "alliteration") return withWhy(gradeSoundCheck(payload));
     return { ok: false, why: "This play has no checker." };
   }
 
@@ -530,7 +530,7 @@
     gradeLetter: gradeLetter,
     gradeCard: gradeCard,
     gradeOutline: gradeOutline,
-    gradeAlliteration: gradeAlliteration,
+    gradeSoundCheck: gradeSoundCheck,
     fiveGramTooClose: fiveGramTooClose,
     thirdPerson: thirdPerson,
     regularPast: regularPast,

@@ -1,10 +1,10 @@
 # Curriculum coverage
 
-Source of truth: the Language section on printed pages 97–98 of the Grade 5 scope (God's Gift of Language 5). Reading, spelling, vocabulary and poetry, penmanship, and Creative Writing as a separate course are out of scope.
+Source of truth: the Language section on printed pages 97–98. This file separates knowledge objectives from the assessment plan and the teaching supports named on those pages.
 
-This order is a learning sequence for this site. The scope does not give a lesson-by-lesson order, and this file does not invent one.
+The lesson order is a learning sequence for this site. The scope does not number the lessons.
 
-Status: **full** means the node teaches the distinction, gives an operation, a transfer, and a later review. **partial** means the print course’s evaluation count or a physical library cannot be reproduced on a static page; the note says what is actually practiced.
+## 1. Knowledge objectives
 
 | Status | Objective | Lesson |
 | --- | --- | --- |
@@ -165,10 +165,30 @@ Status: **full** means the node teaches the distinction, gives an operation, a t
 | full | Bibliography cards. | `research` |
 | full | Final outline. | `research` |
 | full | First draft, second draft, and final draft. | `research` |
-| partial | The print course lists five book reports as a yearly evaluation count. This course teaches the full book-report process and requires one complete report plus a second character sketch on a new scene. It does not assign five separate books. | `book-report` |
-| partial | The print course lists 37 weekly quizzes and 14 biweekly tests. Those counts are a school calendar, not separate language skills. This course uses a check inside every node, a miss list, cumulative practice, and a diagnostic instead of cloning that calendar. | `capstone` |
-| partial | A library research essay usually begins in a library. The site has no library and no backend. The student practices every required step on original source cards supplied in the lesson. The physical search is not simulated as if it had happened. | `research` |
 
-Official rows: 160. Full: 157. Partial: 3.
+Knowledge rows: 157. Full: 157. Partial: 0.
 
-Lessons: 55, in five stages (thought to sentence; sentence to structure; jobs and complements; marks and diction; messages). The student home page does not list them.
+## 2. Learning tasks
+
+Each knowledge objective is attached to a specific play or, inside mark and drill, to a specific task. A miss records that objective only. A passed review clears that objective only.
+
+Lessons: 55.
+
+## 3. Assessment plan
+
+| Item | Status | Where |
+| --- | --- | --- |
+| Five book reports | full | `reports.html` stores five separate reports, each with title, author, summary, character sketch, process, checklist, and final text. |
+| Library research essay | full | `library.html` is the student's own search: question, at least three sources, bibliography fields, notes, preliminary outline, final outline, three drafts, authors named in the final draft. The lesson's printed cards stay labeled as practice. |
+| 37 weekly quizzes | full | `assess.html` week-1 through week-37. Later weeks include earlier objectives. Results and misses are saved. |
+| 14 biweekly tests | full | `assess.html` test-1 through test-14. Each test reviews earlier stages as well as the current one. |
+
+## 4. Teaching supports named on the scope page
+
+| Item | Status | Where |
+| --- | --- | --- |
+| Four themes (deep waters, transportation, Wonders of the World, state parks) | full | `themes.html`. The themes are settings for the same objectives, not four new grammars. |
+| Glossary | full | `glossary.html` lists terms only after the lesson that earned them is finished. |
+| Dedicated homework | full | `homework.html` gives the missed objectives, not a second copy of the whole lesson. |
+| Take 5 review mini-quizzes | full | `take5.html` is five items drawn across the objective bank. |
+| Continual spiral review | full | Every lesson after the first ends with an earlier distinction, and weekly quizzes plus biweekly tests keep sampling earlier stages. |

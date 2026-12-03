@@ -162,6 +162,41 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 
 .start span, .lines span { font-size: 1.15rem; }
 
+.diagram {
+  position: relative;
+  min-height: 16rem;
+  background:
+    linear-gradient(#1c1915, #1c1915) 6% 46% / 88% 3px no-repeat,
+    white;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  margin: 0.6rem 0 0.8rem;
+}
+
+.diagram-compound {
+  background:
+    linear-gradient(#1c1915, #1c1915) 6% 32% / 40% 3px no-repeat,
+    linear-gradient(#1c1915, #1c1915) 6% 72% / 40% 3px no-repeat,
+    white;
+}
+
+.diagram-prep {
+  background:
+    linear-gradient(#1c1915, #1c1915) 6% 48% / 42% 3px no-repeat,
+    linear-gradient(#1c1915, #1c1915) 48% 70% / 28% 3px no-repeat,
+    white;
+}
+
+.hot {
+  position: absolute;
+  min-width: 4.2rem;
+  background: #fff;
+}
+
+.desk-list { padding-left: 1.2rem; }
+.desk-list li { margin: 0.35rem 0; }
+fieldset.source { border: 1px solid var(--line); border-radius: 0.6rem; margin: 0.6rem 0; }
+
 @media (max-width: 640px) {
   h1 { font-size: 1.45rem; }
   .top, .work, .nav, .fine { width: min(42rem, calc(100% - 1rem)); }
