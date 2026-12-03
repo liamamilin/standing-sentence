@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Standing Sentence · what has to arrive whole</title>
+  <meta name="description" content="A pile of words can mention everything and still deliver no news. What has to be true before a listener can repeat it?">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="mast">
+    <div class="mast-row">
+      <a class="brand" href="index.html">Standing Sentence</a>
+      <p class="brand-sub">「一句怎么站住」</p>
+    </div>
+    <nav class="path" aria-label="Path">
+      <a href="index.html">Seed</a>
+      <a href="stage-1.html" aria-current="page">1 · Arrive</a>
+      <span>2</span>
+      <span>3</span>
+      <span>4</span>
+    </nav>
+  </header>
+  <main id="content" class="sheet">
+    <p class="forced"><span class="kicker">Forced by</span> A pile can mention every piece and still leave the listener with nothing to repeat. The seed needs a test for when a package actually arrives.</p>
+    <h1>A pile of words can mention everything and still deliver nothing.</h1>
+
+    <h2>Already in your hands</h2>
+    <p>When someone tells you news, you can turn and repeat it. When someone names a thing and stops, you can point at the thing and you still have no news. You have been using that difference for years. This page makes the difference explicit, because everything later hangs on it.</p>
+    <p>The object of study is small. It is the smallest package that survives a handoff. The original problem is this: the pieces can all be meaningful, and the listener can still walk away empty. Meaning-inside-a-word and meaning-delivered are not the same relation. Something has to bind the pieces into one claim the listener can stop on.</p>
+
+    <section class="toy" id="handoff" aria-labelledby="handoff-title">
+      <div class="toy-head">
+        <h2 id="handoff-title">Toy · The Handoff</h2>
+        <p class="toy-progress" data-progress></p>
+      </div>
+      <p class="ask" data-ask></p>
+      <div class="line is-empty" data-line aria-label="Line being built"></div>
+      <div class="tray" data-tray></div>
+      <p class="toy-help">Click a word to set it on the line. Click it on the line to take it back. About two minutes.</p>
+      <div class="toy-actions">
+        <button type="button" data-send>Hand it over</button>
+        <button type="button" data-cannot class="ghost" hidden>These words cannot stand</button>
+        <button type="button" data-clear class="ghost">Return all</button>
+        <button type="button" data-next class="ghost" hidden>Next round</button>
+      </div>
+      <p data-finished hidden>Five receipts. Where two packages stood, notice whether the news stayed the same. That crack is the end of this page, not a new lesson inside it.</p>
+      <div class="receipt" data-receipt aria-live="polite"></div>
+    </section>
+
+    <h2>The test you were using</h2>
+    <p>Look at the failures. “The old bridge” gave the listener a thing and no news. Nothing was claimed about the bridge, so there was nothing to repeat. “The lights came back” gave the listener a place to stop: the lights are what the talk is about, and “came back” is a claim that landed.</p>
+    <p>“The bus left before noon” and “Before noon the bus left” cleared with the same news. Standing is a claim arriving intact. It is not a single secret word order.</p>
+    <p>Two questions are enough:</p>
+    <ol>
+      <li>Is there something this is about?</li>
+      <li>Has a claim about it landed, so a listener can stop and repeat it?</li>
+    </ol>
+    <p>If either answer is no, the package does not stand yet. A one-word order such as “Stop,” aimed at the person in the room, can stand for a reason this test has not met. Leave that case. It has not been forced.</p>
+
+    <h2>The name, after the test</h2>
+    <p>When a package passes the two questions, the ordinary name is a sentence (句子). When it only names a thing, or starts a claim and drops it, the ordinary name is a fragment (碎句). The two questions settle a new line. The names let you point at the result.</p>
+
+    <section class="transfer">
+      <h2>An unfamiliar case</h2>
+      <p>Decide with the two questions. Then open the receipt.</p>
+      <ol>
+        <li>After midnight</li>
+        <li>The clock stopped.</li>
+        <li>Running down the hill</li>
+      </ol>
+      <button type="button" data-reveal="t1">Show what arrived</button>
+      <div id="t1" class="reveal" hidden>
+        <ol>
+          <li>A time, and no claim. Fragment (碎句). The listener cannot repeat any news.</li>
+          <li>The clock is what this is about. “Stopped” landed. Sentence (句子).</li>
+          <li>An act is in the air. Nobody has been given as the one doing it, and it is not aimed at the listener as an order. The listener asks who. Fragment.</li>
+        </ol>
+        <p>If the third one felt like a sentence, go back to question 1, not to a new label. Who is running?</p>
+      </div>
+    </section>
+
+    <aside class="limit">
+      <p class="kicker">What this stage still cannot do</p>
+      <p>Both of these pass the two questions. “The dog bit the man.” “The man bit the dog.” The listener walks away with different news. The pieces were the same. Their places were not. Completeness cannot tell those receipts apart.</p>
+      <p>The next step asks how a place inside the package assigns a role. This page stops before that answer.</p>
+      <p class="next"><a href="stage-2.html">Same pieces, the other event</a></p>
+    </aside>
+  </main>
+  <footer class="foot">
+    <p>Standing Sentence. One path. Each step is forced by the limit of the step before it.</p>
+    <p class="return"><a href="index.html">Seed</a> · <a href="stage-1.html">1</a> · <a href="stage-2.html">2</a> · <a href="stage-3.html">3</a> · <a href="stage-4.html">4</a> · <a href="quiz.html">Receipt</a></p>
+  </footer>
+  <script src="js/rules.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/handoff.js"></script>
+</body>
+</html>
