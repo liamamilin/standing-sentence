@@ -7,81 +7,59 @@ function read(name) {
   return fs.readFileSync(path.join(root, name), "utf8");
 }
 
-var index = read("index.html");
-var app = read("js/app.js");
-var css = read("css/play.css");
+var pages = [
+  ["index.html", "course", null],
+  ["stage.html", "course", null],
+  ["practice.html", "practice", null],
+  ["quiz.html", "diagnostic", null],
+  ["stage-1.html", "stage", "1"],
+  ["stage-2.html", "stage", "2"],
+  ["stage-3.html", "stage", "3"],
+  ["stage-4.html", "stage", "4"],
+  ["stage-5.html", "stage", "5"],
+  ["reports.html", "reports", null],
+  ["assess.html", "assess", null],
+  ["library.html", "library", null],
+  ["glossary.html", "glossary", null],
+  ["homework.html", "homework", null],
+  ["take5.html", "take5", null],
+  ["themes.html", "themes", null]
+];
 
-assert.ok(index.indexOf('id="app"') !== -1);
-assert.ok(index.indexOf("js/app.js") !== -1);
-assert.ok(index.indexOf("css/play.css") !== -1);
-assert.ok(index.indexOf("「一句怎么站住」") !== -1);
-assert.ok(index.indexOf("lang=\"en\"") !== -1);
-assert.ok(css.indexOf(".play-card") !== -1);
-assert.ok(css.indexOf(":disabled") !== -1);
-
-assert.ok(app.indexOf("data-action=\"next\"") !== -1);
-assert.ok(app.indexOf("disabled") !== -1);
-assert.ok(app.indexOf("Name for what you just saw") !== -1);
-assert.ok(app.indexOf("Why this had to grow") !== -1);
-assert.ok(app.indexOf("Next seed") !== -1);
-
-[
-  "Sentence (句子)",
-  "fragment (碎句)",
-  "Subject (主语)",
-  "predicate (谓语)",
-  "direct object (直接宾语)",
-  "indirect object (间接宾语)",
-  "complement (补足语)",
-  "predicate adjective (表语形容词)",
-  "predicate noun (表语名词)",
-  "linking verb (连系动词)",
-  "diagram (图解)",
-  "parts of speech (词类)",
-  "noun (名词)",
-  "verb (动词)",
-  "adjective (形容词)",
-  "adverb (副词)",
-  "pronoun (代词)",
-  "preposition (介词)",
-  "prepositional phrase (介词短语)",
-  "agreement (一致)",
-  "determiner (限定词)",
-  "statement (陈述句)",
-  "question (疑问句)",
-  "command (祈使句)",
-  "exclamation (感叹句)",
-  "interjection (感叹词)",
-  "capitalization (大写)",
-  "conjunction (连词)",
-  "compound sentence (并列句)",
-  "run-on (黏连句)",
-  "subordinate clause (从属子句)",
-  "independent clause (独立子句)",
-  "semicolon (分号)",
-  "colon (冒号)",
-  "comma (逗号)",
-  "apostrophe (撇号)",
-  "quotation marks (引号)",
-  "proper adjective (专有形容词)",
-  "correlative conjunction (关联连词)",
-  "synonym (同义词)",
-  "antonym (反义词)",
-  "homonym (同音异义词)",
-  "thesaurus (同义词词典)",
-  "topic sentence (主题句)",
-  "character sketch (人物速写)",
-  "five-paragraph form (五段式)",
-  "bibliography cards (书目卡)",
-  "business letter (商务信)",
-  "email (电子邮件)"
-].forEach(function (needle) {
-  assert.ok(app.toLowerCase().indexOf(needle.toLowerCase()) !== -1, "missing " + needle);
+pages.forEach(function (page) {
+  var html = read(page[0]);
+  assert.ok(html.indexOf('data-view="' + page[1] + '"') !== -1, page[0]);
+  if (page[2]) assert.ok(html.indexOf('data-stage="' + page[2] + '"') !== -1, page[0]);
+  assert.ok(html.indexOf('id="main"') !== -1, page[0]);
+  assert.ok(html.indexOf("js/boot.js") !== -1, page[0]);
+  assert.ok(html.indexOf("css/course.css") !== -1, page[0]);
+  assert.strictEqual(html.indexOf("js/app.js"), -1, page[0]);
+  assert.strictEqual(html.indexOf("location.replace"), -1, page[0]);
+  assert.strictEqual(html.indexOf("http-equiv=\"refresh\""), -1, page[0]);
+  var srcs = html.match(/src="([^"]+)"/g) || [];
+  srcs.forEach(function (src) {
+    var file = src.slice(5, -1);
+    assert.ok(fs.existsSync(path.join(root, file)), page[0] + " missing " + file);
+  });
 });
 
-assert.ok(app.indexOf("Abeka") === -1);
-assert.ok(app.indexOf("God’s Gift") === -1);
+assert.ok(read("index.html").indexOf("The dog") === -1);
+assert.ok(read("js/engine.js").indexOf("score.shuffle") !== -1);
+assert.ok(read("js/engine.js").indexOf("data-choice") !== -1);
+assert.ok(read("js/engine.js").indexOf("localStorage") === -1);
+assert.ok(read("js/boot.js").indexOf("localStorage") !== -1);
+assert.strictEqual(read("js/engine.js").indexOf("app.js"), -1);
+
+var workflow = read(".github/workflows/pages.yml");
+assert.ok(workflow.indexOf("actions/deploy-pages@v4") !== -1);
+assert.ok(workflow.indexOf("actions/upload-pages-artifact@v3") !== -1);
+assert.ok(workflow.indexOf("stage-5.html") !== -1);
+assert.ok(workflow.indexOf("test/course.test.js") !== -1);
+assert.strictEqual(workflow.indexOf("peaceiris"), -1);
 assert.ok(read("README.md").indexOf("https://liamamilin.github.io/standing-sentence/") !== -1);
-assert.ok(read(".github/workflows/pages.yml").indexOf("actions/deploy-pages@v4") !== -1);
+
+["js/app.js", "js/rules.js", "js/path.js", "css/play.css", "css/site.css"].forEach(function (dead) {
+  assert.ok(!fs.existsSync(path.join(root, dead)), dead);
+});
 
 console.log("pages ok");
