@@ -4,65 +4,69 @@
 
 ## 55 课
 
-状态是这一轮重新看过学生能读到的讲解、例子、反例、练习、错因反馈和迁移之后的判断。kept 表示没有发现必须改的缺口。fixed 表示这一轮改了。
+Status is whether the lesson, as the student reads it, has an explanation, a contrast, guided work, a transfer, and a review. Full teaching is not a machine score.
 
-| Lesson ID | 状态 | 证据 | 这一轮 |
-| --- | --- | --- | --- |
-| three-lines | kept | 三行从只有焦点到有消息，迁移换了暴风雨。 | 未改 |
-| finished-thought | kept | because 开头仍要等结果；长短不是标准。 | 未改 |
-| subject-predicate | kept | burned 是动词，burned the toast 才是谓语。 | 未改 |
-| simple-complete | kept | 简单谓语是动词短语，完整谓语含地点。 | 未改 |
-| compound-parts | kept | and 连接两个焦点、两个动词，或两句。 | 未改 |
-| four-kinds | kept | 命令句的 you 可以不写。 | 未改 |
-| broken-sentences | kept | 逗号不能单独连接两句；迁移要学生改一句。 | 未改 |
-| inverted | kept | 主语不假定是第一个词。 | 未改 |
-| there-here | kept | there 不是主语，动词跟后面的名词。 | 未改 |
-| clauses | kept | 有主语和动词仍可能不能独立。 | 未改 |
-| sentence-types | kept | 复合谓语仍是简单句；两种独立分句再加从句不硬塞。 | 未改 |
-| diagram-compound | kept | 两条基线，连词在连接处。 | 未改 |
-| wordiness | kept | 删重复，不删事实；学生改写一句。 | 未改 |
-| run-together | kept | 原因可以做成句首从句，后面要逗号。 | 未改 |
-| word-jobs | kept | 同一拼写职务可变；冠词在本课算形容词。 | 未改 |
-| nouns | kept | leaf/leaves 对 roof/roofs；不规则复数要写出来。 | 未改 |
-| verbs-core | kept | be 连系时仍是状态动词；seem 能连系但不是 be。 | 未改 |
-| direct-object | kept | slept under the table 没有承受动作的对象。 | 未改 |
-| indirect-object | kept | 有 to 或 for 时是介词宾语。 | 未改 |
-| subject-complement | kept | 地点短语不给主语改名，也不描写性质。 | 未改 |
-| appositives | kept | however 不是第二个名字。 | 未改 |
-| prepositions | kept | in/into、on/onto、at/in、to/for 按关系分，口语 in 不判错。 | 未改 |
-| patterns | kept | 五种句型；be 加地点在本课仍是主语–动词。 | 未改 |
-| verb-forms | fixed | 拼写条件在；has 的目标从主要形式改到第三人称拼写。 | 映射 |
-| troublesome-verbs | kept | snuck 是变体，brung 不是规范过去式。 | 未改 |
-| agreement | kept | don't 不是复数形式；either/or 靠近主语是学校约定。 | 未改 |
-| pronouns | fixed | 补了 Mara/her 对 students/their。先行词是代词所指的名词。 | 练习和规则 |
-| adjectives | kept | was barking 是动词短语，不是整句谓语。 | 未改 |
-| adverbs | kept | well 表健康是形容词；badly 的最高级本课用 worst。 | 未改 |
-| conjunctions | kept | 六个并列连词，不含 so。 | 未改 |
-| interjections | kept | 感叹词不在分句里。 | 未改 |
-| diagram-eight | kept | 一个句子里每种职务占自己的关系。 | 未改 |
-| capitals-core | kept | 上帝、圣经的大写写成传统约定。 | 未改 |
-| capitals-titles | kept | 称呼里的头衔大写，职业名词不大写。 | 未改 |
-| end-marks | kept | 缩写里的句点不是句子结束。 | 未改 |
-| commas | kept | 逗号标已有的边界，不是句子长了就加。 | 未改 |
-| apostrophes | kept | it's 是 it is；its 修饰名词且无撇号。 | 未改 |
-| quotes-underlines | kept | 转述不加引号；短篇用引号，书名本课用下划线。 | 未改 |
-| colons-semicolons | kept | 冒号三个窄用途；分号连接没有并列连词的两句。 | 未改 |
-| proofreading | kept | 符号要求的是哪一种改动。 | 未改 |
-| diction | fixed | 引导词含页首页尾。迁移是开放写作，机器只看大写和标点，自查完整思想。 | 提示和自查 |
-| usage-pairs | fixed | among 是把一组人或物当作整体来谈，不是不可数名词。三棵橡树的成对关系仍用 between。 | 规则和练习 |
-| inference | kept | 满碗是事实；“狗病了”越过事实。 | 未改 |
-| paragraph-unity | kept | 学生删掉走题句，再自己写一段。 | 未改 |
-| details-closing | kept | because 和 after 分开；学生写因果和收束句。 | 未改 |
-| paragraph-transitions | kept | however 救不了换题的句子。 | 未改 |
-| outlines | kept | 细节必须放在它展开的那一点下。 | 未改 |
-| persuade | kept | 去掉 I think 不会把看法变成事实。 | 未改 |
-| alliteration | kept | 按音不按字母；页面听不见。 | 未改 |
-| friendly-letter | kept | 五个部分；正文仍要学生写。机器只数标点。 | 未改 |
-| notes-cards | kept | 明信片可以没有完整信头，不能没有具体的事。 | 未改 |
-| book-report | fixed | 三稿例子与短篇一致，并说明定稿多出来的事实为什么仍忠实。 | 例子和题目 |
-| business-email | kept | 事务信问候用冒号；主题行要说出事情。 | 未改 |
-| research | kept | 释义、署名、引语分开；五词检查不证明释义成立。 | 未改 |
-| capstone | kept | 修好格式后仍不能把“狗病了”写成事实。 | 未改 |
+| Lesson ID | Core teaching evidence | Guided practice ID | Transfer ID | Review ID | Status |
+| --- | --- | --- | --- | --- | --- |
+| three-lines | What does each line actually tell another person? | three-sort, three-earliest | three-transfer | three-review | kept |
+| finished-thought | When has the thought actually finished? | finish-choose, finish-compose | finish-transfer | finish-review | kept |
+| subject-predicate | Which words name the focus, and which words carry the news? | sp-mark | sp-transfer | sp-review | kept |
+| simple-complete | What is the one word the focus hangs on, and what is the whole focus? | sc-mark | sc-transfer | sc-review | kept |
+| compound-parts | What is and actually joining? | cp-sort, cp-mark | cp-transfer | cp-review | kept |
+| four-kinds | How is this thought being handed to the other person? | kind-sort, kind-you | kind-transfer | kind-review | kept |
+| broken-sentences | Is this one finished thought, a piece, or two thoughts crashed together? | broken-sort, broken-repair | broken-transfer | broken-review | kept |
+| inverted | When the usual order flips, where is the subject? | inv-mark-q, inv-mark-place | inv-transfer | inv-review | kept |
+| there-here | What is there doing at the start of the sentence? | there-mark, there-agree | there-transfer | there-review | kept |
+| clauses | Which subject-plus-verb group can stand alone? | cl-sort, cl-mark | cl-transfer | cl-review | kept |
+| sentence-types | How many clauses can stand, and is anything leaning on them? | type-sort | type-transfer | type-review | kept |
+| diagram-compound | Where does each clause sit, and where does the join sit? | diag-compound | diag-transfer | diag-review | kept |
+| wordiness | Which words repeat the focus without adding news? | wordy-choose, wordy-edit | wordy-transfer | wordy-review | kept |
+| run-together | How do you show that the first thought is the reason, not a second equal sentence? | rt-sort, rt-compose | rt-transfer | rt-review | kept |
+| word-jobs | What job is this word doing in this sentence? | job-cook, job-over, job-eight | job-transfer | job-review | kept |
+| nouns | What kind of thing is this noun naming, and how does it become more than one? | noun-sort, noun-plural | noun-transfer | noun-review | kept |
+| verbs-core | What job is this verb doing in this sentence, and does that job sit inside state of being or only beside it? | verb-sort, verb-tense, verb-overlap | verb-transfer | verb-review | kept |
+| direct-object | Does the action land on something, or does the next noun only add a place or a description? | do-sort, do-mark | do-transfer | do-review | kept |
+| indirect-object | Who receives the direct object, and is a preposition hiding that job? | io-mark, io-choose | io-transfer | io-review | kept |
+| subject-complement | Does the word after the linking verb rename the subject or describe it? | sc-sort, sc-front, sc-place | sc-transfer | sc-review | kept |
+| appositives | Which noun is a second name sitting beside the first name? | app-mark, app-choose | app-transfer | app-review | kept |
+| prepositions | What does the phrase modify, and is the word even a preposition? | prep-sort, prep-diagram, prep-pairs | prep-transfer | prep-review | kept |
+| patterns | Which words complete the verb’s relation, and which words only narrow something? | pat-sort, pat-diagram, pat-place | pat-transfer | pat-review | kept |
+| verb-forms | Which form of the verb does this spot in the sentence actually want? | vf-parts | vf-transfer | vf-review | kept |
+| troublesome-verbs | Which form can do this job in formal school writing, and which verb actually shows what happened? | tv-sort, tv-edit | tv-transfer | tv-review | kept |
+| agreement | Which word is the subject the verb must match? | ag-choose, ag-sort | ag-transfer | ag-review | kept |
+| pronouns | Which shape of the pronoun matches the job, and which noun is it standing for? | pr-case, pr-same, pr-poss, pr-rest, pr-reflex, pr-demo, pr-num | pr-transfer | pr-review | fixed |
+| adjectives | Is this word telling about a noun, or is it doing a different job that only looks similar? | adj-sort, adj-degree | adj-transfer | adj-review | kept |
+| adverbs | What word is this modifier attached to? | adv-sort, adv-choose, adv-neg, adv-compare | adv-transfer | adv-review | kept |
+| conjunctions | What kind of join is this word making? | cj-sort | cj-transfer | cj-review | kept |
+| interjections | Is this word inside the clause, or is it a burst standing next to the clause? | ij-choose, ij-diagram | ij-transfer | ij-review | kept |
+| diagram-eight | Can you park every job on its own relation in one sentence? | d8 | d8-transfer | d8-review | kept |
+| capitals-core | What is the capital telling the reader? | cap-sort, cap-edit | cap-transfer | cap-review | kept |
+| capitals-titles | Is this capital marking a title, a proper adjective, or just a job word? | ct-sort, ct-punct | ct-transfer | ct-review | kept |
+| end-marks | What should the reader hear at this boundary? | end-sort, end-edit | end-transfer | end-review | kept |
+| commas | Which boundary is this comma marking? | cm-sort, cm-edit | cm-transfer | cm-review | kept |
+| apostrophes | Is this apostrophe standing for missing letters, or for ownership? | ap-sort, ap-edit | ap-transfer | ap-review | kept |
+| quotes-underlines | Is this someone speaking, a short work, or a long work standing on its own? | qu-sort, qu-edit | qu-transfer | qu-review | kept |
+| colons-semicolons | Is this a colon’s announcement, or a semicolon’s boundary between equals? | cs-sort, cs-edit | cs-transfer | cs-review | kept |
+| proofreading | What change is this mark asking for? | pf-sort, pf-edit | pf-transfer | pf-review | kept |
+| diction | Which word makes the listener see the thing you mean? | dic-guide, dic-entry, dic-thes, dic-ant, dic-swap | dic-transfer | dic-review | kept |
+| usage-pairs | What distinction is this pair actually marking, and where does speech go its own way? | use-sort, use-three, use-friends | use-transfer | use-review | kept |
+| inference | What did the sentence say, and what did you add? | inf-sort, inf-class | inf-transfer | inf-review | kept |
+| paragraph-unity | What is this paragraph about, and which sentence refuses to help? | pu-sort, pu-revise, pu-write | pu-transfer | pu-review | kept |
+| details-closing | What detail develops the point, and what sentence should close it? | dc-sort, dc-write | dc-transfer | dc-review | kept |
+| paragraph-transitions | What relation does the next sentence actually have? | tr-choose, tr-write | tr-transfer | tr-review | kept |
+| outlines | Which details belong under which point, and is the outline in words or in sentences? | out-topical | out-sentence | out-review | kept |
+| persuade | Which sentence is an opinion, and which sentence could be checked? | per-sort, per-write | per-transfer | per-review | kept |
+| alliteration | What does the repeated sound do that the plain sentence does not? | al-sounds, al-choose, al-write | al-transfer | al-review | fixed |
+| friendly-letter | Can the other person tell who wrote, when, and what the news is? | fl-letter | fl-transfer | fl-review | kept |
+| notes-cards | What can a short note leave out, and what must it still say? | pc, ty | nc-transfer | nc-review | kept |
+| book-report | What did the person do, and what happened — and is this page the book report itself? | br-which, br-model, br-final, br-summary-choice, br-sketch, br-report | br-transfer | br-review | kept |
+| business-email | What does this reader need before the body, and what mark does the greeting take? | biz, em | be-transfer | be-review | kept |
+| research | How do you carry someone else’s fact into your own paragraph without hiding where it came from? | rs-question, rs-prelim, rs-own, rs-swap, rs-blocks, rs-cite, rs-notes, rs-card, rs-final-outline, rs-d1, rs-d2, rs-final | rs-transfer | rs-review | kept |
+| capstone | What can the other person know when you stop writing? | cap-edit, cap-write | cap-transfer | cap-review | kept |
+
+Fixed this round: pronouns (pr-num keeps her for Mara because the story already uses she/her. Singular they is allowed elsewhere. their is not defined as only plural.) alliteration (al-write no longer rejects a verb that is off a list. The note says the machine did not verify subject, predicate, or the sound.)
+
+No objective was moved from Full to Partial. The 157 rows stay Full as teaching conditions. Automatic checks still do not verify a complete subject and predicate, a faithful paraphrase, characterization, pronunciation, or whether a book was read.
 
 # 终审（第三轮）
 
@@ -72,7 +76,7 @@
 
 周测和隔周测验收录已经能评分的题型（选择、分类、标词、动词形式、改写、标点、图解）。写作、书信、大纲和研究过程留在作业里，不塞进选择题。
 
-头韵不会把 “The old green tree.” 当成完整句。系统说明它没有听见读音，也没有独立核对声音是否相符。
+头韵检查只看学生填的主语、谓语和声音是否出现在句子里，以及是否标明读过。它不判断这些词是不是真的主语和谓语，也听不见读音。“The old green tree.” 只要填了 tree 和 green 就能通过记号。学生仍要自己看出 green 不是谓语。
 
 # 终审（第二轮）
 

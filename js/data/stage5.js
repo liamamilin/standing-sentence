@@ -411,7 +411,7 @@
         { text: "Wild wind worried the window.", note: "The repeated w makes the gusts feel continuous." },
         { text: "The wind blew hard against the window.", note: "Clear, and silent. The reader gets the fact without the sound." }
       ],
-      counter: "Alliteration is a beginning sound, not a beginning letter. phone, photo, and fun share /f/ and do not share a letter. cat, city, and cake share the letter c, and city does not share their /k/: city begins with /s/. A checker on this page cannot hear your sentence. It can ask you to read it and to name the sound. Repeating a sound without news is still a weak sentence.",
+      counter: "Alliteration is a beginning sound, not a beginning letter. phone, photo, and fun share /f/ and do not share a letter. cat, city, and cake share the letter c, and city does not share their /k/: city begins with /s/. A checker on this page cannot hear your sentence. It asks you to name the subject, the predicate, and the sound, and to mark that you read aloud. It does not check that those words really are the subject and the predicate, and it does not check the sound. “The old green tree.” can pass the marks if you name tree and green. You still have to see that green is not a predicate. Repeating a sound without news is still a weak sentence.",
       before: [
         {
           id: "al-sounds",
@@ -444,7 +444,7 @@
         {
           id: "al-write",
           type: "alliteration",
-          prompt: "Write one finished sentence about rain on a roof. Then read it aloud. Name the beginning sound you are repeating. The page cannot hear you; the listening is yours.",
+          prompt: "Write about rain on a roof. Name the subject and the predicate yourself, name the beginning sound you are repeating, and mark that you read it aloud. The page cannot hear you. It only checks that the words you named appear, and that you marked the sound and the reading. It does not verify the subject, the predicate, or the pronunciation. “The old green tree.” can pass those marks. You still decide whether it is a complete thought.",
           placeholder: "Rain …"
         }
       ],

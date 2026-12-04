@@ -46,6 +46,32 @@ var tree = score.gradeWrite("The old green tree.", { minSentences: 1 });
 assert.strictEqual(tree.ok, true, tree.errors.join(" | "));
 assert.ok(tree.note.indexOf("complete sentence") !== -1);
 
+function letterBody(kind, body) {
+  return score.gradeLetter({
+    heading: "May 3, 2026",
+    greeting: kind === "business" ? "Dear Ms. Cole:" : "Dear Priya,",
+    inside: "12 Oak Street, Tucson, AZ",
+    to: kind === "postcard" ? "Ada" : "ada@cedarlibrary.example",
+    subject: "River Notes on the shelf",
+    body: body,
+    closing: kind === "business" ? "Sincerely," : "Your friend,",
+    signature: "Mara"
+  }, kind === "thankyou" ? { kind: kind, gift: "sketchbook", useAny: ["drew"] } : { kind: kind });
+}
+["friendly", "business", "email", "thankyou"].forEach(function (kind) {
+  var body = kind === "thankyou" ? "Thank you for the sketchbook. I drew the oak." : "The dog slept. The cat waited.";
+  var passed = letterBody(kind, body);
+  assert.strictEqual(passed.ok, true, kind + " " + passed.errors.join(" | "));
+  var open = letterBody(kind, "The dog slept. the cat waited");
+  assert.strictEqual(open.ok, false, kind);
+  assert.ok(open.errors.join(" ").indexOf("no . ? or !") !== -1, kind + " " + open.errors.join(" | "));
+});
+var card = letterBody("postcard", "The cedars were tall.");
+assert.strictEqual(card.ok, true, card.errors.join(" | "));
+var cardOpen = letterBody("postcard", "The cedars were tall");
+assert.strictEqual(cardOpen.ok, false);
+assert.ok(cardOpen.errors.join(" ").indexOf("no . ? or !") !== -1);
+
 var close = score.fiveGramTooClose(
   "A layer of mulch shades the soil today.",
   "A layer of mulch shades the soil. Shaded soil loses water."

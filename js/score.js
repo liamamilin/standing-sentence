@@ -104,6 +104,14 @@
     return String(text || "").trim().split(/(?<=[.!?])\s+/).map(function (s) { return s.trim(); }).filter(Boolean);
   }
 
+  function finishedGroups(text) {
+    return splitSentences(text).filter(function (part) { return /[.!?]$/.test(part); });
+  }
+
+  function missingEndMark(text) {
+    return splitSentences(text).filter(function (part) { return !/[.!?]$/.test(part); });
+  }
+
   function paragraphCount(text) {
     return String(text || "").trim().split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean).length;
   }
@@ -118,26 +126,6 @@
       .replace(/[’‘]/g, "'")
       .replace(/[“”]/g, "\"")
       .replace(/\s+/g, " ");
-  }
-
-  var ACTION_VERBS = {
-    said: 1, asked: 1, brought: 1, walked: 1, held: 1, opened: 1, returned: 1, waited: 1,
-    whispered: 1, left: 1, found: 1, wrote: 1, carried: 1, turned: 1, looked: 1, put: 1,
-    took: 1, gave: 1, ran: 1, sat: 1, stood: 1, closed: 1, handed: 1, counted: 1, washed: 1,
-    called: 1, watched: 1, pulled: 1, pushed: 1, lifted: 1, dropped: 1, smiled: 1, nodded: 1,
-    answered: 1, hurried: 1, stayed: 1, pointed: 1, picked: 1, placed: 1, read: 1, told: 1,
-    saw: 1, heard: 1, made: 1, kept: 1, let: 1, led: 1, met: 1, paid: 1, sent: 1, set: 1,
-    shut: 1, spoke: 1, taught: 1, thought: 1, understood: 1, went: 1, came: 1, ate: 1,
-    drank: 1, slept: 1, woke: 1, drew: 1, drew: 1, tried: 1, used: 1, helped: 1, finished: 1,
-    started: 1, stopped: 1, moved: 1, crossed: 1, waved: 1, knocked: 1, signed: 1, packed: 1,
-    measured: 1, planted: 1, watered: 1, covered: 1, checked: 1, copied: 1, listed: 1,
-    barked: 1, crawled: 1, trotted: 1, hissed: 1, rolled: 1, rattled: 1, splashed: 1,
-    froze: 1, melted: 1, rose: 1, fell: 1, grew: 1, shone: 1, blew: 1, crept: 1, slipped: 1
-  };
-
-  function hasActionVerb(text) {
-    var list = String(text || "").toLowerCase().replace(/[^a-z'\s-]/g, " ").split(/\s+/);
-    return list.some(function (word) { return ACTION_VERBS[word]; });
   }
 
   function sentenceShapeProblems(sentence) {
@@ -264,7 +252,10 @@
     var raw = String(text || "").trim();
     var errors = [];
     if (!raw) return { ok: false, errors: ["Write before you check."], note: "Structural checks only. Not a quality score." };
-    var sentences = splitSentences(raw);
+    var sentences = finishedGroups(raw);
+    if (missingEndMark(raw).length) {
+      errors.push("One group has no . ? or ! at the end, so it is not counted. This check did not judge subject and predicate.");
+    }
     var minS = spec.minSentences || 1;
     if (sentences.length < minS) {
       errors.push("This piece needs at least " + minS + " group" + (minS > 1 ? "s" : "") + " ending in . ? or !. That count is punctuation. “The old green tree.” would count, and it is still not a complete sentence.");
@@ -317,36 +308,43 @@
     var errors = [];
     function need(cond, msg) { if (!cond) errors.push(msg); }
     var body = String(v.body || "").trim();
+    var finished = finishedGroups(body);
+    if (missingEndMark(body).length) {
+      errors.push("One group has no . ? or ! at the end, so it is not counted. This check did not judge subject and predicate.");
+    }
+    function enough(n, label) {
+      need(finished.length >= n, label + " needs at least " + n + " group" + (n > 1 ? "s" : "") + " ending in . ? or !. This counts those marks only. It does not judge subject and predicate.");
+    }
     if (spec.kind === "friendly") {
       need(/[A-Z][a-z]+ \d{1,2}, \d{4}/.test(v.heading || ""), "The heading needs a date written like May 3, 2026.");
       need(/,\s*$/.test(String(v.greeting || "").trim()), "The greeting of a friendly letter ends with a comma.");
-      need(splitSentences(body).length >= 2, "The body needs at least two groups ending in . ? or !. This counts punctuation. It does not judge subject and predicate.");
+      enough(2, "The body");
       need(/,\s*$/.test(String(v.closing || "").trim()), "The closing ends with a comma.");
       need(String(v.signature || "").trim().length > 1, "Sign a name.");
     } else if (spec.kind === "business") {
       need(/[A-Z][a-z]+ \d{1,2}, \d{4}/.test(v.heading || ""), "The heading needs a date written like May 3, 2026.");
       need(/,\s*[A-Z]{2}\b/.test(v.inside || "") || /,\s*[A-Z][a-z]+/.test(v.inside || ""), "The inside address needs a city and a state, separated by a comma.");
       need(/:\s*$/.test(String(v.greeting || "").trim()), "A business greeting ends with a colon.");
-      need(splitSentences(body).length >= 2, "The body needs at least two groups ending in . ? or !. This counts punctuation. It does not judge subject and predicate.");
+      enough(2, "The body");
       need(/,\s*$/.test(String(v.closing || "").trim()), "The closing ends with a comma.");
       need(String(v.signature || "").trim().length > 1, "Sign a name.");
     } else if (spec.kind === "email") {
       need(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v.to || "").trim()), "The To line needs an email address with an @ and a dot.");
       need(String(v.subject || "").trim().length > 2 && !/^(hi|hello|hey)$/i.test(String(v.subject || "").trim()), "The subject line should name the matter, not only say hello.");
       need(String(v.greeting || "").trim().length > 1, "Include a greeting.");
-      need(splitSentences(body).length >= 2, "The body needs at least two groups ending in . ? or !. This counts punctuation. It does not judge subject and predicate.");
+      enough(2, "The body");
       need(String(v.closing || "").trim().length > 1, "Include a closing.");
       need(String(v.signature || "").trim().length > 1, "Type your name at the end.");
     } else if (spec.kind === "postcard") {
       need(String(v.to || "").trim().length > 1, "Name the person who will receive the card.");
-      need(splitSentences(body).length >= 1, "The message needs a group ending in . ? or !. This counts punctuation. It does not judge subject and predicate.");
+      enough(1, "The message");
       if (spec.includeAny) {
         var low = body.toLowerCase();
         need(spec.includeAny.some(function (word) { return low.indexOf(word.toLowerCase()) !== -1; }), "Mention the place or event so the card is not a blank greeting.");
       }
     } else if (spec.kind === "thankyou") {
       need(/,\s*$/.test(String(v.greeting || "").trim()), "The greeting ends with a comma.");
-      need(splitSentences(body).length >= 2, "A thank-you note needs at least two groups ending in . ? or !. This counts punctuation. It does not judge whether you named the gift or a real use.");
+      enough(2, "A thank-you note");
       var lowT = body.toLowerCase();
       if (spec.gift) need(lowT.indexOf(spec.gift.toLowerCase()) !== -1, "Name the gift (“" + spec.gift + "”). A general “thanks for the present” does not tell the giver you remember it.");
       if (spec.useAny) {
@@ -397,9 +395,8 @@
     var low = raw.toLowerCase();
     if (!raw) errors.push("Write the sentence before you check.");
     else {
-      if (!/^[A-Z"“]/.test(raw)) errors.push("Start with a capital letter.");
-      if (!/[.!?]$/.test(raw)) errors.push("Finish the sentence with an end mark.");
-      if (!hasVerbLike(low)) errors.push("A capital, a period, and several words are not a sentence. “The old green tree.” names a thing and stops. Say what that focus does, or this check cannot treat it as finished.");
+      if (!/^[A-Z"“]/.test(raw)) errors.push("Start with a capital letter. A capital does not prove a complete sentence.");
+      if (!/[.!?]$/.test(raw)) errors.push("Finish with an end mark. An end mark does not prove a complete sentence.");
     }
     var subject = String((payload && payload.subject) || "").trim();
     var predicate = String((payload && payload.predicate) || "").trim();
@@ -414,15 +411,8 @@
     return {
       ok: errors.length === 0,
       errors: errors,
-      note: "You named a subject, a predicate, and a beginning sound, and you marked that you read the sentence aloud. This check did not hear you, and it did not verify that the sounds match. phone, photo, and fun can share /f/ with different letters. cat and city share c and not a sound."
+      note: "You named a subject, a predicate, and a beginning sound, and you marked that you read the sentence aloud. This check saw that those words appear in what you wrote. It did not verify that they really are the subject and the predicate, and it did not hear whether the sound is right. “The old green tree.” can pass if you name tree and green. You still decide that green is not a predicate. phone, photo, and fun can share /f/ with different letters. cat and city share c and not a sound."
     };
-  }
-
-  function hasVerbLike(low) {
-    var verbs = { is: 1, are: 1, was: 1, were: 1, be: 1, been: 1, being: 1, has: 1, have: 1, had: 1, do: 1, does: 1, did: 1, fill: 1, fills: 1, filled: 1, rattled: 1, stood: 1, fell: 1, blew: 1, struck: 1, worried: 1, worried: 1 };
-    return words(low.replace(/[^a-z'\s-]/g, " ")).some(function (word) {
-      return verbs[word] || /ed$/.test(word) || /ing$/.test(word);
-    });
   }
 
   function thirdPerson(base) {
@@ -568,8 +558,8 @@
     thirdPerson: thirdPerson,
     regularPast: regularPast,
     splitSentences: splitSentences,
+    finishedGroups: finishedGroups,
     paragraphCount: paragraphCount,
-    hasActionVerb: hasActionVerb,
     playObjectives: playObjectives,
     diagnosticReport: diagnosticReport,
     normalizeAnswer: normalizeAnswer,
