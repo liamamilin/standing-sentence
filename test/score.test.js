@@ -83,12 +83,66 @@ var thinFinal = desks.checkLibrary(Object.assign({}, baseLib, { draft3: "Final n
 assert.strictEqual(thinFinal.ok, false);
 assert.ok(thinFinal.errors.join(" ").indexOf("five paragraphs") !== -1);
 assert.ok(thinFinal.errors.join(" ").indexOf("does not judge") !== -1);
-var held = desks.checkLibrary(Object.assign({}, baseLib, { draft3: "One names Lane.\n\nTwo.\n\nThree.\n\nFour.\n\nFive." }));
+var laneOnce = desks.checkLibrary(Object.assign({}, baseLib, { draft3: "One names Lane.\n\nTwo.\n\nThree.\n\nFour.\n\nFive." }));
+assert.strictEqual(laneOnce.ok, false);
+assert.strictEqual(laneOnce.errors.filter(function (line) { return line.indexOf("full name") !== -1; }).length, 3);
+var laneEach = "Ann Lane wrote this.\n\nBo Lane measured it.\n\nCy Lane checked the stems.\n\nThe garden kept water.\n\nThat is the close.";
+var held = desks.checkLibrary(Object.assign({}, baseLib, { draft3: laneEach }));
 assert.strictEqual(held.ok, true, held.errors.join(" | "));
-assert.ok(held.note.indexOf("second draft different from the first") !== -1);
-assert.ok(held.note.indexOf("final copy different from the second") !== -1);
+assert.ok(held.note.indexOf("second draft different in wording from the first") !== -1);
+assert.ok(held.note.indexOf("final copy different in wording from the second") !== -1);
 assert.ok(held.note.indexOf("five blank-line paragraphs") !== -1);
 assert.ok(held.note.indexOf("faithful paraphrase") !== -1);
 assert.strictEqual(held.note.indexOf("three different drafts"), -1);
+var laneCase = desks.checkLibrary(Object.assign({}, baseLib, {
+  draft3: "ANN LANE wrote this.\n\nbo lane measured it.\n\nCy LaNe checked the stems.\n\nThe garden kept water.\n\nThat is the close."
+}));
+assert.strictEqual(laneCase.ok, true, laneCase.errors.join(" | "));
+var distinct = desks.checkLibrary(Object.assign({}, baseLib, {
+  sources: [
+    { author: "Amina Cole", title: "T", year: "1" },
+    { author: "Luis Ortega", title: "U", year: "2" },
+    { author: "Priya Shah", title: "V", year: "3" }
+  ],
+  draft3: "Cole reported the shade.\n\nOrtega said water was already there.\n\nShah watched the next rain.\n\nThe garden kept water.\n\nThat is the close."
+}));
+assert.strictEqual(distinct.ok, true, distinct.errors.join(" | "));
+var buried = desks.checkLibrary(Object.assign({}, baseLib, {
+  sources: [
+    { author: "Amina Cole", title: "T", year: "1" },
+    { author: "Luis Ortega", title: "U", year: "2" },
+    { author: "Priya Shah", title: "V", year: "3" }
+  ],
+  draft3: "Colette reported the shade.\n\nOrtega said water was already there.\n\nShah watched the next rain.\n\nThe garden kept water.\n\nThat is the close."
+}));
+assert.strictEqual(buried.ok, false);
+assert.ok(buried.errors.join(" ").indexOf("Cole") !== -1);
+var spaced = desks.checkLibrary(Object.assign({}, baseLib, {
+  draft1: "The dog slept.",
+  draft2: "  The   dog\tslept.  ",
+  draft3: laneEach
+}));
+assert.ok(spaced.errors.join(" ").indexOf("identical to the first") !== -1);
+var crlf = desks.checkLibrary(Object.assign({}, baseLib, {
+  draft1: "The dog slept.\nThe cat waited.",
+  draft2: "The dog slept.\r\nThe cat waited.",
+  draft3: laneEach
+}));
+assert.ok(crlf.errors.join(" ").indexOf("identical to the first") !== -1);
+var reworded = desks.checkLibrary(Object.assign({}, baseLib, {
+  draft1: "The dog slept.",
+  draft2: "The cat slept.",
+  draft3: laneEach
+}));
+assert.strictEqual(reworded.errors.join(" ").indexOf("identical to the first"), -1);
+assert.strictEqual(reworded.ok, true, reworded.errors.join(" | "));
+
+var map = require("../js/data/item-objectives.js").map;
+assert.deepStrictEqual(map["pr-rest"], ["pron.compound"]);
+assert.deepStrictEqual(map["pr-reflex"], ["pron.compound"]);
+var coverage = require("fs").readFileSync(require("path").join(__dirname, "../docs/objective-coverage.md"), "utf8");
+var compoundRow = coverage.split("\n").filter(function (line) { return line.indexOf("`pron.compound`") !== -1; })[0];
+assert.ok(compoundRow.indexOf("pronouns/pr-rest") !== -1, compoundRow);
+assert.ok(compoundRow.indexOf("pronouns/pr-reflex") !== -1, compoundRow);
 
 console.log("score ok");

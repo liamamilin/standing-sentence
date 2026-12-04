@@ -78,7 +78,7 @@
       field("Second draft", "draft2", lib.draft2, true) +
       '<aside class="source"><h3>First draft, kept while you revise</h3><p>' + esc(lib.draft1 || "Nothing saved in the first draft yet.") + "</p></aside>" +
       field("Final draft", "draft3", lib.draft3, true) +
-      '<p class="fine">A paraphrase keeps the source’s information and says it in your own words. Attribution says which source that information came from. A quotation keeps the source’s exact words and puts them in quotation marks. Five identical words in a row is only a mechanical check. It is not what a paraphrase is. Passing it does not prove the paraphrase is right. Failing it is not a full plagiarism judgment. The check below can see a question, three sources with author, title, and year, a non-empty note for each, two outlines with a main point and a detail, a second draft different from the first, a final copy different from the second, five blank-line paragraphs in the final copy, and each author’s last name somewhere in that copy. It cannot see whether a paragraph’s point holds, whether the argument holds, whether a note is a faithful paraphrase, whether a source is trustworthy, or whether that author supports the nearby claim.</p>' +
+      '<p class="fine">A paraphrase keeps the source’s information and says it in your own words. Attribution says which source that information came from. A quotation keeps the source’s exact words and puts them in quotation marks. Five identical words in a row is only a mechanical check. It is not what a paraphrase is. Passing it does not prove the paraphrase is right. Failing it is not a full plagiarism judgment. The check below can see a question, three sources with author, title, and year, a non-empty note for each, two outlines with a main point and a detail, a second draft different in wording from the first, a final copy different in wording from the second, five blank-line paragraphs in the final copy, and each author’s name as a whole word. A last name is enough when no other source shares it. When several authors share a last name, each full name has to appear. Spaces and line breaks alone are not a revision. It cannot see whether a paragraph’s point holds, whether the argument holds, whether a note is a faithful paraphrase, whether a source is trustworthy, or whether that author supports the nearby claim.</p>' +
       '<button type="button" class="primary" data-act="desk-library-check">Check the structure I can see</button>' +
       '<div class="feedback quiet" data-desk-note></div></article>';
   }
@@ -379,22 +379,59 @@
     if (!draft1.trim() || !draft2.trim() || !finalCopy.trim()) {
       errors.push("The first draft, second draft, and final copy are saved separately. One of them is empty.");
     }
-    if (draft1.trim() && draft2.trim() && draft1 === draft2) errors.push("The second draft is still identical to the first. Change something from the first draft.");
-    if (draft2.trim() && finalCopy.trim() && draft2 === finalCopy) errors.push("The final copy is still identical to the second draft. Change something from the second draft.");
+    if (draft1.trim() && draft2.trim() && comparableDraft(draft1) === comparableDraft(draft2)) {
+      errors.push("The second draft is still identical to the first. Change something from the first draft. Spaces and line breaks alone are not a change.");
+    }
+    if (draft2.trim() && finalCopy.trim() && comparableDraft(draft2) === comparableDraft(finalCopy)) {
+      errors.push("The final copy is still identical to the second draft. Change something from the second draft. Spaces and line breaks alone are not a change.");
+    }
     var blocks = finalCopy.trim().split(/\n\s*\n/).map(function (part) { return part.trim(); }).filter(Boolean);
     if (finalCopy.trim() && blocks.length < 5) {
       errors.push("The final copy needs five paragraphs, with a blank line between them. This counts blank-line blocks. It does not judge whether each block has its own point.");
     }
+    var credited = [];
     (sources || []).forEach(function (source) {
       if (!source || !source.author) return;
-      var last = source.author.split(" ").slice(-1)[0];
-      if (last && finalCopy.indexOf(last) === -1) errors.push("The final copy does not contain the name " + last + ". Seeing a name is not a judgment that this author supports a claim.");
+      var parts = String(source.author).trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return;
+      credited.push({ full: parts.join(" "), last: parts[parts.length - 1] });
+    });
+    var lastCounts = {};
+    credited.forEach(function (person) {
+      var key = person.last.toLowerCase();
+      lastCounts[key] = (lastCounts[key] || 0) + 1;
+    });
+    credited.forEach(function (person) {
+      var shared = lastCounts[person.last.toLowerCase()] > 1;
+      var needle = shared ? person.full : person.last;
+      if (!hasWholeName(finalCopy, needle)) {
+        errors.push(shared
+          ? "The final copy does not contain the full name " + person.full + ". A shared last name alone does not credit each author. Seeing a name is not a judgment that this author supports a claim."
+          : "The final copy does not contain the name " + person.last + ". Seeing a name is not a judgment that this author supports a claim.");
+      }
     });
     return {
       ok: errors.length === 0 && ready >= 3,
       errors: errors,
-      note: "Checked only this: a question; three sources each with an author, a title, and a year; a non-empty note for each source; two outlines that each have a main point and a detail; a second draft different from the first; a final copy different from the second draft; five blank-line paragraphs in the final copy; and each author’s last name somewhere in the final copy. Not checked: whether a paragraph’s point holds, whether the argument holds, whether a note is a faithful paraphrase, whether a source is trustworthy, or whether the author supports the nearby claim. This is not a score of the writing."
+      note: "Checked only this: a question; three sources each with an author, a title, and a year; a non-empty note for each source; two outlines that each have a main point and a detail; a second draft different in wording from the first; a final copy different in wording from the second draft; five blank-line paragraphs in the final copy; and each author’s name as a whole word (the last name when it is unique, the full name when several authors share a last name). Spaces and line breaks alone are not a revision. Not checked: whether a paragraph’s point holds, whether the argument holds, whether a note is a faithful paraphrase, whether a source is trustworthy, or whether the author supports the nearby claim. This is not a score of the writing."
     };
+  }
+
+  function comparableDraft(text) {
+    return String(text || "")
+      .replace(/\r\n/g, "\n")
+      .replace(/\r/g, "\n")
+      .replace(/[\u000B\u000C\u0085\u2028\u2029]/g, "\n")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function hasWholeName(text, name) {
+    var parts = String(name || "").trim().split(/\s+/).filter(Boolean).map(function (part) {
+      return part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    });
+    if (!parts.length) return false;
+    return new RegExp("\\b" + parts.join("\\s+") + "\\b", "i").test(String(text || ""));
   }
 
   return { owns: owns, draw: draw, onAct: onAct, onInput: onInput, onChange: onChange, checkLibrary: checkLibrary };

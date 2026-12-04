@@ -57,7 +57,7 @@ Each row is one objective. The assessed task is the scoring unit that declares t
 | `comp.diagram` | `patterns` | patterns/pat-diagram (diagram) | week-19 | test-10 | A miss on the task records only these objectives. The review item that declares them clears only those. |
 | `comp.vs-modifier` | `patterns` | patterns/pat-review (choose) | week-20 | test-10 | A miss on the task records only these objectives. The review item that declares them clears only those. |
 | `pron.case` | `pronouns` | pronouns/pr-case (classify)<br>pronouns/pr-transfer (choose) | week-22 | test-12 | A miss on the task records only these objectives. The review item that declares them clears only those. |
-| `pron.compound` | `pronouns` | pronouns/pr-rest (choose) | week-22 | test-12 | A miss on the task records only these objectives. The review item that declares them clears only those. |
+| `pron.compound` | `pronouns` | pronouns/pr-rest (choose)<br>pronouns/pr-reflex (choose) | week-22 | test-12 | A miss on the task records only these objectives. The review item that declares them clears only those. |
 | `pron.interrogative` | `pronouns` | pronouns/pr-demo (classify) | week-22 | test-12 | A miss on the task records only these objectives. The review item that declares them clears only those. |
 | `pron.demonstrative` | `pronouns` | pronouns/pr-demo (classify) | week-22 | test-12 | A miss on the task records only these objectives. The review item that declares them clears only those. |
 | `pron.agreement` | `pronouns` | pronouns/pr-review (choose) | week-23 | test-7 | A miss on the task records only these objectives. The review item that declares them clears only those. |
