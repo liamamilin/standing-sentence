@@ -131,7 +131,7 @@ The lesson order is a learning sequence for this site. The scope does not number
 | full | Proofreader's marks. | `proofreading` |
 | full | Specific word choice. | `diction` |
 | full | Synonyms, antonyms, and homonyms. | `diction` |
-| full | Use a dictionary entry. | `diction` |
+| full | Use a dictionary entry, including guide words that count as the first and last words on the page. | `diction` |
 | full | Use a thesaurus: near-synonyms are not interchangeable. | `diction` |
 | full | Between and among, with the pairwise exception noted. | `usage-pairs` |
 | full | Can and may, with the spoken-register note. | `usage-pairs` |
@@ -178,7 +178,7 @@ Lessons: 55.
 
 | Item | Status | Where |
 | --- | --- | --- |
-| Five book reports | full | `reports.html` stores five separate reports, each with title, author, summary, character sketch, process, checklist, and final text. |
+| Five book reports | full | `reports.html` stores five separate reports. Each keeps a title, author, summary, character sketch, process note, checklist, first draft, revised draft, and final report. The earlier draft stays visible. Editing the final report clears the checklist. The page does not score the prose or verify that the book was read. |
 | Library research essay | full | `library.html` is the student's own search: question, at least three sources, bibliography fields, notes, preliminary outline, final outline, three drafts, authors named in the final draft. The lesson's printed cards stay labeled as practice. |
 | 37 weekly quizzes | full | `assess.html` week-1 through week-37. Later weeks include earlier objectives. Results and misses are saved. |
 | 14 biweekly tests | full | `assess.html` test-1 through test-14. Each test reviews earlier stages as well as the current one. |

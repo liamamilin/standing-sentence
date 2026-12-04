@@ -267,6 +267,7 @@
     "nc-transfer": ["write.thankyou"],
     "nc-review": ["write.postcard"],
     "br-which": ["write.book-report", "meta.book-count"],
+    "br-model": ["write.book-report", "write.summary"],
     "br-summary-choice": ["write.summary"],
     "br-sketch": ["write.character"],
     "br-report": ["write.book-report", "write.book-checklist", "write.summary"],
@@ -297,7 +298,7 @@
   };
 
   var evidence = {
-    "meta.book-count": "Five separate reports on reports.html, each meant to be a book the student read. The short story in the lesson does not fill them.",
+    "meta.book-count": "Five separate reports on reports.html. Each keeps a first draft, a revised draft, and a final report. The short story in the lesson does not fill them.",
     "meta.library-building": "The library desk stores the student's own sources. The printed cards in the lesson are practice.",
     "meta.quiz-count": "assess.html keeps 37 weekly quizzes and 14 biweekly tests, each saved on its own."
   };

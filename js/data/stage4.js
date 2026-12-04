@@ -8,6 +8,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   function opt(id, text, ok, why) { return { id: id, text: text, ok: ok, why: why }; }
   function card(id, text, bin, why) { return { id: id, text: text, bin: bin, why: why }; }
+  function rub(id, label, help) { return { id: id, label: label, help: help }; }
   function tok(text, cap) { return { text: text, cap: !!cap }; }
 
   return [
@@ -629,22 +630,24 @@
         { text: "a big rock / a large rock", note: "Here large can stand in for big. Both name size." },
         { text: "a big voice / a large voice", note: "large does not name a sound. loud does. The thesaurus pair is not a free swap." }
       ],
-      counter: "Synonyms are not interchangeable. slumber is a near-synonym of sleep and sounds literary or heavy. nap is a short daytime sleep. A thesaurus that lists all three is offering candidates, not matches. Homonyms share a sound or a spelling and not a meaning. Guide words are the first and last entries on a page. If your word does not fall between them in alphabetical order, you are on the wrong page, and reading the first sense you remember will not fix that.",
+      counter: "Synonyms are not interchangeable. slumber is a near-synonym of sleep and sounds literary or heavy. nap is a short daytime sleep. A thesaurus that lists all three is offering candidates, not matches. Homonyms share a sound or a spelling and not a meaning. Guide words are the first and last entries on the page, so those two words are on the page. A word that comes before the first guide word, or after the last, is on a different page. Reading a sense you remember will not fix the wrong page.",
       before: [
         {
           id: "dic-guide",
           type: "classify",
-          prompt: "The guide words at the top of the page are seal and seed. A word belongs on this page only if it comes after seal and before seed. Sort each word.",
+          prompt: "The guide words at the top of the page are seal and seed. Those two words are the first and last entries on the page, so they belong on it. A word also belongs here if it comes after seal and before seed. Sort each word.",
           bins: [
             { id: "on", label: "On this page" },
             { id: "early", label: "Before this page" },
             { id: "late", label: "After this page" }
           ],
           cards: [
-            card("seam", "seam", "on", "seal, seam, seed. seam sits between the guide words."),
-            card("seat", "seat", "on", "seat comes after seal and before seed."),
-            card("bark", "bark", "early", "b comes before s. You have not reached bark’s page."),
-            card("sell", "sell", "late", "sell comes after seed. Turn forward.")
+            card("seal", "seal", "on", "seal is the first guide word. It is the first entry on this page, not a word from the page before."),
+            card("seed", "seed", "on", "seed is the last guide word. It is the last entry on this page. The next page starts after it."),
+            card("seam", "seam", "on", "seal, seam, seed. seam sits between the guide words, so it is on this page."),
+            card("seat", "seat", "on", "seat comes after seal and before seed, so it is on this page."),
+            card("bark", "bark", "early", "b comes before s. bark is before the first guide word, so it is not on this page."),
+            card("sell", "sell", "late", "sell comes after seed. It is past the last guide word. Turn forward.")
           ]
         },
         {
@@ -693,7 +696,7 @@
           ]
         }
       ],
-      rule: "Choose the specific word the listener can picture. Synonyms are near in meaning and still differ in use. Antonyms oppose each other in a given context. Homonyms share a sound or a spelling and not a meaning. Guide words tell you whether the word is on this dictionary page: it must come after the first guide word and before the second. Then read the numbered senses and the part of speech. The sentence chooses the sense, not the first meaning in the entry. A thesaurus offers near-synonyms. Test each one in the sentence. A word that works for a rock may fail for a voice.",
+      rule: "Choose the specific word the listener can picture. Synonyms are near in meaning and still differ in use. Antonyms oppose each other in a given context. Homonyms share a sound or a spelling and not a meaning. The two guide words are the first and last entries on the dictionary page, so both of them are on that page. A word between them is on the page too. A word before the first, or after the last, is not. Then read the numbered senses and the part of speech. The sentence chooses the sense, not the first meaning in the entry. A thesaurus offers near-synonyms. Test each one in the sentence. A word that works for a rock may fail for a voice.",
       terms: [
         { en: "guide words", zh: "引导词" },
         { en: "synonym", zh: "同义词" },
@@ -703,20 +706,16 @@
       ],
       transfer: {
         id: "dic-transfer",
-        type: "edit",
-        prompt: "The listener should see one small gray bird and a quick move from the fence to the oak. Replace the vague sentence. Do not keep animal or went. You choose the bird and the motion.",
-        start: "An animal went to the tree.",
-        answers: [
-          "A sparrow darted from the fence to the oak.",
-          "A wren darted from the fence to the oak.",
-          "A finch darted from the fence to the oak.",
-          "A sparrow flashed from the fence to the oak.",
-          "A wren flashed from the fence to the oak.",
-          "A small gray bird darted from the fence to the oak.",
-          "The small gray bird darted from the fence to the oak."
-        ],
-        why: "The kind of bird and the motion are visible. The prompt did not name those words. You chose them to fit the picture.",
-        miss: "Name a small bird and a quick motion from the fence to the oak. animal and went still hide the picture."
+        type: "write",
+        prompt: "Write one finished sentence of your own. A listener who was not there should be able to tell what kind of bird moved, and that the move was quick, from a fence to an oak. Do not copy a sentence from earlier in this lesson. The check only looks for a finished sentence: a capital and an end mark. It does not judge whether your noun or your verb is accurate. You do that with the boxes.",
+        placeholder: "A …",
+        saveAs: "diction-bird",
+        spec: { minSentences: 1 },
+        rubric: [
+          rub("noun", "I named a specific kind of bird.", "Sparrow, wren, or finch is specific. “An animal” or “a bird” alone is not. The machine did not check this."),
+          rub("verb", "The verb shows a quick movement.", "Darted, flashed, or swooped shows the speed. went does not. The machine did not check this."),
+          rub("place", "The sentence gets the bird from the fence to the oak.", "Both places are in the sentence. The machine did not check this.")
+        ]
       },
       reviewBank: {
         id: "dic-review",

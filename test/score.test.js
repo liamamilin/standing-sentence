@@ -145,4 +145,17 @@ var compoundRow = coverage.split("\n").filter(function (line) { return line.inde
 assert.ok(compoundRow.indexOf("pronouns/pr-rest") !== -1, compoundRow);
 assert.ok(compoundRow.indexOf("pronouns/pr-reflex") !== -1, compoundRow);
 
+var diction = require("../js/data/stage4.js").filter(function (lesson) { return lesson.id === "diction"; })[0];
+var guide = diction.before.filter(function (play) { return play.id === "dic-guide"; })[0];
+function guideBin(id) { return guide.cards.filter(function (card) { return card.id === id; })[0].bin; }
+assert.strictEqual(guideBin("seal"), "on");
+assert.strictEqual(guideBin("seed"), "on");
+assert.strictEqual(guideBin("seam"), "on");
+assert.strictEqual(guideBin("seat"), "on");
+assert.strictEqual(guideBin("bark"), "early");
+assert.strictEqual(guideBin("sell"), "late");
+assert.strictEqual(diction.transfer.type, "write");
+assert.strictEqual(diction.transfer.answers, undefined);
+assert.strictEqual(diction.transfer.spec.minSentences, 1);
+
 console.log("score ok");

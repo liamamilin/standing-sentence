@@ -621,7 +621,9 @@
       lines: ["She got off two stops early.", "She did not read the pages.", "She left before he finished thanking her."],
       contrasts: [
         { text: "Mara is kind.", note: "A label. The reader got your judgment, not a person." },
-        { text: "Mara left before Luis finished thanking her.", note: "An action. The reader can decide what it shows." }
+        { text: "Mara left before Luis finished thanking her.", note: "An action. The reader can decide what it shows." },
+        { text: "The Blue Notebook is great. Mara is kind.", note: "A first draft. great and kind are a feeling and a label. A reader still cannot say what happened." },
+        { text: "Mara found Luis Ortega’s notebook on the bus, took it to the bakery, and left before he finished thanking her.", note: "The revision of that draft. The label is gone. The actions from the story are in. A reader can see the change. Spelling was not the problem." }
       ],
       counter: "A character sketch may include a careful judgment after the actions, not instead of them. “Kind” beside three actions is different from “kind” alone. This course will not fail you for using a judging word if the actions are there. A summary leaves out turns that do not change the story and keeps the ones that do. Do not invent a scene that is not in the story. Accuracy is part of the writing. Two paragraphs about “The Blue Notebook” are practice on a short story. They are not a book report. A book report names a book you read and the person who wrote it, tells what happens in that book, and shows a character by what that person does. The five saved reports are that work. This page cannot tell whether you read the book. Writing the practice story five times would not make five reports.",
       before: [
@@ -633,6 +635,16 @@
             opt("a", "It replaces the five book reports, because a short story is a kind of book.", false, "A short story printed here is the practice text. A book report is about a book you read, with that book’s title and author. Five copies of this story are not five reports."),
             opt("b", "It practices the two jobs a book report uses: what happened, and what a person did. The five reports, each on a book you read, are saved separately.", true, "Summary and character come first, on a text you can check. The five reports use those jobs on books this page does not contain."),
             opt("c", "It is a book report because it can be two paragraphs long.", false, "Length does not turn a practice story into a report on a book.")
+          ]
+        },
+        {
+          id: "br-model",
+          type: "choose",
+          prompt: "The first draft is “The Blue Notebook is great. Mara is kind.” Which next draft is a revision?",
+          options: [
+            opt("a", "The Blue Notebook is really great. Mara is very kind.", false, "really and very only make the same opinion louder. A reader still cannot say what happened."),
+            opt("b", "Mara found Luis Ortega’s notebook on the bus and left before he finished thanking her.", true, "The opinion and the label became events from the story. That is a change a reader can see."),
+            opt("c", "The Blue Notebook is grate. Mara is kinde.", false, "Those are spelling changes. The report still does not say what happened.")
           ]
         },
         {
@@ -673,7 +685,7 @@
           ]
         }
       ],
-      rule: "This page practices two jobs a book report needs: a summary of what happened, and a character shown by actions. The text here is a short story, not a whole book, so the writing you do here is not one of the five book reports. A book report names a book you read and its author, tells what happens in that book without copying it, and shows a character by actions. You draft it, change something a reader could notice, and check the list yourself. The page where those five reports are saved cannot tell whether you read the book, and it does not score the prose. Liking the story is optional. Accuracy to the text you are writing about is not.",
+      rule: "This page practices two jobs a book report needs: a summary of what happened, and a character shown by actions. The text here is a short story, not a whole book, so the writing you do here is not one of the five book reports. A book report names a book you read and its author, tells what happens in that book without copying it, and shows a character by actions. On the book-report page each of the five reports keeps three separate pieces: a first draft, a revised draft, and a final report. The earlier piece stays on the page while you write the next one, so you can see what changed. A revision replaces a label or a bare opinion with events, as “Mara is kind” becomes the return of the notebook. Adding really, or fixing a spelling, is not that change. Changing the final report clears the checklist, because the list was about the pages you just replaced. The page cannot tell whether you read the book, and it does not score the prose. Liking the story is optional. Accuracy to the text you are writing about is not.",
       terms: [
         { en: "summary", zh: "梗概" },
         { en: "character sketch", zh: "人物速写" },

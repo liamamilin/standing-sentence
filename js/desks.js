@@ -29,7 +29,7 @@
         var name = report.title ? report.title : "Not started";
         return '<li><button type="button" data-act="desk-report" data-n="' + index + '">Report ' + (index + 1) + ": " + esc(name) + "</button></li>";
       }).join("");
-      return '<article class="work"><h1>Five book reports</h1><p>Each report is a book you read: that book’s title, its author, what happened in the book, and a character shown by actions. The short story in the lesson practices those two jobs. It does not fill any of these five. This page cannot tell whether you read the book, and the checklist is yours to mark. It is not a score of the writing.</p><ol class="desk-list">' + list + "</ol></article>";
+      return '<article class="work"><h1>Five book reports</h1><p>Each report is a book you read. It keeps a first draft, a revised draft, and a final report in separate boxes. The short story in the lesson shows what a revision changes. It does not fill any of these five. This page cannot tell whether you read the book, and the checklist is yours to mark. It is not a score of the writing.</p><ol class="desk-list">' + list + "</ol></article>";
     }
     var report = reports[session.reportN] || {};
     var checks = [
@@ -44,14 +44,19 @@
       return '<label class="rubric"><input type="checkbox" data-desk-check="' + item[0] + '"' + on + "><span>" + esc(item[1]) + "</span></label>";
     }).join("");
     return '<article class="work"><p><button type="button" data-act="desk-reports-home">All five reports</button></p><h1>Book report ' + (session.reportN + 1) + "</h1>" +
-      '<p class="fine">Typing saves in this browser immediately. A failed check does not erase the draft. Checklist marks are yours to set again after you change the final pages.</p>' +
+      '<p class="fine">Typing saves in this browser immediately. The three drafts stay separate. Changing the final report clears the checklist, because that list was about the pages you just replaced. Nothing here scores the writing.</p>' +
+      '<p class="fine">A first draft that says only “It was great” and “She is kind” still needs a revision: replace the feeling and the label with what happened and what the person did. Fixing a spelling is not that change.</p>' +
       field("Title", "title", report.title) +
       field("Author", "author", report.author) +
-      field("What I did first, then what I changed", "process", report.process, true) +
+      field("What I changed from the first draft to the revised draft, and from that draft to the final report", "process", report.process, true) +
       field("Summary", "summary", report.summary, true) +
       field("Character sketch", "sketch", report.sketch, true) +
+      field("First draft", "draft1", report.draft1, true) +
+      '<aside class="source"><h3>First draft, kept while you revise</h3><p>' + esc(report.draft1 || "Nothing in the first draft yet.") + "</p></aside>" +
+      field("Revised draft", "draft2", report.draft2, true) +
+      '<aside class="source"><h3>Revised draft, kept while you write the final report</h3><p>' + esc(report.draft2 || "Nothing in the revised draft yet.") + "</p></aside>" +
       field("Final report", "finalText", report.finalText, true) +
-      '<div class="rubric-box"><p>Checklist for this report only.</p>' + boxes + "</div></article>";
+      '<div class="rubric-box"><p>Checklist for this report only. These boxes are yours. They are not a score.</p>' + boxes + "</div></article>";
   }
 
   function libraryDraw(store) {

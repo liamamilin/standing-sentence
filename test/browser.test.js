@@ -202,6 +202,8 @@ async function launch(chromium) {
   await reports.goto(base + "/reports.html");
   await reports.getByRole("button", { name: /Report 1/ }).click();
   await reports.locator('[data-desk-field="title"]').fill("River Notes");
+  await reports.locator('[data-desk-field="draft1"]').fill("It was great. She is kind.");
+  await reports.locator('[data-desk-field="draft2"]').fill("She returned the notebook and left before the thanks.");
   await reports.locator('[data-desk-field="finalText"]').fill("Mara returned the notebook.");
   await reports.locator('[data-desk-check="final"]').check();
   await reports.locator('[data-desk-field="finalText"]').fill("Mara returned the notebook before dinner.");
@@ -214,7 +216,10 @@ async function launch(chromium) {
   assert.strictEqual(await reports.locator('[data-desk-field="title"]').inputValue(), "River Notes");
   await reports.reload();
   await reports.getByRole("button", { name: /Report 1/ }).click();
+  assert.strictEqual(await reports.locator('[data-desk-field="draft1"]').inputValue(), "It was great. She is kind.");
+  assert.strictEqual(await reports.locator('[data-desk-field="draft2"]').inputValue(), "She returned the notebook and left before the thanks.");
   assert.strictEqual(await reports.locator('[data-desk-field="finalText"]').inputValue(), "Mara returned the notebook before dinner.");
+  assert.notStrictEqual(await reports.locator('[data-desk-field="draft1"]').inputValue(), await reports.locator('[data-desk-field="finalText"]').inputValue());
 
   var library = await open();
   await library.goto(base + "/library.html");
