@@ -619,18 +619,34 @@
       objectives: ["word.specific", "word.syn-ant-hom", "word.dictionary", "word.thesaurus"],
       need: {
         already: "You can choose an effective verb such as trotted instead of went, and you can proofread the marks on a line.",
-        stuck: "A correct sentence can still hand the listener the wrong picture. “The animal went away” might be a fox or a beetle. Big and large can both fit a rock and not both fit a voice. Bark can be a sound or a covering. A thesaurus list is not permission to swap words.",
-        forces: "You need specific words, the relations among synonyms and antonyms and homonyms, and the habit of checking a dictionary entry and a thesaurus against the sentence."
+        stuck: "A correct sentence can still hand the listener the wrong picture. “The animal went away” might be a fox or a beetle. A thesaurus can list large next to big, and large still fails for a voice. Bark can be a covering or a cry. Opening a dictionary does not help if the word you need is not on that page.",
+        forces: "You need to find the page, read the numbered senses, and test a near-synonym in the sentence you actually have."
       },
       question: "Which word makes the listener see the thing you mean?",
-      phenomenon: "The animal went away. The fox trotted into the pines. bark / bark. big voice / loud voice.",
-      lines: ["The fox trotted into the pines.", "bark (sound) / bark (covering)", "nap, slumber, sleep"],
+      phenomenon: "A dictionary page is headed seal — seed. bark is not on it. On the right page, bark has more than one sense. large sits next to big in a thesaurus and still will not do for a voice.",
+      lines: ["Guide words: seal — seed", "bark 1. noun. a tree’s outer covering  2. verb. to cry as a dog", "a big rock / a big voice"],
       contrasts: [
-        { text: "The animal went away.", note: "The listener cannot picture the animal or the motion." },
-        { text: "The fox trotted into the pines.", note: "The kind of animal, the motion, and the place are all visible." }
+        { text: "a big rock / a large rock", note: "Here large can stand in for big. Both name size." },
+        { text: "a big voice / a large voice", note: "large does not name a sound. loud does. The thesaurus pair is not a free swap." }
       ],
-      counter: "Synonyms are not interchangeable. slumber is a near-synonym of sleep and sounds literary or heavy. nap is a short daytime sleep. A thesaurus that lists all three is offering candidates, not matches. Homonyms share a sound or a spelling and not a meaning. Do not “correct” bark the covering into bark the sound.",
+      counter: "Synonyms are not interchangeable. slumber is a near-synonym of sleep and sounds literary or heavy. nap is a short daytime sleep. A thesaurus that lists all three is offering candidates, not matches. Homonyms share a sound or a spelling and not a meaning. Guide words are the first and last entries on a page. If your word does not fall between them in alphabetical order, you are on the wrong page, and reading the first sense you remember will not fix that.",
       before: [
+        {
+          id: "dic-guide",
+          type: "classify",
+          prompt: "The guide words at the top of the page are seal and seed. A word belongs on this page only if it comes after seal and before seed. Sort each word.",
+          bins: [
+            { id: "on", label: "On this page" },
+            { id: "early", label: "Before this page" },
+            { id: "late", label: "After this page" }
+          ],
+          cards: [
+            card("seam", "seam", "on", "seal, seam, seed. seam sits between the guide words."),
+            card("seat", "seat", "on", "seat comes after seal and before seed."),
+            card("bark", "bark", "early", "b comes before s. You have not reached bark’s page."),
+            card("sell", "sell", "late", "sell comes after seed. Turn forward.")
+          ]
+        },
         {
           id: "dic-entry",
           type: "choose",
@@ -665,10 +681,21 @@
             card("a", "scarce / plentiful", "ant", "Opposites when you are talking about how much there is."),
             card("h", "bark (covering) / bark (cry)", "hom", "Same spelling, different meanings. Context chooses.")
           ]
+        },
+        {
+          id: "dic-swap",
+          type: "choose",
+          prompt: "A thesaurus lists large next to big. The sentence is “She has a big voice.” Which revision keeps the meaning?",
+          options: [
+            opt("a", "She has a large voice.", false, "large fits the size of a thing, as in a large rock. It does not name the sound of a voice. The list offered it. This sentence refuses it."),
+            opt("b", "She has a loud voice.", true, "loud names the sound. It is a fit for this sentence, not a free replacement for every big."),
+            opt("c", "She has a voice.", false, "You removed big and also removed the news about the sound.")
+          ]
         }
       ],
-      rule: "Choose the specific word the listener can picture. Synonyms are near in meaning and still differ in use. Antonyms oppose each other in a given context. Homonyms share a sound or a spelling and not a meaning. A dictionary entry separates those meanings. A thesaurus offers near-synonyms; the sentence decides which one fits.",
+      rule: "Choose the specific word the listener can picture. Synonyms are near in meaning and still differ in use. Antonyms oppose each other in a given context. Homonyms share a sound or a spelling and not a meaning. Guide words tell you whether the word is on this dictionary page: it must come after the first guide word and before the second. Then read the numbered senses and the part of speech. The sentence chooses the sense, not the first meaning in the entry. A thesaurus offers near-synonyms. Test each one in the sentence. A word that works for a rock may fail for a voice.",
       terms: [
+        { en: "guide words", zh: "引导词" },
         { en: "synonym", zh: "同义词" },
         { en: "antonym", zh: "反义词" },
         { en: "homonym", zh: "同音异义词" },
@@ -677,11 +704,19 @@
       transfer: {
         id: "dic-transfer",
         type: "edit",
-        prompt: "Make the sentence specific. A small gray bird, not “an animal,” moved quickly from the fence to the oak. Use sparrow and darted.",
+        prompt: "The listener should see one small gray bird and a quick move from the fence to the oak. Replace the vague sentence. Do not keep animal or went. You choose the bird and the motion.",
         start: "An animal went to the tree.",
-        answers: ["A sparrow darted from the fence to the oak.", "The small gray sparrow darted to the oak."],
-        why: "sparrow and darted give the listener a body and a motion.",
-        miss: "Use sparrow and darted in a finished sentence."
+        answers: [
+          "A sparrow darted from the fence to the oak.",
+          "A wren darted from the fence to the oak.",
+          "A finch darted from the fence to the oak.",
+          "A sparrow flashed from the fence to the oak.",
+          "A wren flashed from the fence to the oak.",
+          "A small gray bird darted from the fence to the oak.",
+          "The small gray bird darted from the fence to the oak."
+        ],
+        why: "The kind of bird and the motion are visible. The prompt did not name those words. You chose them to fit the picture.",
+        miss: "Name a small bird and a quick motion from the fence to the oak. animal and went still hide the picture."
       },
       reviewBank: {
         id: "dic-review",

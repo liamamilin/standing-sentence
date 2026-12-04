@@ -54,6 +54,17 @@
           ]
         },
         {
+          id: "pu-revise",
+          type: "edit",
+          prompt: "Revise the draft. The focus is the late bus and science class. Take out the sentence that changes the subject. Do not fix this by changing spelling. Keep the two sentences that stay on the bus.",
+          start: "The late bus changed the start of science class. The class reached the lab after the demonstration had started. I like popcorn at the movies.",
+          answers: [
+            "The late bus changed the start of science class. The class reached the lab after the demonstration had started."
+          ],
+          why: "The popcorn sentence is true or not, and it is a different subject. Cutting it is a revision of the paragraph, not a spelling fix. The two bus sentences still tell the focus and one result.",
+          miss: "The popcorn sentence is still there, or a sentence about the bus was deleted. Keep the two bus sentences and drop the movies."
+        },
+        {
           id: "pu-write",
           type: "write",
           prompt: "Write a paragraph of at least three finished sentences about a school garden after a hot day. The first sentence should announce that focus. Every later sentence has to stay with the garden. Do not add a second topic.",
