@@ -142,8 +142,8 @@
 
   function sentenceShapeProblems(sentence) {
     var problems = [];
-    if (!/^[A-Z"“]/.test(sentence)) problems.push("Each sentence needs a capital at the start.");
-    if (!/[.!?]$/.test(sentence)) problems.push("Each sentence needs an end mark.");
+    if (!/^[A-Z"“]/.test(sentence)) problems.push("Each group needs a capital at the start. A capital does not make the group a complete sentence.");
+    if (!/[.!?]$/.test(sentence)) problems.push("Each group needs an end mark. An end mark does not make the group a complete sentence.");
     return problems;
   }
 
@@ -156,8 +156,8 @@
       errors.push("Name the focus and say something about it. This one is still too thin to carry that news.");
     }
     if (spec.kind !== "fragment-note") {
-      if (!/^[A-Z"“]/.test(raw)) errors.push("Start the written sentence with a capital letter.");
-      if (!/[.!?]$/.test(raw)) errors.push("Put an end mark when the thought is finished.");
+      if (!/^[A-Z"“]/.test(raw)) errors.push("Start with a capital letter. A capital is a mark. It does not prove the group has a subject and a predicate.");
+      if (!/[.!?]$/.test(raw)) errors.push("Put an end mark at the end. An end mark is a mark. “The old green tree.” has one and is still not a complete sentence.");
     }
     if (spec.forbidStart) {
       var first = (w[0] || "").replace(/[^A-Za-z]/g, "").toLowerCase();
@@ -207,7 +207,7 @@
     return {
       ok: errors.length === 0,
       errors: errors,
-      note: "This check looks for the shape the prompt asked for. It does not grade style."
+      note: "This check looked for capitals, end marks, required words, or a pattern word such as because. It did not judge subject–predicate completeness, meaning, or writing quality. “The old green tree.” can pass the marks and still not be a complete sentence."
     };
   }
 
@@ -256,7 +256,7 @@
     return {
       ok: errors.length === 0,
       errors: errors,
-      note: "This check only catches one kind of copying: five words in a row from the source. A note can pass and still be the source’s sentence with the nouns swapped. Passing is not proof of a paraphrase. Failing is not a full plagiarism judgment."
+      note: "This check counted words, looked for an end mark, and caught one kind of copying: five words in a row from the source. It did not judge subject–predicate completeness, whether the paraphrase keeps the meaning, or writing quality. A note can pass and still be the source’s sentence with the nouns swapped. Passing is not proof of a paraphrase. Failing is not a full plagiarism judgment."
     };
   }
 
@@ -267,7 +267,7 @@
     var sentences = splitSentences(raw);
     var minS = spec.minSentences || 1;
     if (sentences.length < minS) {
-      errors.push("This piece needs at least " + minS + " finished sentence" + (minS > 1 ? "s" : "") + ". A pile of words without end marks does not let the other person find the thoughts.");
+      errors.push("This piece needs at least " + minS + " group" + (minS > 1 ? "s" : "") + " ending in . ? or !. That count is punctuation. “The old green tree.” would count, and it is still not a complete sentence.");
     }
     sentences.forEach(function (sentence) {
       sentenceShapeProblems(sentence).forEach(function (problem) {
@@ -298,9 +298,6 @@
         errors.push("This draft matches the earlier one exactly. Change at least one part that a reader could notice: a fact, an order, a vague word, or a broken sentence.");
       }
     }
-    if (spec.requireAction && !hasActionVerb(raw)) {
-      errors.push("Show the person by an action a reader can picture (what the hands, feet, or voice did). A label such as nice or brave, with no action, does not yet show a person.");
-    }
     if (spec.sourcesMention) {
       spec.sourcesMention.forEach(function (name) {
         if (raw.toLowerCase().indexOf(name.toLowerCase()) === -1) {
@@ -311,7 +308,7 @@
     return {
       ok: errors.length === 0,
       errors: errors,
-      note: "These checks look for structure that can be seen: sentences, required focuses, paragraph breaks, or a real change from an earlier draft. They are not a score of writing quality."
+      note: "These checks counted groups that end with . ? or !, capitals, end marks, named words, paragraph breaks, or a wording change from an earlier draft. They did not judge subject–predicate completeness, whether a character was shown by an action, meaning, or writing quality. “The old green tree.” can pass the marks and still not be a complete sentence."
     };
   }
 
@@ -323,33 +320,33 @@
     if (spec.kind === "friendly") {
       need(/[A-Z][a-z]+ \d{1,2}, \d{4}/.test(v.heading || ""), "The heading needs a date written like May 3, 2026.");
       need(/,\s*$/.test(String(v.greeting || "").trim()), "The greeting of a friendly letter ends with a comma.");
-      need(splitSentences(body).length >= 2, "The body needs at least two finished sentences.");
+      need(splitSentences(body).length >= 2, "The body needs at least two groups ending in . ? or !. This counts punctuation. It does not judge subject and predicate.");
       need(/,\s*$/.test(String(v.closing || "").trim()), "The closing ends with a comma.");
       need(String(v.signature || "").trim().length > 1, "Sign a name.");
     } else if (spec.kind === "business") {
       need(/[A-Z][a-z]+ \d{1,2}, \d{4}/.test(v.heading || ""), "The heading needs a date written like May 3, 2026.");
       need(/,\s*[A-Z]{2}\b/.test(v.inside || "") || /,\s*[A-Z][a-z]+/.test(v.inside || ""), "The inside address needs a city and a state, separated by a comma.");
       need(/:\s*$/.test(String(v.greeting || "").trim()), "A business greeting ends with a colon.");
-      need(splitSentences(body).length >= 2, "The body needs at least two finished sentences.");
+      need(splitSentences(body).length >= 2, "The body needs at least two groups ending in . ? or !. This counts punctuation. It does not judge subject and predicate.");
       need(/,\s*$/.test(String(v.closing || "").trim()), "The closing ends with a comma.");
       need(String(v.signature || "").trim().length > 1, "Sign a name.");
     } else if (spec.kind === "email") {
       need(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v.to || "").trim()), "The To line needs an email address with an @ and a dot.");
       need(String(v.subject || "").trim().length > 2 && !/^(hi|hello|hey)$/i.test(String(v.subject || "").trim()), "The subject line should name the matter, not only say hello.");
       need(String(v.greeting || "").trim().length > 1, "Include a greeting.");
-      need(splitSentences(body).length >= 2, "The body needs at least two finished sentences.");
+      need(splitSentences(body).length >= 2, "The body needs at least two groups ending in . ? or !. This counts punctuation. It does not judge subject and predicate.");
       need(String(v.closing || "").trim().length > 1, "Include a closing.");
       need(String(v.signature || "").trim().length > 1, "Type your name at the end.");
     } else if (spec.kind === "postcard") {
       need(String(v.to || "").trim().length > 1, "Name the person who will receive the card.");
-      need(splitSentences(body).length >= 1, "The message needs a finished sentence.");
+      need(splitSentences(body).length >= 1, "The message needs a group ending in . ? or !. This counts punctuation. It does not judge subject and predicate.");
       if (spec.includeAny) {
         var low = body.toLowerCase();
         need(spec.includeAny.some(function (word) { return low.indexOf(word.toLowerCase()) !== -1; }), "Mention the place or event so the card is not a blank greeting.");
       }
     } else if (spec.kind === "thankyou") {
       need(/,\s*$/.test(String(v.greeting || "").trim()), "The greeting ends with a comma.");
-      need(splitSentences(body).length >= 2, "A thank-you note needs at least two finished sentences: the gift, and what you did with it or why it mattered.");
+      need(splitSentences(body).length >= 2, "A thank-you note needs at least two groups ending in . ? or !. This counts punctuation. It does not judge whether you named the gift or a real use.");
       var lowT = body.toLowerCase();
       if (spec.gift) need(lowT.indexOf(spec.gift.toLowerCase()) !== -1, "Name the gift (“" + spec.gift + "”). A general “thanks for the present” does not tell the giver you remember it.");
       if (spec.useAny) {
@@ -360,7 +357,7 @@
     } else {
       errors.push("Unknown letter kind.");
     }
-    return { ok: errors.length === 0, errors: errors, note: "These checks look for the parts and marks of this kind of message. They do not grade warmth or style." };
+    return { ok: errors.length === 0, errors: errors, note: "These checks looked for the parts and marks of this kind of message, and counted groups that end with . ? or !. They did not judge subject–predicate completeness, meaning, or writing quality." };
   }
 
   function gradeCard(fields, values) {

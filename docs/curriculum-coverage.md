@@ -133,7 +133,7 @@ The lesson order is a learning sequence for this site. The scope does not number
 | full | Synonyms, antonyms, and homonyms. | `diction` |
 | full | Use a dictionary entry, including guide words that count as the first and last words on the page. | `diction` |
 | full | Use a thesaurus: near-synonyms are not interchangeable. | `diction` |
-| full | Between and among, with the pairwise exception noted. | `usage-pairs` |
+| full | Between for two or a pairwise relation; among for members of a group, not for uncountable nouns. | `usage-pairs` |
 | full | Can and may, with the spoken-register note. | `usage-pairs` |
 | full | Less and fewer. | `usage-pairs` |
 | full | Amount and number. | `usage-pairs` |
@@ -167,6 +167,8 @@ The lesson order is a learning sequence for this site. The scope does not number
 | full | First draft, second draft, and final draft. | `research` |
 
 Knowledge rows: 157. Full: 157. Partial: 0.
+
+Full means the lesson supplies an explanation, a model, practice, feedback that names the error, and a transfer or a later review. It does not mean a machine scored mastery. Writing checks count marks, words, and breaks. They do not judge a complete subject and predicate, a faithful paraphrase, or whether a character was shown by an action.
 
 ## 2. Learning tasks
 

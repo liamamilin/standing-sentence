@@ -707,14 +707,15 @@
       transfer: {
         id: "dic-transfer",
         type: "write",
-        prompt: "Write one finished sentence of your own. A listener who was not there should be able to tell what kind of bird moved, and that the move was quick, from a fence to an oak. Do not copy a sentence from earlier in this lesson. The check only looks for a finished sentence: a capital and an end mark. It does not judge whether your noun or your verb is accurate. You do that with the boxes.",
+        prompt: "Write one group of your own about a specific bird moving quickly from a fence to an oak. Do not copy a sentence from earlier in this lesson. The check looks for a capital and an end mark. It does not verify that the group is a complete sentence, and it does not judge whether your noun or your verb is accurate. You do that with the boxes. A complete sentence here needs a subject and a predicate, or a command whose you is understood. “The old green tree.” has a capital and a period and is still not one.",
         placeholder: "A …",
         saveAs: "diction-bird",
         spec: { minSentences: 1 },
         rubric: [
           rub("noun", "I named a specific kind of bird.", "Sparrow, wren, or finch is specific. “An animal” or “a bird” alone is not. The machine did not check this."),
           rub("verb", "The verb shows a quick movement.", "Darted, flashed, or swooped shows the speed. went does not. The machine did not check this."),
-          rub("place", "The sentence gets the bird from the fence to the oak.", "Both places are in the sentence. The machine did not check this.")
+          rub("place", "The sentence gets the bird from the fence to the oak.", "Both places are in the sentence. The machine did not check this."),
+          rub("whole", "What I wrote is a complete thought: a subject and a predicate, or a command whose you is understood.", "The machine only saw a capital and an end mark. “The old green tree.” would pass that and still not be a complete sentence.")
         ]
       },
       reviewBank: {
@@ -744,7 +745,7 @@
         { text: "fewer crumbs / less rice", note: "crumbs can be counted. rice, in this phrase, cannot." },
         { text: "Can you lift this jar? / May I open the window?", note: "Formal writing splits ability from permission. At the lunch table, Can I open the window? is ordinary English." }
       ],
-      counter: "Do not “correct” a person’s spoken “Can I sit here?” as if it were a broken sentence. It is a register difference. between is the school choice for two items, and it is also standard when distinct pairs are in view: “a path between the three oaks” can mean each pair of oaks. among fits a group thought of as a mass. For the exercises, use between for two and among for a group unless the sentence is about pairwise relations. less with count nouns (“less people”) is common in speech; formal writing here uses fewer for count nouns.",
+      counter: "Do not “correct” a person’s spoken “Can I sit here?” as if it were a broken sentence. It is a register difference. between is the school choice for two items, and it is also standard when distinct pairs are in view: “a path between the three oaks” can mean each pair of oaks. among is for people or things talked about as members of a group or as a whole, as in “among the students” or “among friends.” Those students and friends can be counted. among is not the mass-noun idea that makes rice take less. For the exercises, use between for two and among for a group unless the sentence is about pairwise relations. less with count nouns (“less people”) is common in speech; formal writing here uses fewer for count nouns.",
       before: [
         {
           id: "use-sort",
@@ -762,7 +763,7 @@
           ],
           cards: [
             card("two", "The path runs ____ the river and the road.", "between", "Two landmarks. between."),
-            card("group", "We divided the seeds ____ the four classes.", "among", "A group, not a pair. among. If you meant each class paired with each other class, between would also be defensible. This sentence is about a group share."),
+            card("group", "We divided the seeds ____ the four classes.", "among", "The four classes are talked about as one group. among is not a word for uncountable nouns. Rice is a mass and takes less; the classes can be counted and still take among. If you meant each class paired with each other class, between would also be defensible."),
             card("crumbs", "There are ____ crumbs on the plate.", "fewer", "Crumbs are countable."),
             card("rice", "There is ____ rice in the pot.", "less", "Rice here is a mass, not counted grains."),
             card("jars", "The ____ of jars is six.", "number", "Jars are countable."),
@@ -776,13 +777,23 @@
           type: "choose",
           prompt: "The trail runs between the three oaks, one gap at a time. Which word fits that pairwise reading?",
           options: [
-            opt("a", "among, because any group larger than two must take among", false, "Three does not force among. between is standard when each pair is in view. among fits a group thought of as a mass, not every sentence that happens to contain three things."),
+            opt("a", "among, because any group larger than two must take among", false, "Three does not force among. between is standard when each pair is in view. among is for members of a group talked about as a whole, not a rule that starts at the number three, and not a mass-noun word."),
             opt("b", "between", true, "One gap at a time is pairwise. between is not a rule that dies at the number two."),
             opt("c", "into", false, "Nothing is crossing into the oaks. into marks a different relation.")
           ]
+        },
+        {
+          id: "use-friends",
+          type: "choose",
+          prompt: "She sat ____ her friends and talked. The friends are several people, talked about as one group. Which word fits, and why?",
+          options: [
+            opt("a", "among, because friends are an uncountable mass like rice", false, "Friends can be counted. among is not the mass-noun word. less is the word that goes with a mass such as rice."),
+            opt("b", "among, because the friends are talked about as members of a group", true, "No pair is named. The sentence treats the friends as one group she sat with."),
+            opt("c", "between, because people always form pairs", false, "between would fit if the sentence named a pair, or one gap at a time. This sentence does not.")
+          ]
         }
       ],
-      rule: "In this course’s formal writing, use between for two (and remember that pairwise relations among more than two also take between in wider English), among for a group treated as a mass, fewer and number with count nouns, less and amount with noncount nouns, can for ability, and may for permission. can for permission and less with some count nouns are common in speech. Name the register. Do not pretend the spoken forms are broken grammar.",
+      rule: "In this course’s formal writing, use between for two, and also for a clear pairwise relation when there are more than two, as in one gap at a time between three oaks. Use among when the people or things are talked about as members of a group or as a whole: among the students, among friends. Those can be counted. Do not treat among as the mass-noun partner of less. fewer and number go with count nouns. less and amount go with noncount nouns. can is ability. may is permission in formal writing. can for permission and less with some count nouns are common in speech. Name the register. Do not pretend the spoken forms are broken grammar.",
       terms: [
         { en: "count noun", zh: "可数名词" },
         { en: "noncount noun", zh: "不可数名词" },

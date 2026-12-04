@@ -31,14 +31,20 @@ assert.strictEqual(fake.ok, false);
 assert.ok(fake.errors.join(" ").indexOf("sentence") !== -1);
 assert.ok(fake.errors.join(" ").toLowerCase().indexOf("character") === -1);
 
-var short = score.gradeWrite("The dog carried the bowl. The cat waited.", { minSentences: 2, requireAction: true });
-assert.strictEqual(short.ok, true, short.why);
+var short = score.gradeWrite("The dog carried the bowl. The cat waited.", { minSentences: 2 });
+assert.strictEqual(short.ok, true, short.errors.join(" | "));
+assert.ok(short.note.indexOf("did not judge") !== -1);
 
-var brave = score.gradeWrite("Mara is brave. She carried the notebook home. She waited.", { minSentences: 2, requireAction: true });
-assert.strictEqual(brave.ok, true, brave.why);
+var scurried = score.gradeWrite("She scurried across the yard. She paused.", { minSentences: 2 });
+assert.strictEqual(scurried.ok, true, scurried.errors.join(" | "));
 
-var labelOnly = score.gradeWrite("Mara is brave and kind. She is nice.", { minSentences: 2, requireAction: true });
-assert.strictEqual(labelOnly.ok, false);
+var labelOnly = score.gradeWrite("Mara is brave and kind. She is nice.", { minSentences: 2 });
+assert.strictEqual(labelOnly.ok, true, labelOnly.errors.join(" | "));
+assert.ok(labelOnly.note.indexOf("action") !== -1);
+
+var tree = score.gradeWrite("The old green tree.", { minSentences: 1 });
+assert.strictEqual(tree.ok, true, tree.errors.join(" | "));
+assert.ok(tree.note.indexOf("complete sentence") !== -1);
 
 var close = score.fiveGramTooClose(
   "A layer of mulch shades the soil today.",

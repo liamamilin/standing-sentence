@@ -423,7 +423,7 @@
         var on = session.play.rubric[item.id] ? " checked" : "";
         return '<label class="rubric"><input type="checkbox" data-rubric="' + esc(item.id) + '"' + on + "><span><strong>" + esc(item.label) + "</strong> " + esc(item.help) + "</span></label>";
       }).join("");
-      return '<div class="rubric-box"><p>These boxes are a self-check. They do not give you a writing score. The check above only looked at structure that can be seen.</p>' + boxes + "</div>";
+      return '<div class="rubric-box"><p>These boxes are a self-check. They do not give you a writing score. The check above counted capitals, end marks, and any words or breaks the task named. It did not judge whether a group has a subject and a predicate. A command may leave you unwritten. “The old green tree.” can pass the marks and still not be a complete thought.</p>' + boxes + "</div>";
     }
 
     function feedbackBox() {

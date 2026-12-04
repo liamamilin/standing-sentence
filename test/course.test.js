@@ -75,6 +75,8 @@ assert.deepStrictEqual(walked.objectives.slice().sort(), ["verb.principal", "ver
 var gone = course.byId["verb-forms"].before[0].items.filter(function (item) { return item.id === "gone"; })[0];
 assert.ok(gone.objectives.indexOf("verb.irregular") !== -1);
 assert.ok(gone.objectives.indexOf("verb.spelling") === -1);
+var hasItem = course.byId["verb-forms"].before[0].items.filter(function (item) { return item.id === "has"; })[0];
+assert.deepStrictEqual(hasItem.objectives, ["verb.spelling"]);
 course.objectives.forEach(function (objective) {
   if (objective.id.indexOf("meta.") === 0) {
     assert.ok(require("../js/data/item-objectives.js").evidence[objective.id], objective.id);

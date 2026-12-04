@@ -623,7 +623,8 @@
         { text: "Mara is kind.", note: "A label. The reader got your judgment, not a person." },
         { text: "Mara left before Luis finished thanking her.", note: "An action. The reader can decide what it shows." },
         { text: "The Blue Notebook is great. Mara is kind.", note: "A first draft. great and kind are a feeling and a label. A reader still cannot say what happened." },
-        { text: "Mara found Luis Ortega’s notebook on the bus, took it to the bakery, and left before he finished thanking her.", note: "The revision of that draft. The label is gone. The actions from the story are in. A reader can see the change. Spelling was not the problem." }
+        { text: "Mara found Luis Ortega’s notebook on the bus and left before he finished thanking her.", note: "The revised draft. The label is gone. Two events from the story are in. A reader can see the change. Spelling was not the problem." },
+        { text: "Mara found Luis Ortega’s notebook under the bus seat. She got off two stops early and returned it to him at the bakery. She left before he finished thanking her, then went home without mentioning the notebook at dinner.", note: "The final draft. It adds where the notebook was, the two stops, the bakery, and the quiet dinner. Each of those is in the story. The draft is longer because those facts were missing, not because longer is better." }
       ],
       counter: "A character sketch may include a careful judgment after the actions, not instead of them. “Kind” beside three actions is different from “kind” alone. This course will not fail you for using a judging word if the actions are there. A summary leaves out turns that do not change the story and keeps the ones that do. Do not invent a scene that is not in the story. Accuracy is part of the writing. Two paragraphs about “The Blue Notebook” are practice on a short story. They are not a book report. A book report names a book you read and the person who wrote it, tells what happens in that book, and shows a character by what that person does. The five saved reports are that work. This page cannot tell whether you read the book. Writing the practice story five times would not make five reports.",
       before: [
@@ -648,6 +649,16 @@
           ]
         },
         {
+          id: "br-final",
+          type: "choose",
+          prompt: "The revised draft is “Mara found Luis Ortega’s notebook on the bus and left before he finished thanking her.” Which final draft is more complete and still faithful to the story?",
+          options: [
+            opt("a", "Mara is wonderfully, amazingly, truly kind, and the notebook is the best notebook.", false, "More praise is still a label. Length did not add an event."),
+            opt("b", "Mara found Luis Ortega’s notebook under the bus seat. She got off two stops early and returned it to him at the bakery. She left before he finished thanking her, then went home without mentioning the notebook at dinner.", true, "The seat, the two stops, the bakery, and the quiet dinner are in the story. The final draft adds those missing facts. It does not invent a new ending."),
+            opt("c", "Mara flew the notebook to a castle and was crowned queen.", false, "None of that is in the story. A complete report can still be unfaithful.")
+          ]
+        },
+        {
           id: "br-summary-choice",
           type: "choose",
           prompt: "Which sentence belongs in a summary of this story?",
@@ -663,9 +674,9 @@
           prompt: "Write a character sketch of Mara in at least three finished sentences. Use what she did. You may judge her only after an action is on the page. Do not invent scenes.",
           placeholder: "Mara …",
           saveAs: "mara-sketch",
-          spec: { minSentences: 3, includeAny: ["mara"], requireAction: true },
+          spec: { minSentences: 3, includeAny: ["mara"] },
           rubric: [
-            rub("act", "At least two actions come from the story.", "Getting off early, not reading the pages, leaving early, or staying quiet at dinner."),
+            rub("act", "At least two actions come from the story.", "Getting off early, not reading the pages, leaving early, or staying quiet at dinner. The machine did not judge this. A verb on a list would not prove the sketch either."),
             rub("acc", "I did not invent a scene.", "If I was not sure, I cut the sentence."),
             rub("label", "Any judging word sits next to an action.", "Kind, shy, or brave alone does not show her.")
           ]
@@ -685,7 +696,7 @@
           ]
         }
       ],
-      rule: "This page practices two jobs a book report needs: a summary of what happened, and a character shown by actions. The text here is a short story, not a whole book, so the writing you do here is not one of the five book reports. A book report names a book you read and its author, tells what happens in that book without copying it, and shows a character by actions. On the book-report page each of the five reports keeps three separate pieces: a first draft, a revised draft, and a final report. The earlier piece stays on the page while you write the next one, so you can see what changed. A revision replaces a label or a bare opinion with events, as “Mara is kind” becomes the return of the notebook. Adding really, or fixing a spelling, is not that change. Changing the final report clears the checklist, because the list was about the pages you just replaced. The page cannot tell whether you read the book, and it does not score the prose. Liking the story is optional. Accuracy to the text you are writing about is not.",
+      rule: "This page practices two jobs a book report needs: a summary of what happened, and a character shown by actions. The text here is a short story, not a whole book, so the writing you do here is not one of the five book reports. A book report names a book you read and its author, tells what happens in that book without copying it, and shows a character by actions. On the book-report page each of the five reports keeps three separate pieces: a first draft, a revised draft, and a final report. The earlier piece stays on the page while you write the next one, so you can see what changed. A revision replaces a label or a bare opinion with events. The model’s first draft says the story is great and Mara is kind. The revised draft says she found Luis Ortega’s notebook on the bus and left before he finished thanking her. The final draft adds the bus seat, the two early stops, the bakery, and the dinner where she does not mention the notebook. Those facts are in the story. The draft is longer because they were missing, not because longer is better. Adding really, or fixing a spelling, is not that change. Changing the final report clears the checklist, because the list was about the pages you just replaced. The page cannot tell whether you read the book, and it does not score the prose. Liking the story is optional. Accuracy to the text you are writing about is not.",
       terms: [
         { en: "summary", zh: "梗概" },
         { en: "character sketch", zh: "人物速写" },
@@ -697,9 +708,9 @@
         prompt: "A new scene, not the notebook story. Write at least two finished sentences showing Mr. Okonkwo by what he did. The scene: he set a splitting bag down, stopped a rolling orange with his foot, and waved cars through before he picked it up.",
         placeholder: "Mr. Okonkwo …",
         saveAs: "okonkwo-sketch",
-        spec: { minSentences: 2, includeAny: ["okonkwo", "orange"], requireAction: true },
+        spec: { minSentences: 2, includeAny: ["okonkwo", "orange"] },
         rubric: [
-          rub("act", "I used an action from the scene.", "The bag, the orange, the foot, or the wave."),
+          rub("act", "I used an action from the scene.", "The bag, the orange, the foot, or the wave. The machine did not judge this."),
           rub("new", "I did not copy Mara’s story into this sketch.", "Different person, different actions.")
         ]
       },
