@@ -1,166 +1,94 @@
-(function (root, factory) {
-  var api = factory();
-  if (typeof module !== "undefined" && module.exports) module.exports = api;
-  else {
-    root.SS = root.SS || {};
-    root.SS.diagnostic = api;
+export const diagnostic = {
+  title: "Sentence Checkup",
+  subtitle: "8 boundary traps. Zero trick definitions. Earn your shareable Sentence License.",
+  questions: [
+    {
+      id: "d1",
+      prompt: "“Because the raccoon figured out the cooler latch.” — Can this stand alone?",
+      options: [
+        { text: "Yes, it has 8 words and a period.", ok: false, why: "Length and a period never rescue a dangling 'Because' clause." },
+        { text: "No — it's a fragment waiting for what happened next.", ok: true, why: "The listener is still asking: 'Because it opened the latch... THEN what?'" }
+      ]
+    },
+    {
+      id: "d2",
+      prompt: "“Drop the marshmallow!” — Is this missing a subject?",
+      options: [
+        { text: "Yes, it's a fragment.", ok: false, why: "Commands are complete sentences!" },
+        { text: "No — the subject is the invisible 'you'.", ok: true, why: "Imperative sentences aim straight at the listener: (You) drop the marshmallow!" }
+      ]
+    },
+    {
+      id: "d3",
+      prompt: "“The kettle whistled, the cat vanished.” — What's the diagnosis?",
+      options: [
+        { text: "Comma splice — a comma can't hold two full sentences.", ok: true, why: "Upgrade it to ', and', a semicolon (;), or a period (.)." },
+        { text: "Clean compound sentence.", ok: false, why: "A bare comma between two independent clauses is a crash." }
+      ]
+    },
+    {
+      id: "d4",
+      prompt: "“The soup smelled suspicious.” — What job is 'smelled' doing?",
+      options: [
+        { text: "Action verb (the soup has a tiny nose).", ok: false, why: "Unless your soup is sniffing the table, it isn't doing an action!" },
+        { text: "Linking verb (soup = suspicious).", ok: true, why: "Swap for '=': 'The soup was suspicious.' Linking verb + predicate adjective." }
+      ]
+    },
+    {
+      id: "d5",
+      prompt: "“The captain handed Leo and (I / me) the binoculars.”",
+      options: [
+        { text: "I — sounds fancier.", ok: false, why: "Drop Leo: 'handed I the binoculars'? Ouch." },
+        { text: "me — indirect object takes objective case.", ok: true, why: "Drop Leo → 'handed me'. Trust the Drop-the-Friend test." }
+      ]
+    },
+    {
+      id: "d6",
+      prompt: "“She tossed the map to Mateo.” — What is 'Mateo'?",
+      options: [
+        { text: "Indirect object.", ok: false, why: "The word 'to' stole the indirect object job!" },
+        { text: "Object of the preposition 'to'.", ok: true, why: "An indirect object never wears a preposition ('tossed Mateo the map')." }
+      ]
+    },
+    {
+      id: "d7",
+      prompt: "Which sentence has ZERO capitalization or usage errors?",
+      options: [
+        { text: "Last Summer, fewer birds visited my Aunt.", ok: false, why: "'summer' and 'my aunt' should both stay lowercase." },
+        { text: "Last summer, fewer birds visited Aunt Mei.", ok: true, why: "Lowercase season, countable 'fewer birds', capitalized title + name." }
+      ]
+    },
+    {
+      id: "d8",
+      prompt: "A formal business letter greeting to Dr. Patel should end with:",
+      options: [
+        { text: "Dear Dr. Patel: (colon)", ok: true, why: "Friendly letters take a comma; business letters announce with a colon." },
+        { text: "Dear Dr. Patel, (comma)", ok: false, why: "Save the comma for friendly letters and thank-you notes." }
+      ]
+    }
+  ],
+  rank(score, total) {
+    if (score === total) {
+      return {
+        title: "CERTIFIED SENTENCE ARCHITECT",
+        tagline: "Zero comma splices escaped your radar. Even the raccoon's fragment couldn't fool you."
+      };
+    }
+    if (score >= 6) {
+      return {
+        title: "JUNIOR GRAMMAR SURGEON",
+        tagline: "Sharp eye for sentence skeletons — just 1 or 2 sneaky traps left to patch."
+      };
+    }
+    if (score >= 4) {
+      return {
+        title: "APPRENTICE CLAUSE WRANGLER",
+        tagline: "Good instincts! A quick spin through the Balance Lab and Diagrammer will lock it in."
+      };
+    }
+    return {
+      title: "BRAVE EXPLORER OF WILD FRAGMENTS",
+      tagline: "Great starting point — Stage 1 takes 5 minutes and flips the whole picture into focus."
+    };
   }
-})(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  function opt(id, text, ok, why) { return { id: id, text: text, ok: ok, why: why }; }
-
-  return {
-    title: "Did the other person get the message?",
-    intro: "Ten short problems. The other person is waiting at the end of each one. Your first response is the one that counts; you can still read why and try a different line before Next. Nothing here is stored on a server. When you finish, you can copy a result card.",
-    reviewsLessons: ["capstone"],
-    items: [
-      {
-        id: "d-sentence",
-        question: "Which line has finished a thought?",
-        objectives: ["sent.definition"],
-        play: {
-          id: "d-sentence",
-          type: "choose",
-          prompt: "A kitchen timer. Which line can the listener hold?",
-          options: [
-            opt("a", "After the timer rang.", false, "After leans. The listener is still asking what happened."),
-            opt("b", "The timer rang.", true, "Focus and news. The thought is finished."),
-            opt("c", "Ringing on the counter.", false, "A piece of news with no focus.")
-          ]
-        }
-      },
-      {
-        id: "d-you",
-        question: "Who is the subject of a command?",
-        objectives: ["sent.imperative-you"],
-        play: {
-          id: "d-you",
-          type: "choose",
-          prompt: "What is the subject of “Pass the beaker”?",
-          options: [
-            opt("a", "The beaker", false, "The beaker is what gets passed."),
-            opt("b", "You, usually unwritten", true, "A command is aimed at the listener. The sentence is complete."),
-            opt("c", "Nobody. It is a fragment.", false, "An omitted you is still a subject.")
-          ]
-        }
-      },
-      {
-        id: "d-invert",
-        question: "Where is the subject when the verb comes first?",
-        objectives: ["sent.inverted"],
-        play: {
-          id: "d-invert",
-          type: "mark",
-          prompt: "Mark the simple subject.",
-          tokens: ["Did", "the", "bus", "wait?"],
-          tasks: [
-            { prompt: "Who or what might have waited?", indexes: [2], okWhy: "bus is the subject. Did and wait are the verb, split around it.", missWhy: "The bus is the one that might have waited.", extraWhy: "Did and wait are verbs." }
-          ]
-        }
-      },
-      {
-        id: "d-there",
-        question: "What is the subject after there?",
-        objectives: ["sent.there"],
-        play: {
-          id: "d-there",
-          type: "choose",
-          prompt: "What is the subject of “There were two cracks in the jar”?",
-          options: [
-            opt("a", "There", false, "There holds the opening. It is not what the sentence is about."),
-            opt("b", "cracks", true, "The cracks were in the jar. The verb were matches that plural subject."),
-            opt("c", "jar", false, "jar is the object of in.")
-          ]
-        }
-      },
-      {
-        id: "d-runon",
-        question: "Which repair separates two thoughts?",
-        objectives: ["sent.fragment-runon"],
-        play: {
-          id: "d-runon",
-          type: "choose",
-          prompt: "Repair “The lid stuck the jam stayed in.”",
-          options: [
-            opt("a", "The lid stuck the jam stayed in.", false, "Still no boundary."),
-            opt("b", "The lid stuck, the jam stayed in.", false, "A comma alone is a comma splice."),
-            opt("c", "The lid stuck, but the jam stayed in.", true, "A comma plus but joins two independent clauses.")
-          ]
-        }
-      },
-      {
-        id: "d-object",
-        question: "Does the noun receive the verb or the preposition?",
-        objectives: ["comp.do", "comp.op"],
-        play: {
-          id: "d-object",
-          type: "choose",
-          prompt: "In “The fox slept under the porch,” what is porch?",
-          options: [
-            opt("a", "A direct object", false, "slept does not land on the porch."),
-            opt("b", "The object of the preposition under", true, "under needs porch. The phrase tells where."),
-            opt("c", "The subject", false, "The fox slept. The fox is the subject.")
-          ]
-        }
-      },
-      {
-        id: "d-well",
-        question: "Good or well?",
-        objectives: ["adv.good-well"],
-        play: {
-          id: "d-well",
-          type: "choose",
-          prompt: "The speaker is describing health. Which fits formal writing?",
-          options: [
-            opt("a", "I do not feel good.", false, "Common in speech for a mood. For health, formal writing uses well."),
-            opt("b", "I do not feel well.", true, "well is the adjective meaning healthy here. It describes I."),
-            opt("c", "I do not feel goodly.", false, "Not a form this sentence wants.")
-          ]
-        }
-      },
-      {
-        id: "d-comma",
-        question: "Where does the compound-sentence comma go?",
-        objectives: ["punct.comma-compound"],
-        play: {
-          id: "d-comma",
-          type: "edit",
-          prompt: "Add the comma this compound sentence needs.",
-          start: "The frost came and the basil blackened.",
-          answer: "The frost came, and the basil blackened.",
-          why: "Two independent clauses. The comma sits before and.",
-          miss: "Comma before and. Do not split came from the frost."
-        }
-      },
-      {
-        id: "d-unity",
-        question: "Which sentence breaks the paragraph?",
-        objectives: ["write.unity"],
-        play: {
-          id: "d-unity",
-          type: "choose",
-          prompt: "The paragraph is about a cracked jar. Which sentence walks away?",
-          options: [
-            opt("a", "The crack started at the rim.", false, "That develops the jar."),
-            opt("b", "Our bus route changed in March.", true, "A different topic. Unity does not care that the sentence may be true."),
-            opt("c", "Jam dried along the crack.", false, "Still the jar.")
-          ]
-        }
-      },
-      {
-        id: "d-infer",
-        question: "What was stated, and what was added?",
-        objectives: ["word.inference"],
-        play: {
-          id: "d-infer",
-          type: "choose",
-          prompt: "The only stated fact: the classroom lights are off. Which claim is a fair inference, not a fact and not a leap?",
-          options: [
-            opt("a", "The lights are off.", false, "That is the stated fact itself."),
-            opt("b", "Class may be over.", true, "Possible, and not proven."),
-            opt("c", "The teacher is angry.", false, "The lights do not carry a feeling.")
-          ]
-        }
-      }
-    ]
-  };
-});
+};

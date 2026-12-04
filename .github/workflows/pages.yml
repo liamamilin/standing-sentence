@@ -1,6 +1,4 @@
-# Pages on this repo is already set to GitHub Actions (build_type: workflow).
-# This file is the static deploy. Do not switch the repository source to
-# "Deploy from a branch."
+# Pages on this repo is set to GitHub Actions (build_type: workflow).
 name: Deploy static content to Pages
 
 on:
@@ -22,19 +20,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Test the published course
-        run: node test/score.test.js && node test/progress.test.js && node test/attempts.test.js && node test/interactions.test.js && node test/diagram.test.js && node test/schedule.test.js && node test/course.test.js && node test/pages.test.js && npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium && node test/browser.test.js
-      - name: Collect the static site
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run curriculum and structure tests
+        run: node test/curriculum.test.mjs
+      - name: Collect static site
         run: |
           mkdir -p _site
-          cp index.html stage.html practice.html quiz.html stage-1.html stage-2.html stage-3.html stage-4.html stage-5.html reports.html assess.html library.html glossary.html homework.html take5.html themes.html favicon.svg _site/
+          cp index.html favicon.svg _site/
           cp -r css js _site/
           test -f _site/index.html
-          test -f _site/css/course.css
-          test -f _site/js/course.js
-          test -f _site/js/engine.js
-          test -f _site/quiz.html
-          test ! -e _site/js/app.js
+          test -f _site/css/app.css
+          test -f _site/js/app.js
 
   deploy:
     needs: check
@@ -52,17 +51,15 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Collect the static site
+      - name: Collect static site
         run: |
           mkdir -p _site
-          cp index.html stage.html practice.html quiz.html stage-1.html stage-2.html stage-3.html stage-4.html stage-5.html reports.html assess.html library.html glossary.html homework.html take5.html themes.html favicon.svg _site/
+          cp index.html favicon.svg _site/
           cp -r css js _site/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-      - name: Wait for the Pages artifact to be listed
-        run: sleep 15
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

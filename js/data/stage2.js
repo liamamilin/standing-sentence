@@ -1,510 +1,416 @@
-(function (root, factory) {
-  var api = factory();
-  if (typeof module !== "undefined" && module.exports) module.exports = api;
-  else {
-    root.SS = root.SS || {};
-    root.SS.stage2 = api;
-  }
-})(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  function opt(id, text, ok, why) { return { id: id, text: text, ok: ok, why: why }; }
-  function card(id, text, bin, why) { return { id: id, text: text, bin: bin, why: why }; }
-
-  return [
+export const stage2 = {
+  id: 2,
+  title: "Words by Their Job",
+  zh: "词的岗位",
+  summary: "A word's part of speech is never glued to its spelling — it is the job the word performs inside this sentence.",
+  lessons: [
     {
-      id: "inverted",
-      stage: 2,
-      objectives: ["sent.inverted"],
-      extraReviews: ["subject-predicate"],
-      need: {
-        already: "You can mark the subject and the predicate when the focus comes first, as in “The dog is sleeping under the table.” You can also tell a fragment from a run-on.",
-        stuck: "The first word is not always the subject. In “Is the dog sleeping?” the sentence opens with the verb. In “Under the table slept the dog,” it opens with a place. If you always grab the opening words, you mark the wrong focus.",
-        forces: "You need to find the verb first and then ask who or what is doing it, even when that focus comes later."
+      id: "eight-word-jobs",
+      num: 5,
+      title: "Eight Jobs, One Sentence",
+      question: "Why can the exact same spelling be a noun in one breath and a verb in the next?",
+      probe: {
+        prompt: "Look at the word “cook” in “The cook can cook.” Is it the same kind of word both times?",
+        options: [
+          { text: "Yes — same spelling means same part of speech.", ok: false, why: "That's the dictionary-memorization trap! The first names a person; the second names an action." },
+          { text: "No — the first names a person and the second names what they do.", ok: true, why: "Exactly! A word's class comes from its JOB in this sentence, not its spelling." }
+        ]
       },
-      question: "When the usual order flips, where is the subject?",
-      phenomenon: "Questions and some statements put the news, or a piece of the news, before the focus.",
-      lines: ["Is the dog sleeping?", "Under the porch slept a fox.", "Down came the rain."],
+      tension: {
+        already: "You can spot subjects, verbs, and clauses.",
+        stuck: "Memorizing 'water = noun' breaks the second someone says 'Water the plants.'",
+        growth: "Classify words into eight jobs by what they DO right here — never by a fixed spelling list."
+      },
       contrasts: [
-        { text: "The dog is sleeping.", note: "Focus first, then the verb. This is the order you already know." },
-        { text: "Is the dog sleeping?", note: "The helper comes first. The focus, dog, is still the subject." }
-      ],
-      counter: "In “Under the porch slept a fox,” under the porch is not the subject. A place cannot be what slept. The fox slept. The opening phrase only tells where.",
-      before: [
         {
-          id: "inv-mark-q",
-          type: "mark",
-          prompt: "Find the simple subject. Do not assume it is the first word.",
-          tokens: ["Is", "the", "dog", "sleeping?"],
-          tasks: [
-            {
-              prompt: "Which word is the simple subject?",
-              indexes: [2],
-              okWhy: "dog is the subject. Is and sleeping are the verb phrase, split around the subject.",
-              missWhy: "Ask who is sleeping. The dog is.",
-              extraWhy: "Is and sleeping are verbs. the only points at the dog."
-            }
-          ]
+          kind: "good",
+          tag: "Same Spelling, Two Jobs",
+          sentence: "The cook (noun) can cook (verb).",
+          note: "First 'cook' names a person. Second 'cook' names the action."
         },
         {
-          id: "inv-mark-place",
-          type: "mark",
-          prompt: "A porch at dusk. Mark the simple subject.",
-          tokens: ["Under", "the", "porch", "slept", "a", "fox."],
-          tasks: [
-            {
-              prompt: "Who or what slept?",
-              indexes: [5],
-              okWhy: "fox is the subject. It comes after the verb slept.",
-              missWhy: "The sleeper is the fox, not the porch.",
-              extraWhy: "Under the porch tells where. slept is the verb."
-            }
-          ]
+          kind: "warn",
+          tag: "Articles Are Adjectives",
+          sentence: "the small dog  |  an old map",
+          note: "'a, an, the' point out which noun — in Grade 5 grammar they sit inside the adjective job."
         }
       ],
-      rule: "In inverted order the subject is not in its usual place before the verb. Questions often split the verb phrase around the subject. A sentence can also open with a place or a direction. Find the verb, then find who or what the verb is about.",
-      terms: [
-        { en: "inverted order", zh: "倒装语序" }
-      ],
-      transfer: {
-        id: "inv-transfer",
-        type: "choose",
-        prompt: "A science lab. What is the simple subject of “On the windowsill sat two jars”?",
-        options: [
-          opt("a", "windowsill", false, "The windowsill is a place. It did not sit."),
-          opt("b", "jars", true, "The jars sat. The place comes first; the subject comes after the verb."),
-          opt("c", "sat", false, "sat is the verb, not the focus.")
-        ]
-      },
-      reviewBank: {
-        id: "inv-review",
-        type: "choose",
-        prompt: "What is the simple subject of “Down came the rain”?",
-        options: [
-          opt("a", "Down", false, "Down tells the direction. It is not what came."),
-          opt("b", "came", false, "came is the verb."),
-          opt("c", "rain", true, "The rain came. The subject follows the verb.")
-        ]
-      }
-    },
-    {
-      id: "there-here",
-      stage: 2,
-      objectives: ["sent.there"],
-      extraReviews: ["inverted"],
-      need: {
-        already: "You can find a subject that comes after the verb, as in “Under the porch slept a fox.”",
-        stuck: "Some openers are not even part of the news. In “There is a dog under the table,” there is not under the table, and there is not the dog. It holds the subject’s usual spot without being the subject. “Here is your coat” works the same way.",
-        forces: "If you mark there or here as the subject, agreement and meaning both slip. The real focus is the word that comes after the verb."
-      },
-      question: "What is there doing at the start of the sentence?",
-      phenomenon: "There and here can open a sentence without naming the focus.",
-      lines: ["There is a dog under the table.", "Here is your coat.", "There were two frogs in the bucket."],
-      contrasts: [
-        { text: "A dog is under the table.", note: "The focus, a dog, sits in the ordinary place." },
-        { text: "There is a dog under the table.", note: "There fills the opening. The focus is still a dog." }
-      ],
-      counter: "There is not always an empty opener. In “There is the park we wanted,” there can point to a place. You test it by asking whether the word after the verb is the real focus. In “There is a dog,” you can usually rewrite it as “A dog is there” and the dog remains the subject. If there itself is the place you mean, the sentence will not rewrite that cleanly.",
-      before: [
-        {
-          id: "there-mark",
-          type: "mark",
-          prompt: "Mark the simple subject, not the opener.",
-          tokens: ["There", "is", "a", "dog", "under", "the", "table."],
-          tasks: [
-            {
-              prompt: "What is the sentence really about?",
-              indexes: [3],
-              okWhy: "dog is the subject. There only holds the opening. is is the verb.",
-              missWhy: "The focus is the dog. There does not name it.",
-              extraWhy: "There, is, and under the table are not the focus."
-            }
-          ]
-        },
-        {
-          id: "there-agree",
-          type: "choose",
-          prompt: "Which sentence matches the real subject?",
-          options: [
-            opt("a", "There is two frogs in the bucket.", false, "The subject is frogs, plural. The verb is does not agree with it. There is not the subject, so it cannot force a singular verb."),
-            opt("b", "There are two frogs in the bucket.", true, "frogs is the subject. are agrees with frogs. There is only the opener."),
-            opt("c", "There are a frog in the bucket.", false, "The subject frog is singular. are does not agree with it.")
-          ]
-        }
-      ],
-      rule: "When there or here begins a sentence of this kind, it is not the subject. The subject follows the verb. The verb agrees with that subject, not with there or here.",
-      terms: [
-        { en: "expletive there", zh: "虚位 there" }
-      ],
-      transfer: {
-        id: "there-transfer",
-        type: "choose",
-        prompt: "A classroom. What is the subject of “Here are the maps”?",
-        options: [
-          opt("a", "Here", false, "Here opens the sentence. It is not what the sentence is about."),
-          opt("b", "are", false, "are is the verb."),
-          opt("c", "maps", true, "The maps are here. The subject follows the verb, and it is plural, which is why the verb is are.")
-        ]
-      },
-      reviewBank: {
-        id: "there-review",
-        type: "choose",
-        prompt: "Choose the sentence whose verb agrees with the real subject.",
-        options: [
-          opt("a", "There was three cracks in the jar.", false, "cracks is plural. was agrees with nothing real here."),
-          opt("b", "There were three cracks in the jar.", true, "cracks is the subject. were agrees with it."),
-          opt("c", "There were a crack in the jar.", false, "crack is singular.")
-        ]
-      }
-    },
-    {
-      id: "clauses",
-      stage: 2,
-      objectives: ["sent.clauses"],
-      extraReviews: ["finished-thought"],
-      need: {
-        already: "You can tell that “Because the dog is sleeping” leaves the listener waiting, and you can find subjects even when the order flips.",
-        stuck: "“Because the dog is sleeping” has a subject and a verb, so it looks like a sentence if you only hunt for those two parts. It still cannot stand. “The dog is sleeping” can.",
-        forces: "You need a name for a subject-plus-verb group that can stand, and for one that cannot."
-      },
-      question: "Which subject-plus-verb group can stand alone?",
-      phenomenon: "A clause has a subject and a verb. Not every clause is a sentence.",
-      lines: ["The dog is sleeping.", "because the dog is sleeping", "Although the gate was open, the dog stayed."],
-      contrasts: [
-        { text: "The dog is sleeping.", note: "Subject and verb, and the listener can stop." },
-        { text: "because the dog is sleeping", note: "Subject and verb, and the listener cannot stop." }
-      ],
-      counter: "Having a subject and a verb is not enough. A dependent clause borrows its finish from another clause. “Although the gate was open” has a subject and a verb and still cannot be left alone. The dog stayed is the part that can stand. A command such as “Close the gate” is still an independent clause: the subject is the omitted you, so the subject does not have to be written on the page.",
-      before: [
-        {
-          id: "cl-sort",
-          type: "classify",
-          prompt: "If you said only this group and stopped, what would the listener have?",
-          bins: [
-            { id: "ind", label: "A thought that can stand" },
-            { id: "dep", label: "A thought that still leans" }
-          ],
-          cards: [
-            card("a", "the dog is sleeping", "ind", "No leaning word. The listener can stop."),
-            card("b", "because the dog is sleeping", "dep", "because makes the clause lean on a result."),
-            card("c", "although the gate was open", "dep", "although signals a contrast you have not given."),
-            card("d", "the dog stayed", "ind", "This one can stand. It does not lean.")
-          ]
-        },
-        {
-          id: "cl-mark",
-          type: "mark",
-          prompt: "In the whole sentence, mark only the clause that can stand alone.",
-          tokens: ["Although", "the", "gate", "was", "open,", "the", "dog", "stayed."],
-          tasks: [
-            {
-              prompt: "Which words are the independent clause?",
-              indexes: [5, 6, 7],
-              okWhy: "the dog stayed can stand. The although-clause cannot.",
-              missWhy: "The standing clause is the dog stayed.",
-              extraWhy: "Although the gate was open leans. It is not the clause that can stand alone."
-            }
-          ]
-        }
-      ],
-      rule: "A clause has a subject and a verb. An independent clause can stand as a sentence. A dependent clause cannot, because a word such as because, although, when, if, or after makes it lean on another clause.",
-      terms: [
-        { en: "clause", zh: "分句" },
-        { en: "independent clause", zh: "独立分句" },
-        { en: "dependent clause", zh: "从属分句" }
-      ],
-      transfer: {
-        id: "cl-transfer",
-        type: "choose",
-        prompt: "A bus stop. Which group is a dependent clause?",
-        options: [
-          opt("a", "the bus was late", false, "This can stand. It is independent."),
-          opt("b", "when the bus was late", true, "when makes it lean. The listener asks: when the bus was late, what happened?"),
-          opt("c", "The bus was late.", false, "This is an independent clause written as a sentence.")
-        ]
-      },
-      reviewBank: {
-        id: "cl-review",
-        type: "choose",
-        prompt: "Which clause can stand alone inside “If the jars crack, the jam spoils”?",
-        options: [
-          opt("a", "If the jars crack", false, "If makes this clause dependent."),
-          opt("b", "the jam spoils", true, "This clause can be a sentence by itself."),
-          opt("c", "Neither one", false, "the jam spoils has a subject and a verb and does not lean.")
-        ]
-      }
-    },
-    {
-      id: "sentence-types",
-      stage: 2,
-      objectives: ["sent.types"],
-      need: {
-        already: "You can tell an independent clause from a dependent clause.",
-        stuck: "Calling everything “a sentence with and” hides three different buildings. One independent clause is not the same building as two independent clauses, and neither is the same as an independent clause with a dependent clause attached.",
-        forces: "You need to count which clauses can stand, because the punctuation and the meaning follow that count."
-      },
-      question: "How many clauses can stand, and is anything leaning on them?",
-      phenomenon: "Three buildings. All of them are grammatical sentences. They are not the same kind.",
-      lines: [
-        "The dog is sleeping.",
-        "The dog is sleeping, and the cat is watching.",
-        "The dog is sleeping because the house is quiet."
-      ],
-      contrasts: [
-        { text: "The dog is sleeping.", note: "One independent clause." },
-        { text: "The dog is sleeping, and the cat is watching.", note: "Two independent clauses." }
-      ],
-      counter: "“The dog is sleeping because the house is quiet” has two subjects and two verbs, so it can look compound. It is not. because the house is quiet cannot stand alone. One independent clause plus a dependent clause is a complex sentence. A sentence such as “The dog slept because it was tired, and the cat watched” has two independent clauses and one dependent clause. It is not one of the three types this course asks you to sort. Do not call it simple, and do not ignore the because-clause just so the rest looks compound.",
-      before: [
-        {
-          id: "type-sort",
-          type: "classify",
-          prompt: "Sort the buildings.",
-          bins: [
-            { id: "sim", label: "Simple: one independent clause" },
-            { id: "cmp", label: "Compound: two or more independent clauses" },
-            { id: "cx", label: "Complex: one independent clause plus at least one dependent clause" }
-          ],
-          cards: [
-            card("s", "The dog is sleeping under the table.", "sim", "One subject-verb core. under the table is a phrase, not a clause."),
-            card("c", "The dog is sleeping, and the cat is watching.", "cmp", "Two clauses that can each stand, joined by and."),
-            card("x", "The dog is sleeping because the house is quiet.", "cx", "because the house is quiet cannot stand alone."),
-            card("b", "The dog and the cat are sleeping.", "sim", "A compound subject is still one clause. There is only one verb core.")
-          ]
-        }
-      ],
-      rule: "A simple sentence has one independent clause. It may have a compound subject or a compound predicate and still be simple. A compound sentence has two or more independent clauses. A complex sentence has one independent clause and at least one dependent clause.",
-      terms: [
-        { en: "simple sentence", zh: "简单句" },
-        { en: "compound sentence", zh: "并列句" },
-        { en: "complex sentence", zh: "复合句" }
-      ],
-      transfer: {
-        id: "type-transfer",
-        type: "choose",
-        prompt: "A garden. What kind of sentence is “When the frost came, the basil blackened”?",
-        options: [
-          opt("a", "Simple", false, "There are two clauses, not one."),
-          opt("b", "Compound", false, "When the frost came cannot stand alone, so it is not a second independent clause."),
-          opt("c", "Complex", true, "One dependent clause and one independent clause: the basil blackened.")
-        ]
-      },
-      reviewBank: {
-        id: "type-review",
-        type: "choose",
-        prompt: "What kind of sentence is “Mina washed the jars and labeled them”?",
-        options: [
-          opt("a", "Simple, with a compound predicate", true, "One subject, two verbs, one clause."),
-          opt("b", "Compound", false, "There is no second subject. and joins verbs, not clauses."),
-          opt("c", "Complex", false, "Nothing leans. There is no dependent clause.")
-        ]
-      }
-    },
-    {
-      id: "diagram-compound",
-      stage: 2,
-      objectives: ["sent.diagram-compound"],
-      need: {
-        already: "You can tell a compound sentence from a simple sentence with a compound predicate.",
-        stuck: "Saying “there are two clauses” still does not show the join. On a diagram, each independent clause keeps its own baseline. The conjunction does not sit inside either clause as a subject or a verb.",
-        forces: "You need a picture that keeps the two baselines apart and puts the conjunction on the join, or the next time you see and you will drop it into the wrong clause."
-      },
-      question: "Where does each clause sit, and where does the join sit?",
-      phenomenon: "The dog barked, and the cat hid.",
-      lines: ["The dog barked, and the cat hid."],
-      contrasts: [
-        { text: "The dog barked", note: "Its own baseline: subject, then verb." },
-        { text: "the cat hid", note: "A second baseline. It does not borrow the dog’s verb." }
-      ],
-      counter: "and is not the subject of the second clause and not an adverb on barked. If you drop and onto a baseline, you have erased the join. The diagram puts the conjunction on a dotted step between the two baselines. The step is only a picture of the relation you already found.",
-      before: [
-        {
-          id: "diag-compound",
-          type: "diagram",
-          layout: "compound",
-          prompt: "Place each word. The two baselines stay separate. The conjunction sits on the join between them.",
-          bank: ["dog", "barked", "and", "cat", "hid"],
-          slots: [
-            { id: "s1", label: "First baseline: subject", accept: ["dog"] },
-            { id: "v1", label: "First baseline: verb", accept: ["barked"] },
-            { id: "conj", label: "The join, not on either baseline", accept: ["and"] },
-            { id: "s2", label: "Second baseline: subject", accept: ["cat"] },
-            { id: "v2", label: "Second baseline: verb", accept: ["hid"] }
-          ],
-          why: "dog | barked, and, cat | hid. Each clause keeps its own subject and verb. and only joins them."
-        }
-      ],
-      rule: "A diagram of a compound sentence gives each independent clause a baseline, split into subject and verb. The coordinating conjunction is written on the step that joins the baselines. The picture does not create the relation. You already saw two clauses that can stand.",
-      terms: [
-        { en: "diagram", zh: "图解" }
-      ],
-      transfer: {
-        id: "diag-transfer",
-        type: "diagram",
-        layout: "compound",
-        prompt: "A hallway sentence: “The bell rang, but the class waited.” Place the words.",
-        bank: ["bell", "rang", "but", "class", "waited"],
-        slots: [
-          { id: "s1", label: "First subject", accept: ["bell"] },
-          { id: "v1", label: "First verb", accept: ["rang"] },
-          { id: "conj", label: "Join", accept: ["but"] },
-          { id: "s2", label: "Second subject", accept: ["class"] },
-          { id: "v2", label: "Second verb", accept: ["waited"] }
-        ],
-        why: "but joins two independent clauses. It does not belong inside either baseline."
-      },
-      reviewBank: {
-        id: "diag-review",
-        type: "choose",
-        prompt: "On a diagram of “The wind rose and the tents shook,” where does and go?",
-        options: [
-          opt("a", "Inside the first baseline, after rose", false, "That would make and look like part of the first predicate."),
-          opt("b", "On the join between the two baselines", true, "and is the conjunction that ties two independent clauses."),
-          opt("c", "As the subject of the second baseline", false, "tents is the second subject.")
-        ]
-      }
-    },
-    {
-      id: "wordiness",
-      stage: 2,
-      objectives: ["sent.wordiness"],
-      need: {
-        already: "You can see when a sentence has one clause and when it has two, and you can put a compound sentence on two baselines.",
-        stuck: "A sentence can be grammatically finished and still waste the listener’s attention. “The dog that is sleeping is a dog that is tired” says no more than “The sleeping dog is tired,” and the extra clauses make the focus harder to find.",
-        forces: "Once you can see clauses, you can see which clauses repeat a noun you already named. Cutting them is not the same as cutting news."
-      },
-      question: "Which words repeat the focus without adding news?",
-      phenomenon: "Two sentences report the same fact. One of them makes the listener walk in a circle.",
-      lines: [
-        "The dog that is sleeping is a dog that is tired.",
-        "The sleeping dog is tired."
-      ],
-      contrasts: [
-        { text: "The dog that is sleeping is a dog that is tired.", note: "Three passes over the same dog. The news is only sleeping and tired." },
-        { text: "The sleeping dog is tired.", note: "The same news, once." }
-      ],
-      counter: "Short is not always better. “The dog slept.” drops news if the listener needed to know that the dog was tired. Wordiness means repeated structure with no new fact, not every long sentence. “Because the dog had worked all day, it slept through the storm” is long because the reason is real news.",
-      before: [
-        {
-          id: "wordy-choose",
-          type: "choose",
-          prompt: "Which sentence gives the listener the news once?",
-          options: [
-            opt("a", "The dog that is sleeping is a dog that is tired.", false, "that is sleeping and that is a dog repeat the focus. The listener does extra work for the same fact."),
-            opt("b", "The sleeping dog is tired.", true, "sleeping and tired are both here. The repeated “a dog that is” is gone."),
-            opt("c", "The dog.", false, "This cuts the wordiness and also cuts the news. The listener no longer knows the dog is tired.")
-          ]
-        },
-        {
-          id: "wordy-edit",
-          type: "edit",
-          prompt: "Say this once, keeping both facts: the jars were warm, and the jam set. Cut the circle.",
-          start: "The jars that were warm were jars in which the jam was a jam that set.",
-          answers: [
-            "The warm jars set the jam.",
-            "In the warm jars, the jam set.",
-            "The jam set in the warm jars."
-          ],
-          why: "Warm and set both survive. The repeated “jars that were” and “a jam that” do not.",
-          miss: "Keep both facts, warm and set, in one clean sentence. End with a period and start with a capital."
-        }
-      ],
-      rule: "Wordiness is structure that repeats a focus without adding news. Cut the circle, not the fact. A long sentence that brings a real reason or a real detail is not wordy just because it is long.",
-      terms: [
-        { en: "wordiness", zh: "冗辞" }
-      ],
-      transfer: {
-        id: "wordy-transfer",
-        type: "choose",
-        prompt: "A field note. Which line keeps the news and drops the circle?",
-        options: [
-          opt("a", "The corn that was bent was corn that the wind had bent.", false, "The corn and the bending are named twice."),
-          opt("b", "The wind bent the corn.", true, "Who did it, and what happened, once."),
-          opt("c", "The corn.", false, "The wind is gone. That is not a cleaner sentence; it is a fragment of the news.")
-        ]
-      },
-      reviewBank: {
-        id: "wordy-review",
-        type: "choose",
-        prompt: "Which sentence is wordy rather than detailed?",
-        options: [
-          opt("a", "After the frost, the basil blackened overnight.", false, "The time and the result are both news."),
-          opt("b", "The basil that was a plant was a plant that was black.", true, "“a plant that was” repeats the focus and adds nothing."),
-          opt("c", "The basil blackened.", false, "Short, and it still gives the news. It is not wordy.")
-        ]
-      }
-    },
-    {
-      id: "run-together",
-      stage: 2,
-      objectives: ["sent.run-together"],
-      extraReviews: ["clauses"],
-      need: {
-        already: "You can split a run-on into two sentences or join it with a comma and and. You can also see a dependent clause.",
-        stuck: "Some run-together sentences are not two equal facts. “The dog was tired it slept” is a reason and a result smashed together. A period works, but it hides the reason. and works, but it treats the two facts as partners. Neither repair shows that the sleeping happened because of the tiredness.",
-        forces: "You need a third repair: open with the reason as a dependent clause, then a comma, then the result."
-      },
-      question: "How do you show that the first thought is the reason, not a second equal sentence?",
-      phenomenon: "The dog was tired it slept.",
-      lines: ["The dog was tired it slept."],
-      contrasts: [
-        { text: "The dog was tired. It slept.", note: "Clear boundary. The reason is only implied." },
-        { text: "Because the dog was tired, it slept.", note: "The reason is marked, and a comma follows the introductory clause." }
-      ],
-      counter: "“Because the dog was tired it slept” still needs the comma after the introductory dependent clause. The conjunction because is not a substitute for that comma. And “The dog was tired, it slept” is the old comma splice. The introductory-word repair has to include both the leaning word and the comma.",
-      before: [
-        {
-          id: "rt-sort",
-          type: "classify",
-          prompt: "Sort these repairs of “The dog was tired it slept.”",
-          bins: [
-            { id: "ok", label: "A listener can see the boundary" },
-            { id: "bad", label: "Still crashed" }
-          ],
-          cards: [
-            card("p", "The dog was tired. It slept.", "ok", "Two sentences."),
-            card("a", "The dog was tired, and it slept.", "ok", "Comma plus and."),
-            card("b", "Because the dog was tired, it slept.", "ok", "Introductory dependent clause, then a comma, then the result."),
-            card("c", "The dog was tired, it slept.", "bad", "A comma alone is a comma splice."),
-            card("d", "Because the dog was tired it slept.", "bad", "The leaning word is there, and the comma after the introductory clause is missing.")
-          ]
-        },
-        {
-          id: "rt-compose",
-          type: "compose",
-          prompt: "Repair “The path was icy the bus waited” by opening with an introductory because-clause and a comma.",
-          placeholder: "Because the path was icy, …",
-          spec: {
-            minWords: 7,
-            includeAll: ["because", "path", "bus"],
-            includeVerb: ["waited", "stopped", "skidded", "delayed"],
-            mustHaveComma: true,
-            pattern: "complex"
+      toy: {
+        type: "role",
+        badge: "Word-Job Chameleon",
+        title: "Watch One Spelling Switch Jobs",
+        prompt: "Click through how the same word shifts its grammatical job when the sentence changes.",
+        scenes: [
+          {
+            tab: "cook (Noun)",
+            sentence: "The head cook tasted the broth.",
+            target: "cook",
+            job: "Noun",
+            zh: "名词",
+            why: "Names the person doing the tasting."
+          },
+          {
+            tab: "cook (Verb)",
+            sentence: "We will cook dinner over the campfire.",
+            target: "cook",
+            job: "Verb",
+            zh: "动词",
+            why: "Names the action paired with helping verb 'will'."
+          },
+          {
+            tab: "over (Preposition)",
+            sentence: "The fox leaped over the stone wall.",
+            target: "over",
+            job: "Preposition",
+            zh: "介词",
+            why: "Relates 'leaped' to its object 'wall'."
+          },
+          {
+            tab: "over (Adverb)",
+            sentence: "The storm is finally over.",
+            target: "over",
+            job: "Adverb",
+            zh: "副词",
+            why: "No object follows 'over' — it modifies the state alone."
+          },
+          {
+            tab: "fast (Adj vs Adv)",
+            sentence: "A fast train runs fast.",
+            target: "fast",
+            job: "Adjective (1st) · Adverb (2nd)",
+            zh: "形容词 / 副词",
+            why: "First 'fast' describes the noun 'train'; second 'fast' tells how it 'runs'."
           }
+        ],
+        probe: {
+          prompt: "In 'Please water the dry ferns,' what job is 'water' doing?",
+          options: [
+            { text: "Noun (the liquid)", ok: false, why: "No liquid is being named as a thing here; you are giving a command." },
+            { text: "Verb (the action)", ok: true, why: "Imperative verb! Understood subject 'you' performs the action 'water'." },
+            { text: "Adjective", ok: false, why: "'dry' is the adjective describing 'ferns'." }
+          ]
         }
-      ],
-      rule: "A run-together sentence can be repaired as two sentences, as a compound sentence with a comma and a coordinating conjunction, or as a complex sentence that opens with a dependent clause. After an introductory dependent clause, put a comma before the independent clause.",
+      },
+      rule: "English groups words into eight parts of speech by job: noun (names), pronoun (stands in), verb (action/state), adjective (modifies noun — including a, an, the), adverb (modifies verb/adj/adv), preposition (links noun to sentence), conjunction (joins), interjection (bursts in).",
+      convention: "School grammar keeps 8 parts of speech and puts articles (a, an, the) inside adjectives; modern linguistics often calls them 'determiners'. That is a classification convention, not a law of nature.",
+      anchor: "Never ask 'What IS this word?' Always ask 'What JOB is it doing in THIS sentence?'",
       terms: [
-        { en: "introductory clause", zh: "句首从句" },
-        { en: "run-together sentence", zh: "粘连句" }
+        { en: "eight parts of speech", zh: "八大词性", def: "Noun, pronoun, verb, adjective, adverb, preposition, conjunction, interjection." },
+        { en: "articles (a, an, the)", zh: "冠词（归入形容词）", def: "Special adjectives signaling which or any noun." }
       ],
       transfer: {
-        id: "rt-transfer",
-        type: "edit",
-        prompt: "A kitchen. Repair this with an introductory when-clause and a comma.",
-        start: "the timer rang the bread came out",
-        answers: ["When the timer rang, the bread came out."],
-        why: "when marks the time as dependent, and the comma shows where the main clause starts.",
-        miss: "Open with When, put a comma after rang, and finish with the bread coming out."
-      },
-      reviewBank: {
-        id: "rt-review",
-        type: "choose",
-        prompt: "Which repair of “The creek rose the path closed” makes the cause introductory?",
+        prompt: "In 'Oh, the bright lantern glowed softly in the fog, and we cheered,' which word is the interjection?",
         options: [
-          opt("a", "The creek rose. The path closed.", false, "Clear, but the cause is not marked as a dependent opening."),
-          opt("b", "Because the creek rose, the path closed.", true, "Because makes the cause a dependent clause, and the comma follows it."),
-          opt("c", "The creek rose, the path closed.", false, "That comma splice is still a run-together sentence.")
+          { text: "Oh", ok: true, why: "'Oh' is a burst of feeling standing outside the clause structure." },
+          { text: "and", ok: false, why: "'and' is a conjunction joining the two clauses." },
+          { text: "softly", ok: false, why: "'softly' is an adverb telling how the lantern glowed." }
+        ],
+        repair: "Check what each word connects to: 'and' joins two clauses (conjunction), 'softly' modifies 'glowed' (adverb), while an interjection stands completely outside the clause."
+      },
+      recall: [
+        {
+          id: "rec-eight-jobs",
+          front: "“The game is over.” vs. “Jump over the puddle.”",
+          q: "How does the job of 'over' change?",
+          back: "No object → Adverb (副词). Followed by object 'puddle' → Preposition (介词)."
+        }
+      ]
+    },
+    {
+      id: "nouns-and-pronouns",
+      num: 6,
+      title: "Nouns, Plurals & Pronoun Cases",
+      question: "Why is 'Me and Sam went' broken, and why does 'leaf' become 'leaves' while 'roof' stays 'roofs'?",
+      probe: {
+        prompt: "Which sounds right when you drop 'Elena' from “The coach handed Elena and ___ the whistles”?",
+        options: [
+          { text: "handed I the whistles", ok: false, why: "Say 'handed I' out loud — your ear immediately rejects it!" },
+          { text: "handed me the whistles", ok: true, why: "That's the whole secret! Adding a friend never changes the pronoun's job." }
         ]
-      }
+      },
+      tension: {
+        already: "You recognize nouns as naming words and pronouns as stand-ins.",
+        stuck: "Pronouns change shape depending on whether they DO the action (I/she/they) or RECEIVE it (me/her/them), and English plurals have historical exceptions.",
+        growth: "Use the causal Drop-the-Friend test for pronoun case, and memorize the irregular plural exceptions directly."
+      },
+      contrasts: [
+        {
+          kind: "good",
+          tag: "The Drop-the-Friend Test",
+          sentence: "Sam and I went.  (Drop Sam → 'I went' ✓)",
+          note: "Never say 'Sam and me went' — you wouldn't say 'Me went'."
+        },
+        {
+          kind: "warn",
+          tag: "Plural Counterexamples",
+          sentence: "leaf → leaves   vs.   roof → roofs   |   deer → deer",
+          note: "Some -f nouns switch to -ves; others keep -f. Irregulars (children, mice, deer) ignore -s."
+        }
+      ],
+      toy: {
+        type: "sorter",
+        title: "Noun Lenses & Pronoun Case Radar",
+        prompt: "Sort each bracketed word by its exact noun type or pronoun case.",
+        bins: [
+          { id: "sub", label: "Subjective Pronoun (主格)", sub: "I, he, she, we, they" },
+          { id: "obj", label: "Objective Pronoun (宾格)", sub: "me, him, her, us, them" },
+          { id: "abs", label: "Abstract / Compound Noun", sub: "Idea or multi-word noun" },
+          { id: "dem", label: "Demonstrative / Interrogative", sub: "this/that/these/those · who/which" }
+        ],
+        cards: [
+          { text: "“The coach handed Elena and [me] the whistles.”", bin: "obj", why: "Drop Elena → 'handed me'. Receiving the object needs objective case 'me'." },
+          { text: "“Maya and [she] mapped the trail.”", bin: "sub", why: "Drop Maya → 'she mapped'. Doing the action needs subjective case 'she'." },
+          { text: "“[Courage] kept the explorers moving.”", bin: "abs", why: "Abstract noun — a quality you can't touch on a table." },
+          { text: "“[Those] are the fossils we found.”", bin: "dem", why: "Demonstrative pronoun pointing out specific things (stands alone without a noun after it)." },
+          { text: "“[Who] left the compass on the bench?”", bin: "dem", why: "Interrogative pronoun asking a question." },
+          { text: "“Wait at the [bus stop] by the park.”", bin: "abs", why: "Compound noun — two words acting as one single naming unit." }
+        ]
+      },
+      rule: "Nouns can be common/proper, compound, or abstract. Pronouns must match their antecedent in number and shift case by job: subjective (I, he, she, we, they), objective (me, him, her, us, them), possessive (my, hers, their, its — no apostrophe!).",
+      convention: "Irregular plurals (children, mice, geese, deer, sheep) and f/o splits (leaf→leaves vs. roof→roofs; tomato→tomatoes vs. piano→pianos) are historical English spellings — memorize them directly without hunting for a hidden rule.",
+      anchor: "Pronoun Case Hack: Cross out the other person ('Sam and ___'). Your ear instantly knows whether 'I' or 'me' fits.",
+      terms: [
+        { en: "antecedent", zh: "先行词", def: "The noun a pronoun stands in for and must agree with." },
+        { en: "subjective / objective / possessive", zh: "主格 / 宾格 / 所有格", def: "The three pronoun shapes determined by sentence job." },
+        { en: "demonstrative / interrogative pronoun", zh: "指示代词 / 疑问代词", def: "this, that, these, those / who, whom, whose, which, what." }
+      ],
+      produce: {
+        title: "Active Recall · Type 3 Tricky Plurals",
+        prompt: "Type the plural form for each noun (watch the -f counterexample and irregular!).",
+        items: [
+          { label: "one leaf → two ___", placeholder: "plural of leaf", accepts: ["leaves"], okWhy: "leaf → leaves", missWhy: "leaf changes -f to -ves: leaves." },
+          { label: "one roof → two ___", placeholder: "plural of roof", accepts: ["roofs"], okWhy: "roof → roofs (convention exception!)", missWhy: "roof is the counterexample to leaf: roofs." },
+          { label: "one child → two ___", placeholder: "plural of child", accepts: ["children"], okWhy: "child → children (irregular)", missWhy: "Irregular plural: children." }
+        ]
+      },
+      transfer: {
+        prompt: "Which sentence uses the pronoun case correctly?",
+        options: [
+          { text: "Between you and I, the bridge looks shaky.", ok: false, why: "'Between' is a preposition — its object must be objective case: 'you and me'." },
+          { text: "The letter was addressed to Leo and me.", ok: true, why: "Drop Leo → 'addressed to me'. Object of the preposition 'to' takes 'me'." },
+          { text: "Him and Marco built the raft.", ok: false, why: "Drop Marco → 'He built the raft' (subjective case)." }
+        ],
+        repair: "Apply the Drop-the-Friend test to every compound pair: test 'to I / to me' and 'Him built / He built' alone without the other name."
+      },
+      recall: [
+        {
+          id: "rec-drop-friend",
+          front: "“Dad packed lunches for Nora and (I / me).”",
+          q: "I or me?",
+          back: "me (宾格). Drop Nora → 'for me'. Object of preposition 'for' takes objective case."
+        },
+        {
+          id: "rec-poss-pronoun",
+          front: "“The cabin lost (its / it's) shutter.”",
+          q: "its or it's?",
+          back: "its (所有格代词不加撇号). 'it's' always means 'it is' or 'it has'."
+        }
+      ]
+    },
+    {
+      id: "verbs-in-motion",
+      num: 7,
+      title: "Verbs: Action, Helping, Linking & Agreement",
+      question: "Why does 'The soup smelled great' behave differently from 'The dog smelled the soup'?",
+      probe: {
+        prompt: "In “The soup smelled great,” is the soup performing an action with a nose?",
+        options: [
+          { text: "Yes — 'smelled' is always an action verb.", ok: false, why: "Soup can't sniff! Here 'smelled' simply acts like an '=' sign: soup = great." },
+          { text: "No — 'smelled' just connects 'soup' to 'great' (soup = great).", ok: true, why: "You just discovered linking verbs before even hearing the name!" }
+        ]
+      },
+      tension: {
+        already: "You can spot verbs as the engine of the predicate.",
+        stuck: "The same verb ('smelled', 'felt', 'turned') can be an action in one sentence and an '=' link in another — while 'of...' phrases trick your ear on subject-verb agreement.",
+        growth: "Test linking verbs by swapping in '=' (is/was), cross out 'of...' phrases for agreement, and memorize standard irregular verb parts."
+      },
+      contrasts: [
+        {
+          kind: "good",
+          tag: "The '=' Test for Linking Verbs",
+          sentence: "The soup smelled great.  →  The soup = great ✓",
+          note: "If replacing the verb with 'is/was' keeps the sense, it's acting as a linking verb."
+        },
+        {
+          kind: "bad",
+          tag: "Action (Not Linking)",
+          sentence: "The dog smelled the soup.  →  The dog = the soup ✗",
+          note: "Here the dog performs an action landing on the soup."
+        }
+      ],
+      toy: {
+        type: "role",
+        badge: "Verb Engine",
+        title: "Four Verb Jobs + Agreement Traps",
+        prompt: "Explore how the same verb shifts jobs, then nail the tricky agreement check.",
+        scenes: [
+          {
+            tab: "Action Verb",
+            sentence: "The otter cracked the clam shell.",
+            target: "cracked",
+            job: "Action Verb",
+            zh: "行为动词",
+            why: "Shows physical or mental action performed by the subject."
+          },
+          {
+            tab: "Helping + Main",
+            sentence: "The otter has been swimming since dawn.",
+            target: "has been swimming",
+            job: "Verb Phrase (Helping + Main)",
+            zh: "助动词 + 主动词",
+            why: "'has been' helps the main action 'swimming' show time."
+          },
+          {
+            tab: "Linking Verb",
+            sentence: "The harbor water tasted salty.",
+            target: "tasted",
+            job: "Linking Verb",
+            zh: "连系动词",
+            why: "Water isn't tasting anything! 'tasted' links 'water' to 'salty' (water = salty)."
+          },
+          {
+            tab: "Troublesome Irregulars",
+            sentence: "The balloon burst, and she brought a spare.",
+            targets: ["burst", "brought"],
+            job: "Standard Principal Parts",
+            zh: "不规则动词标准形式",
+            why: "Use burst (not busted), brought (not brung), climbed (not clumb), drowned (not drownded), threw (not throwed), stole (not stoled)."
+          },
+          {
+            tab: "Agreement Trap",
+            sentence: "The box of old compasses doesn't open.",
+            target: "doesn't",
+            job: "Singular Verb Agreement",
+            zh: "主谓一致",
+            why: "The subject is singular 'box', NOT 'compasses'! Use doesn't (he/she/it), never 'don't'."
+          }
+        ],
+        probe: {
+          prompt: "Which sentence has BOTH correct verb form AND correct subject-verb agreement?",
+          options: [
+            { text: "That stack of library books don't fit on the shelf.", ok: false, why: "Singular 'stack' takes 'doesn't', not 'don't'." },
+            { text: "The balloon burst when the wind blew it into the thorns.", ok: true, why: "Standard past forms: burst (not busted) and blew." },
+            { text: "The hikers clumb the ridge and brung back photos.", ok: false, why: "Standard forms are 'climbed' and 'brought'." }
+          ]
+        }
+      },
+      rule: "Verbs carry tense (past, present, future) and four roles: action, helping (forming a verb phrase), state-of-being (forms of be), and linking (connecting subject to a noun/adjective). Subjects and verbs must agree in number — ignore prepositional phrases between them.",
+      convention: "Irregular verb principal parts (eat/ate/eaten, grow/grew/grown, steal/stole/stolen, throw/threw/thrown, burst/burst, bring/brought, sneak/sneaked) are inherited conventions — memorize the standard written forms directly.",
+      anchor: "Linking Test: Swap the verb for '=' (is/was). Agreement Test: Cross out 'of...' phrases before matching the verb.",
+      terms: [
+        { en: "linking verb", zh: "连系动词", def: "Connects the subject to a word that renames or describes it (is, seem, become, feel, smell, taste)." },
+        { en: "principal parts", zh: "动词主要形式", def: "Present, present participle, past, and past participle (e.g., throw / throwing / threw / thrown)." },
+        { en: "subject-verb agreement", zh: "主谓一致", def: "Singular subjects take singular verbs; plural subjects take plural verbs." }
+      ],
+      produce: {
+        title: "Active Recall · Type 3 Standard Past Forms",
+        prompt: "Type the standard written past tense for each troublesome verb.",
+        items: [
+          { label: "Yesterday the balloon ___ (burst)", placeholder: "past of burst", accepts: ["burst"], okWhy: "burst (never 'busted')", missWhy: "Standard past form is burst, not busted." },
+          { label: "Yesterday she ___ her compass (bring)", placeholder: "past of bring", accepts: ["brought"], okWhy: "brought (never 'brung')", missWhy: "Standard past form is brought, not brung." },
+          { label: "Yesterday they ___ the ridge (climb)", placeholder: "past of climb", accepts: ["climbed"], okWhy: "climbed (never 'clumb')", missWhy: "Standard past form is climbed." }
+        ]
+      },
+      transfer: {
+        prompt: "Pick the standard verb form: 'The tide has ___ the sandcastle.'",
+        options: [
+          { text: "aten", ok: false, why: "'aten' is nonstandard." },
+          { text: "eaten", ok: true, why: "Principal parts of eat: eat, eating, ate, (have/has) eaten." },
+          { text: "ate", ok: false, why: "'ate' stands alone without 'has' ('The tide ate...')." }
+        ],
+        repair: "Notice the helper 'has' right before the blank: helping verbs (have/has/had) ALWAYS take the 4th principal part (past participle), never the simple past."
+      },
+      recall: [
+        {
+          id: "rec-linking-eq",
+          front: "“The milk turned sour.” vs. “She turned the key.”",
+          q: "Which 'turned' is a linking verb?",
+          back: "'The milk turned sour' (milk = sour → linking verb 连系动词). 'She turned the key' is an action verb."
+        },
+        {
+          id: "rec-doesnt",
+          front: "“The jar of pickles (don't / doesn't) leak.”",
+          q: "don't or doesn't?",
+          back: "doesn't. Cross out 'of pickles' — singular subject 'jar' takes 'doesn't'."
+        }
+      ]
+    },
+    {
+      id: "modifiers-and-links",
+      num: 8,
+      title: "Adjectives, Adverbs, Conjunctions & Interjections",
+      question: "Why do we say 'She plays well' instead of 'She plays good' — and why does 'not never' flip your meaning?",
+      probe: {
+        prompt: "In “She plays the violin ___,” what word are you actually describing — 'she' or 'plays'?",
+        options: [
+          { text: "The noun 'she'", ok: false, why: "If you wanted to describe 'she' as a person, you'd say 'She is a good player'." },
+          { text: "The action 'plays' (how she plays)", ok: true, why: "Right! Modifying a verb needs an adverb ('well'), not an adjective ('good')." }
+        ]
+      },
+      tension: {
+        already: "You know nouns and verbs form the sentence core.",
+        stuck: "Modifiers misfire when aimed at the wrong target ('good' vs. 'well', '-er' vs. '-est'), and two negative words cancel each other out.",
+        growth: "Always trace the arrow from a modifier to its exact target word: Noun → Adjective; Verb/Adj/Adv → Adverb."
+      },
+      contrasts: [
+        {
+          kind: "good",
+          tag: "Good (Adj) vs. Well (Adv)",
+          sentence: "a good baker (noun)  |  bakes well (verb)",
+          note: "'Good' modifies nouns; 'well' tells HOW you do an action (or describes health: 'I feel well')."
+        },
+        {
+          kind: "bad",
+          tag: "Double Negative Trap",
+          sentence: "I don't have no map. ✗  →  I have no map. / I don't have any map. ✓",
+          note: "Two negative words ('n't' + 'no/never/nothing/hardly') cancel each other in standard English."
+        }
+      ],
+      toy: {
+        type: "sorter",
+        title: "Modifier & Conjunction Target Radar",
+        prompt: "Identify the exact job of the bracketed word in each sentence.",
+        bins: [
+          { id: "adj", label: "Adjective (形容词)", sub: "Modifies noun/pronoun (incl. proper & possessive)" },
+          { id: "adv", label: "Adverb (副词)", sub: "How, when, where, to what extent" },
+          { id: "conj", label: "Conjunction (连词)", sub: "Coordinating, subordinating, or correlative" },
+          { id: "int", label: "Interjection (感叹词)", sub: "Independent burst of emotion" }
+        ],
+        cards: [
+          { text: "“We ordered [Italian] bread.”", bin: "adj", why: "Proper adjective (专有形容词) formed from 'Italy' — capitalized and modifies 'bread'." },
+          { text: "“The [steaming] kettle whistled.”", bin: "adj", why: "An adjective that looks like a verb (participle) — here it tells WHICH kettle." },
+          { text: "“The kite climbed [remarkably] high.”", bin: "adv", why: "Adverb modifying another adverb ('high') — tells to what extent." },
+          { text: "“[Both] the map [and] the compass stayed dry.”", bin: "conj", why: "Correlative conjunction pair (both...and, either...or, neither...nor, not only...but also)." },
+          { text: "“[Ouch!] That kettle handle is hot.”", bin: "int", why: "Interjection — punctuated with ! (strong) or , (mild), standing outside the clause." },
+          { text: "“That is [Maya's] sketchpad.”", bin: "adj", why: "Possessive nouns and pronouns ('Maya's', 'her') function as adjectives telling whose." },
+          { text: "“The [green] house beside the greenhouse” (green)", bin: "adj", why: "'green' is an adjective modifying 'house' — whereas 'greenhouse' is ONE compound noun naming a glass plant building!" }
+        ]
+      },
+      rule: "Adjectives modify nouns/pronouns (comparative -er/more for 2; superlative -est/most for 3+). Adverbs modify verbs, adjectives, or other adverbs — never stack double negatives. Conjunctions join as coordinating (FANBOYS), subordinating (because, although, if), or correlative pairs (either...or).",
+      convention: "Irregular comparisons (good/better/best, bad/worse/worst, little/less/least) and 'well' for physical health ('I feel well') are standard English conventions — memorize them directly.",
+      anchor: "Target Rule: Ask 'What word does it point at?' Noun → Adjective. Verb/Adj/Adv → Adverb. Two things → -er; Three+ → -est.",
+      terms: [
+        { en: "proper adjective", zh: "专有形容词", def: "An adjective formed from a proper noun (French, Hawaiian)." },
+        { en: "degrees of comparison", zh: "比较级与最高级", def: "Positive (tall), comparative (taller — 2 items), superlative (tallest — 3+)." },
+        { en: "correlative conjunctions", zh: "关联连词", def: "Matched pairs: both...and, either...or, neither...nor." }
+      ],
+      transfer: {
+        prompt: "Which sentence uses modifiers cleanly with NO errors?",
+        options: [
+          { text: "Between the two trails, the river path is the shortest.", ok: false, why: "Comparing TWO things takes the comparative: 'shorter'." },
+          { text: "She can't hardly hear over the waterfall.", ok: false, why: "'can't' + 'hardly' is a double negative. Say 'She can hardly hear'." },
+          { text: "He pitched really well in the final inning.", ok: true, why: "'well' modifies the verb 'pitched', and 'really' modifies 'well'." }
+        ],
+        repair: "Check two boundaries: (1) count how many items are compared (2 → -er, 3+ → -est); (2) count negative words ('not', 'n't', 'hardly', 'scarcely', 'never') — keep only ONE per clause."
+      },
+      recall: [
+        {
+          id: "rec-good-well",
+          front: "“The violin sounded (good / well) tonight.” vs. “She played (good / well).”",
+          q: "Which fits each blank?",
+          back: "sounded GOOD (linking verb → adjective describing violin). played WELL (action verb → adverb telling how)."
+        }
+      ]
     }
-  ];
-});
+  ]
+};
